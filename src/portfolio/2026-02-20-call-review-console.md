@@ -20,8 +20,8 @@ At its core, Invoca is conversation intelligence software, tools that help analy
 I led the UX team on this project as Director of UX. Call Review Console was a major product launch spanning multiple engineering teams and several months of contentious work. I was responsible for overall design direction, managed the designers on the feature, and mentored the product manager. Critical decisions I helped with included:
 
 - We felt we could move faster by making a new call review tool alongside the existing calls report, which was also used by marketers, thus not disturbing the work of two customer types.
-- Based on usage metrics we felt we needed to establish new interaction patterns to make the crucial filtering capabilites of the tool more apparent to users.
-– Based on direct research we felt we needed to add identifying information and scores to the calls in the calls list so that they could be recognized as potentially interesting.
+- Based on usage metrics we felt we needed to establish new interaction patterns to make the crucial filtering capabilities of the tool more apparent to users.
+- Based on direct research we felt we needed to add identifying information and scores to the calls in the calls list so that they could be recognized as potentially interesting.
 
 ## The challenge
 

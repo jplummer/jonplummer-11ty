@@ -60,15 +60,15 @@ Each step gives people only the instructions and decisions it needs: which parts
 
 ## What beta and launch taught us
 
-Placement surprised us, first in beta and again after launch, and we went after it right away. People made two opposite mistakes. Some plugged in every node at once, or set them up right next to each other. Others put a new node in the dead spot they wanted to fix. The right place is about halfway there, where the node can see both the dead spot and a working node.
+We were surprised by difficulties users had with placing their nodes, first in beta and again after launch, and we went after them right away. People made two opposite mistakes. Some plugged in every node at once, or set them up right next to each other, contrary to instructions. Others put a new node in the Wi-Fi dead spot they wanted to fix. The right place is about halfway there, where the node can see a working node and broadcast into the dead spot.
 
-Amazon and BazaarVoice reviews and support forums carried scattered reports of trouble adding a second or third node, and product ratings dipped, partly because of it. We shipped an app release that explained placement better and told people to start with one node.
+Amazon and BazaarVoice reviews and support forums carried scattered reports of trouble adding a second or third node, and product ratings dipped, partly because of it. We shipped an app release that explained placement better and told people to work with one node. We also made sure that the app and node worked together to signal which one we were working with in case multiple unconfigured nodes were powered at once.
 
 After that release, the complaints about adding nodes stopped, product ratings recovered, and support calls went down. The Linksys and Belkin mesh routing portfolios won CES Innovation Awards in 2018 and 2019.
 
 ## The hardware
 
-The industrial design is a strong counterpoint to traditional "dead bug" networking products, with 360° design, thoughtful cable management, and a simple yet informative single LED indicator. People don't feel they need to hide it behind furniture or in a closet. The tall, narrow shape has a small footprint, yet lifts the internal antennas for the best possible wireless performance.
+The industrial design is a strong counterpoint to traditional "dead bug" networking products, with design that's attractive from all sides, thoughtful cable management, and a simple yet informative single LED indicator. People don't feel they need to hide it behind furniture or in a closet. The tall, narrow shape has a small footprint, yet lifts the internal antennas for the best possible wireless performance.
 
 Each node has two Ethernet ports, by choice. Our research showed that most households used no more than one or two ports on their central router, and would much rather have a port somewhere they didn't have one. A second or third node puts one there.
 
