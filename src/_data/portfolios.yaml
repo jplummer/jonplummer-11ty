@@ -78,8 +78,6 @@ o9-solutions:
   title: Portfolio – for o9 Solutions
   description: Selected work for o9 Solutions – dense enterprise software, AI agents, and consumer apps people use without training.
   intro: |
-    o9 is asking for enterprise planning software as intuitive as the best consumer products. This page puts the work closest to that first.
-
     The first four are from Invoca, an AI call-intelligence platform: a prototype built with data straight from the platform that made a dense configuration data model navigable, a direction for the structure of the whole platform, an AI agent we defined in a concept sprint and showed to customers before building it, and a shipped fix for call center quality managers. The next four are consumer apps, where nobody gets training: the Linksys app redesign, which raised its ratings from 2.2 to 4.3 on Google Play and 3.1 to 4.7 on the App Store; Wemo's smart-home app; Velop's app-based setup for mesh Wi-Fi; and Monotasker, an iOS app of my own.
 
     The last four show how I'd work with o9's team. The coordinated experience prototype, built in Figma Make from examples in the platform and new ones, shows better interaction patterns, and my talk on design system governance shows how a shared system carries patterns like those across a team. The service blueprint maps a process with many players before anyone changes it, and the product trio is how I plan with product and engineering.
