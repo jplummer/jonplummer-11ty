@@ -10,6 +10,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Call Review Console: use - for every list
 - Cover-crop test: find the Monotasker card on any portfolio list page
 - O9 portfolio: cut the opening paragraph
+- Portfolio intro: name the top four in card order
 
 ## 2026-11-26
 
