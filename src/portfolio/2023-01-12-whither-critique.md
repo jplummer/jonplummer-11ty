@@ -119,4 +119,6 @@ When I arrived at Invoca the design team was apprehensive about starting a regul
   <figcaption>Page 22: The last slide is a little memory-jogger – looking it over will remind you of all that we've talked about today.</figcaption>
 </figure>
 
+This proposal kicked off a weekly (and later twice-weekly) critique practice that provided an opportunity for team members to help each other think through sticky problems, come up with alternatives, and collectively improve the interactive and visual craft and consistency of the Invoca platform. It also presented a regular opportunity for me to coach the group rather than giving only specific coaching to individual designers and product managers.
+
 [Download full PDF](/assets/pdfs/2023/01/whither-critique.pdf)

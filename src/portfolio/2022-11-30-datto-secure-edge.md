@@ -72,3 +72,7 @@ The second was a compliance catch: California law requires consumer networking d
 We also pushed for a short, memorable setup URL, so a household member without the printed card in hand could recognize it in the WiFi menu on their phone. A QR code provided another way for people to recognize how to get started.
 
 Coordinating an experience across hardware, portal, and app is one problem. Making sure all three still agree with each other after they've been printed on paper and can't be quietly patched is a different, harder version of the same problem.
+
+## Results
+
+Datto shipped the Secure Edge appliance, but it turned out that companies were perfectly happy to have their employees continue to use their home networks and VPN, so the product did not last long.

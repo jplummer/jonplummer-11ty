@@ -55,7 +55,13 @@ The best part: this could be built in the platform right away using data that al
 
 **System metadata versus user metadata.** Type, object, and built-in/custom status are system-assigned and read-only. Tags belong to the team and are editable in place – individually on the detail view, in bulk from the list. Keeping these conceptually separate turns out to matter a lot once people are actually using the tool.
 
+## Results
+
+Invoca went through a reorganization shortly after this work was placed on the roadmap. My presentation to the executive leadership team was successful enough that the initiative was preserved though this change, and my AI-assisted documentation of the interim data model, interactive patterns, and reasoning, checked in alongside the prototype code, has helped designers, engineers, and product managers continue the work without me.
+
 ---
+
+## Nota Bene
 
 During the process, the coding agent and I built and maintained a handful of documents capturing the data model, how each object is used in the prototype, how the inspector and "used in" patterns work, deferred details, and open decisions. These are Invoca IP so I can't present them here – but the technique is intended to preserve project context, accrue an agent-compatible specification, and make commercialization by engineers with coding agents more straightforward and testable.
 

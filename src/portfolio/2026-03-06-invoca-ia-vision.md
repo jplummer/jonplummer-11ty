@@ -39,9 +39,11 @@ Part of the reason: there was no single expression of Invoca's built-in fields a
 
 Underneath all of it: most customers didn't have much of a mental model of the Invoca data model. And we weren't helping them understand it.
 
+The CSMs and the customers were feeling the pain of this lack of understanding – borne of the system failing to guide custoemrs to their right configuration and action. but there was reluctance, especially among engineering, to be more prescriptive – the felxibility of the system was something engineering leadership was proud of, and hard-won. But it had resulted in a fragmented overall experience.
+
 ## Reframing around the customer's model, not ours
 
-I looked at how customers actually understood their own data, focusing on "brand" customers specifically since they're the majority of the customer base and responsible for the anticipated growth of the platform. After speaking to several customers, CSMs, and Sales Engineers, it was clear that we shouldn't expose our internal data model directly to customers.
+I looked at how customers actually understood their own data, focusing on large "brand" customers specifically since they're the majority of the customer base and responsible for the anticipated growth of the platform. After speaking to several customers, CSMs, and Sales Engineers, it was clear that we shouldn't expose the dtails of our internal data model directly to customers.
 
 ![Invoca internal data model](/assets/images/2026/03/Omnichannel-Data-Model-v2.png)
 *Our own data model was functional, but fine-grained and more complex than customers cared to deal with.*
@@ -81,7 +83,7 @@ Enhanced Data Dictionary went on the roadmap and is in work now; the engineering
 
 ## The actual point
 
-This project produced value nobody asked for, twice, at two different scales. Small: a packaging visibility bonus that arose from doing the classifier research properly. Large: a platform-wide position on how Invoca should represent data to its own customers which came of taking "help pick a classifier" seriously enough to go looking at real configurations instead of redesigning the picker UI based on assumptions or anecdotes.
+This project produced value nobody asked for, twice, at two different scales. Small: a we could lead users to select qualifiers that were part of their current packad, while enticing them with capabilities that were not. Large: a platform-wide position on how Invoca should represent data to its own customers which came of taking "help pick a classifier" seriously enough to go looking at real configurations instead of redesigning the picker UI based on assumptions or anecdotes.
 
 The hard part of design leadership isn't generating the idea; design teams generate ideas constantly. Patient and specific investigation lets you prove a bigger vision is sound before you ask anyone to bet on it. This project is the clearest example I have of that happening at every scale of a single piece of work, from UI details to a platform's information architecture.
 
