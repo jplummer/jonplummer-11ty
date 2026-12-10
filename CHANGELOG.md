@@ -9,6 +9,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Add a hidden portfolio list for o9 Solutions
 - Call Review Console: use - for every list
 - Cover-crop test: find the Monotasker card on any portfolio list page
+- O9 portfolio: cut the opening paragraph
 
 ## 2026-11-26
 
