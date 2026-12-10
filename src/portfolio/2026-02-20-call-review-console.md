@@ -44,9 +44,9 @@ We also learned that while customers often had several signals (behavioral class
 
 It was clear from the research that customers needed a handful of improvements:
 
-* Clearly visible filters with the most commonly-useful filters exposed by default
-* Metadata on each call in the list to help them scan the list for calls of interest, especially agent name, scorecard score, and call duration
-* The ability to filter and sort on scorecard scores
+- Clearly visible filters with the most commonly-useful filters exposed by default
+- Metadata on each call in the list to help them scan the list for calls of interest, especially agent name, scorecard score, and call duration
+- The ability to filter and sort on scorecard scores
 
 These weren't trivial to produce. The current design system minimized the visibility of filters in favor of leaving lots of space for data. The current calls list minimized the space given to the list, and those list items were unintelligible on their own.
 
@@ -72,10 +72,10 @@ The old call list squeezed the list and spent most page real estate on the detai
 
 We paid attention to small conveniences too, such as:
 
-* making it easy to copy a direct link to an individual call for sharing on other platforms
-* making it easy to download the call audio for inclusion in an agent's personnel file
-* allowing a manager to page through their search results from the call detail page
-* recapping the contents of the list view list item at the top of the call detail to preserve context
+- making it easy to copy a direct link to an individual call for sharing on other platforms
+- making it easy to download the call audio for inclusion in an agent's personnel file
+- allowing a manager to page through their search results from the call detail page
+- recapping the contents of the list view list item at the top of the call detail to preserve context
 
 ## Getting there wasn't clean
 
@@ -89,12 +89,12 @@ Another wrinkle: engineering teams at Invoca were not used to having their work 
 
 Post-launch we kept improving Call Review Console, allowing people to
 
-* search and filter on comments
-* mark a call as reviewed so managers didn't duplicate effort, and filter on this fact
-* in the list view, see which calls they had not yet looked at in this session
-* in the list view, which call they were just visiting the detail view of
-* see sentiment scores
-* fill in scorecard values manually
+- search and filter on comments
+- mark a call as reviewed so managers didn't duplicate effort, and filter on this fact
+- in the list view, see which calls they had not yet looked at in this session
+- in the list view, which call they were just visiting the detail view of
+- see sentiment scores
+- fill in scorecard values manually
 
 ## What came of it
 
