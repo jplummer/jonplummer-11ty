@@ -1,5 +1,15 @@
 This file shows all notable changes, formatted per [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), newest first.
 
+## 2026-12-09
+
+- Move agent rules to .agents/rules/*.md, linked from .claude and .cursor
+- Edit portfolio pages: Velop, Wemo, router setup, Datto, and the Invoca pieces
+- Small fixes to three posts; OG image for Too long, didn't read
+- Make /portfolio/ the connected-devices portfolio, with an intro
+- Add a hidden portfolio list for o9 Solutions
+- Call Review Console: use - for every list
+- Cover-crop test: find the Monotasker card on any portfolio list page
+
 ## 2026-11-26
 
 - Set the saas portfolio live with its intro and a featured four
@@ -7,6 +17,8 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Undated portfolio files, and featured and supporting cards
 - Add "tl;dr," held for 2026-11-27
 - `CLAUDE.md`: side project status is a controlled list
+- Update Lister and Usage-Chan side pages to match their repos
+- Bring the wcag-audit page up to date
 
 ## 2026-11-25
 
@@ -1112,4 +1124,4 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 
 
-Last deployed on 2026-11-26
+Last deployed on 2026-12-09
