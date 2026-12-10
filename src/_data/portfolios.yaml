@@ -19,43 +19,27 @@
 # `pnpm run test portfolios` checks this file.
 
 main:
-  # Every piece, newest first, as /portfolio/ showed them before this list existed (2026-11-09).
+  # This is now the connected-devices portfolio (as of 2026-12-03).
+  intro: |
+    These are devices and the software that runs them, where the box, the hardware, and the app have to work as one. The four at the top are Belkin's router setup, which ran through the box, the printed guide, and whichever software was current; Datto Secure Edge, a work-from-home network gateway with two lights and two audiences; Wemo's switches, sensors, and the app that ran them; and Velop's app-based setup and placement guidance for mesh Wi-Fi. Below them are the Linksys app redesign, my Medtronic MiniMed work, two ways I set the bar for Belkin's products (hardware behavior specifications, and EDIT, a framework designers could grade their software against), and two recent Invoca pieces: a hands-on prototype that ended up on the roadmap, and a concept video for an AI agent customers clamored for once we showed it to them.
+
+    The MiniMed pieces are from 2004–2008. They're here because they show hardware and software designed together for a regulated, safety-critical device: an insulin pump's interface, a watch remote for it, and the software physicians used to read what it recorded. It's never been easier to prototype a device and its behavior together. Side projects, where I do that on real hardware, also appear here.
   pieces:
-    - /portfolio/data-dictionary-prototype/
-    - /portfolio/invoca-ia-vision/
-    - /portfolio/coordinated-experience-prototype/
-    - /portfolio/call-review-console/
-    - /portfolio/sms-concept-video/
-    - /portfolio/field-guide-to-problem-statements/
-    - /portfolio/monotasker/
-    - /portfolio/invoca-design-system/
-    - /portfolio/what-even-is-a-concept-sprint/
-    - /portfolio/whither-critique/
-    - /portfolio/my-interview-with-invoca/
-    - /portfolio/datto-secure-edge/
-    - /portfolio/conference-talk-ux-philosophy/
-    - /portfolio/conference-talk-prioritizing-accessibility/
-    - /portfolio/cayuse-quick-yearly-accomplishments-presentation/
-    - /portfolio/super-service-blueprint/
-    - /portfolio/product-trio/
-    - /portfolio/discovery-interview-training/
-    - /portfolio/wgu-acceptance-criteria-for-patterns/
     - /portfolio/velop-whole-home-wifi-system/
-    - /portfolio/linksys-app-revitalization/
     - /portfolio/wemo-smart-home-accessories-and-app/
     - /portfolio/belkin-router-out-of-box/
-    - /portfolio/belkin-hardware-behavior-samples/
-    - /portfolio/belkin-values/
-    - /portfolio/belkin-edit-experience-framework/
+    - /portfolio/datto-secure-edge/
+    - /portfolio/linksys-app-revitalization/
+    - /portfolio/minimed-next-gen-pump-interface/
     - /portfolio/minimed-watch-concepts/
-    - /portfolio/minimed-virtual-patient/
     - /portfolio/carelink-pro-reports/
     - /portfolio/carelink-pro-main-interface/
-    - /portfolio/minimed-next-gen-pump-interface/
-    - /portfolio/baxter-bioscience-web-apps-and-email-templates/
-    - /portfolio/mann-consulting-website-2001/
-    - /portfolio/mann-consulting-identity-2001/
-    - /portfolio/goal-manager-identity-2001/
+    - /portfolio/minimed-virtual-patient/
+    - /portfolio/belkin-edit-experience-framework/
+    - /portfolio/belkin-hardware-behavior-samples/
+    - /portfolio/data-dictionary-prototype/
+    - /portfolio/sms-concept-video/
+    - /sides/usage-chan/
 
 saas:
   status: live
