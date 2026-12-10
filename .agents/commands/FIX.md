@@ -4,7 +4,7 @@ Systematic debugging workflow. Do not shotgun-debug.
 
 ## Before You Start
 
-If the bug involves Eleventy behavior (collections, data cascade, dates, pagination, templates), check `.cursor/rules/eleventy-debugging.mdc` first. Assume Eleventy is working correctly until proven otherwise.
+If the bug involves Eleventy behavior (collections, data cascade, dates, pagination, templates), check `.agents/rules/eleventy-debugging.md` first. Assume Eleventy is working correctly until proven otherwise.
 
 ## Steps
 

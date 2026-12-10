@@ -13,7 +13,7 @@ alwaysApply: true
 
 ## Prose
 
-- Voice, tone, and word choice follow `voice.mdc` in this directory. It is generated from `~/.agents/writing-rules.md` – edit the source, not the copy.
+- Voice, tone, and word choice follow `.agents/rules/voice.mdc` (Cursor loads it; Claude Code gets the same rules from `~/.claude/CLAUDE.md`). It is generated from `~/.agents/writing-rules.md` – edit the source, not the copy.
 - Don't shorten, flatten, or restructure prose to make it "scannable." Paragraph length, sentence length, asides, and hedges are the author's choices. Leave them.
 
 ## /sides/ pages

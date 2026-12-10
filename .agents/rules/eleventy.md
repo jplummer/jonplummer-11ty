@@ -16,7 +16,7 @@ alwaysApply: true
 **When encountering unexpected behavior, follow the debugging workflow:**
 
 1. **ASSUME ELEVENTY IS WORKING CORRECTLY** - Most "bugs" are misunderstandings of Eleventy's behavior
-2. **See `.cursor/rules/eleventy-debugging.mdc`** - This contains the systematic debugging process
+2. **See `.agents/rules/eleventy-debugging.md`** - This contains the systematic debugging process
 3. **Use Eleventy's debug mode** - Run `DEBUG=Eleventy* pnpm run build` to see what Eleventy is doing
 4. **Only then consider custom code** - After verifying Eleventy doesn't provide this, ask user before implementing
 

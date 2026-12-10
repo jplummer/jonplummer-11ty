@@ -2,6 +2,8 @@
 description: Conventions for Eleventy posts under src/posts (paths, front matter, drafts).
 globs: ['src/posts/**/*.md']
 alwaysApply: false
+paths:
+  - 'src/posts/**/*.md'
 ---
 
 ## Paths and filenames
