@@ -66,19 +66,21 @@ If you want to see how the code works:
 
 ### Instructions and memory
 
-Project rules live in `.agents/rules/*.mdc`. The `.mdc` format is Cursor's, but the content is plain markdown after a short YAML frontmatter block, so any tool can read them. Each tool reaches the same files through its own entry point:
+Project rules live in `.agents/rules/*.md`, plain markdown after a short YAML front matter block. That folder holds the only copy; each tool reaches it through links in its own folder, because each reads only its own extension:
 
-- **Cursor** reads `.cursor/rules/`, which is a symlink to `.agents/rules/`. Every rule carries `alwaysApply: true` in its frontmatter.
-- **Claude Code** reads `CLAUDE.md`, which imports the rules by `@` path along with `docs/commands.md`, `docs/authoring.md`, `docs/tests.md`, and `docs/designs/font-stack-exploration.md`. Slash commands come from `.claude/commands/`, a symlink to `.agents/commands/`.
+- **Claude Code** reads `.claude/rules/*.md`, links to the files in `.agents/rules/`. It checks the extension of the file a link points to, so a link to a `.mdc` file is skipped.
+- **Cursor** reads `.cursor/rules/*.mdc`, links with Cursor's extension that point to the same `.md` files. It checks the link's own name. `voice.mdc` is Cursor-only, generated from `~/.agents/writing-rules.md`.
 
-**Shared memory**: learnings from past sessions live in `docs/agent-memory.md`. Both agents are instructed to read the relevant section before working in an unfamiliar area and to append what they learn. `.agents/rules/memory.mdc` is a short pointer to that file, so the memory itself isn't loaded into every session.
+`CLAUDE.md` (Rules section) says how to add a rule. Slash commands come from `.claude/commands/`, a symlink to `.agents/commands/`.
 
-What to work on next, ideas for later, and what's been decided are in [docs/ideas.md](docs/ideas.md).
+**Shared memory**: learnings from past sessions live in `docs/agent-memory.md`. Both agents are instructed to read the relevant section before working in an unfamiliar area and to append what they learn. `.agents/rules/memory.md` is a short pointer to that file, so the memory itself isn't loaded into every session.
+
+What to work on next, ideas for later, and what's been decided are in `docs/ideas.md`.
 
 ### When debugging unexpected behavior
 
 **Assume Eleventy is working correctly** and follow the debugging workflow:
 
-- See `.cursor/rules/eleventy-debugging.mdc` for the systematic debugging process
+- See `.agents/rules/eleventy-debugging.md` for the systematic debugging process
 - Use Eleventy's debug mode: `DEBUG=Eleventy* pnpm run build`
 - Most "bugs" are actually misunderstandings of how Eleventy's features work
