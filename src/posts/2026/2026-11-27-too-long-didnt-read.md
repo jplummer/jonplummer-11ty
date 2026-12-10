@@ -3,7 +3,8 @@ title: tl;dr
 layout: layouts/single_post.njk
 date: "2026-11-27"
 tags: post
-description: "What to do when an agent blithely mentions that it read only part of a file."
+description: What to do when an agent blithely mentions that it read only part of a file.
+ogImage: /assets/images/og/v2/2026-11-27-too-long-didnt-read.png
 ---
 Does this sound familiar?
 
