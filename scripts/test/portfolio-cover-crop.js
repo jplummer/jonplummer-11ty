@@ -129,18 +129,38 @@ function validateTemplateAndPost(result) {
   }
 }
 
+// Monotasker's card can sit in any portfolio list (src/_data/portfolios.yaml), so look
+// for it on /portfolio/ and every /portfolio/<list>/ page that was built.
+function builtPortfolioListPages() {
+  const dir = path.join(ROOT, '_site/portfolio');
+  if (!fs.existsSync(dir)) return [];
+  const pages = [path.join(dir, 'index.html')];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) pages.push(path.join(dir, entry.name, 'index.html'));
+  }
+  return pages.filter((p) => fs.existsSync(p));
+}
+
 function validateBuiltHtml(result) {
-  const htmlPath = path.join(ROOT, '_site/portfolio/index.html');
-  if (!fs.existsSync(htmlPath)) {
+  const pages = builtPortfolioListPages();
+  if (pages.length === 0) {
     return;
   }
-  const html = fs.readFileSync(htmlPath, 'utf8');
-  const fileObj = addFile(result, htmlPath, 'portfolio/index.html');
-  const articleMatch = html.match(/<article class="portfolio-item" id="monotasker"[^>]*>/);
+  let htmlPath = pages[0];
+  let articleMatch = null;
+  for (const page of pages) {
+    const match = fs.readFileSync(page, 'utf8').match(/<article class="portfolio-item" id="monotasker"[^>]*>/);
+    if (match) {
+      htmlPath = page;
+      articleMatch = match;
+      break;
+    }
+  }
+  const fileObj = addFile(result, htmlPath, path.relative(path.join(ROOT, '_site'), htmlPath));
   if (!articleMatch) {
     addIssue(fileObj, {
       type: 'portfolio-cover-crop',
-      message: 'Built portfolio HTML missing article#monotasker',
+      message: 'No built portfolio list page has article#monotasker',
       ruleId: 'portfolio-cover-crop',
     });
     return;
