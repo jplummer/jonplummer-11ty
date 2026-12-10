@@ -8,7 +8,21 @@ coverPosition: center 16%
 description: "Velop mesh WiFi system design featuring app-based setup, node detection, placement guidance, and network visualization for whole-home coverage."
 ogImage: /assets/images/og/v2/2020-07-03-velop-whole-home-wifi-system.png
 ---
-The Velop Whole-Home Wi-Fi System is a collection of identical routers that work together to behave as a single virtual device, blanketing your home in fast and strong Wi-Fi coverage without the usual degradation in speed provided by traditional range extenders. They connect to each other wirelessly over dedicated channels, or can be connected via wire, distributing Wi-Fi radios and Ethernet ports around your home where you need them.
+The Velop Whole-Home Wi-Fi System is a set of identical routers that work together as a single virtual device, blanketing your home in fast, strong Wi-Fi without the speed loss of traditional range extenders. The nodes connect to each other wirelessly over dedicated channels, or by wire, putting Wi-Fi radios and Ethernet ports around your home where you need them.
+
+## What I did
+
+I was software and firmware product owner, and I led the UX, UI, Industrial Design, and Mechanical Engineering teams. I set the core experience attributes of the product, served as Scrum product owner on several blended hardware and software teams at once, developed the software roadmap, and co-developed the hardware roadmap.
+
+## Setup as a conversation between the node and the app
+
+One Velop node is a strong router on its own – we put a lot of work into solid wireless performance – and two or three cover a larger home with excellent range and speed. But the app couldn't know in advance whether someone was setting up one node or three, and every node looks the same. So we had the node and the app work through setup together.
+
+The app uses the phone's Bluetooth radio to find a powered node that hasn't been set up yet. If several are plugged in, it picks one, makes it blink pink, and says "we're setting up the pink one." It offers that node securely and sets it up around whatever is already on the network, if anything. From there the app shows what the node's LED is doing and explains it. When the app asks for something physical, like plugging in a cable, the node reports that it happened and the app thanks you. The node speaks through its LED and through the app, and the two always match.
+
+That's also why setup happens in an app. Finding and offering a node took the phone's Bluetooth radio, and a web page couldn't use it on an iPhone.
+
+Each step gives people only the instructions and decisions it needs: which parts of the bundle to pick up, how much of the old network to take apart, and what the app has already worked out about their Internet connection. As each node joins, the app shows the network growing.
 
 {% portraitGrid %}
 
@@ -40,16 +54,24 @@ The Velop Whole-Home Wi-Fi System is a collection of identical routers that work
 *The bundle may have more nodes; now is the time to set up the next one.*
 
 ![Velop app placement guidance for additional nodes](/assets/images/2022/12/SET_260-576x1024.png)
-*Placement of additional nodes was a key challenge in early product testing. A little guidance goes a long way: the screen prepares you to place an additional node with a picture instead of a number. The cutaway illustration of a house, kitchen to entry, with a coverage bubble over each spot a node might go and the bubbles overlapping just enough. "Wherever you want coverage, but within range of another node" is the whole rule – the overlap in the drawing makes that concrete.*
+*Placement was the hardest part of setup for people in beta. The screen prepares you to place the next node with a picture instead of a number: a cutaway of a house, kitchen to entry, with a coverage bubble over each spot a node might go and the bubbles overlapping just enough. A new node goes about halfway to the dead spot, where it can see both the dead spot and a working node – the overlap in the drawing makes that concrete.*
 
 {% endportraitGrid %}
 
-One Velop node is a very nice Wi-Fi router, and two or three will provide excellent range and speed for larger homes. To make setting up this multi-unit system as straightforward as possible we devised an app-based routine that detects available nodes and offers them to the user, walks them through the minimal wiring tasks necessary, detects their Internet settings, assists with the placement of nodes, and shows their network growing as they succeed in setting up each node in turn.
+## What beta and launch taught us
 
-The app couldn't know in advance whether someone was setting up one node or three, so we hunted for parts of the process we could automate away. We landed on having the app use the phone's Bluetooth radio to find and offer unconfigured nodes. We tested this extensively; people found the detection and offering of each new node magical, and because each step gave them only the instructions and decisions it needed, setup success rates were very high. The Linksys and Belkin mesh routing portfolios won CES Innovation Awards in 2018 and 2019.
+Placement surprised us, first in beta and again after launch, and we went after it right away. People made two opposite mistakes. Some plugged in every node at once, or set them up right next to each other. Others put a new node in the dead spot they wanted to fix. The right place is about halfway there, where the node can see both the dead spot and a working node.
 
-The industrial design is a strong counterpoint to traditional "dead bug" networking products, incorporating 360° design, thoughtful cable management, and a simple yet informative single LED indicator. This makes for a product that people don't feel they need to hide behind furniture or in a closet. The tall narrow shape has a small footprint, yet elevates internal antennas for the best possible wireless performance.
+Amazon and BazaarVoice reviews and support forums carried scattered reports of trouble adding a second or third node, and product ratings dipped, partly because of it. We shipped an app release that explained placement better and told people to start with one node.
 
-My role: Software and firmware product owner, and leader of the UX, UI, Industrial Design, and Mechanical Engineering teams. Determined core experiential attributes of product, and served as Scrum product owner on multiple blended teams simultaneously. Developed software roadmap and co-developed hardware roadmap.
+After that release, the complaints about adding nodes stopped, product ratings recovered, and support calls went down. The Linksys and Belkin mesh routing portfolios won CES Innovation Awards in 2018 and 2019.
 
-Lessons learned: Mixed product ownership is tricky, made less so when the co-owners have distinct areas of focus yet conspire to make a very nice product together. In volleyball one is often told to "improve the ball," to make the job of those around you at least slightly easier with each touch. If co-owners do this they can make a fine thing, indeed.
+## The hardware
+
+The industrial design is a strong counterpoint to traditional "dead bug" networking products, with 360° design, thoughtful cable management, and a simple yet informative single LED indicator. People don't feel they need to hide it behind furniture or in a closet. The tall, narrow shape has a small footprint, yet lifts the internal antennas for the best possible wireless performance.
+
+Each node has two Ethernet ports, by choice. Our research showed that most households used no more than one or two ports on their central router, and would much rather have a port somewhere they didn't have one. A second or third node puts one there.
+
+## Lessons learned
+
+Mixed product ownership is tricky, made less so when the co-owners have distinct areas of focus yet conspire to make a very nice product together. In volleyball one is often told to "improve the ball," to make the job of those around you at least slightly easier with each touch. If co-owners do this they can make a fine thing, indeed.

@@ -5,12 +5,12 @@ date: "2025-10-25"
 tags: portfolio
 coverImage: 2024/10/cko-sms-concept-video-8-still.png
 coverPosition: center top
-description: A concept sprint at Invoca settled what our first AI SMS agent should do. This demo video showed customers the experience, and they asked when it would ship.
+description: A concept sprint at Invoca settled what our first AI SMS agent should do. This demo video showed customers the consumer experience and the data collected; they asked when it would ship.
 ogImage: /assets/images/og/v2/2024-10-25-sms-concept-video.png
 ---
 Invoca had been discussing an AI-powered SMS agent for months. But what should it do? What use case would be appealing to our customers for our first foray into conversational agents?
 
-I ran a concept sprint that arrived at this simple workflow: when someone calls after hours or during a peak period, have the IVR offer them an SMS option. Over SMS, qualify them via AI, then route them to the right human agent with full context when one becomes available. Customers loved it and asked if it was shipping already.
+I ran a concept sprint that arrived at a simple workflow: when someone calls after hours or during a peak period, have the IVR offer them an SMS option. Over SMS, qualify them via an AI-powered conversation, then route them to the right human agent with full context when one becomes available. Of the six customers we interviewed in the concept sprint, five loved it and asked if it was shipping already. All of them saw the value in having a machine pre-qualify prospects so that human agents could devote attention to the highest-priority people.
 
 ## The demo video
 

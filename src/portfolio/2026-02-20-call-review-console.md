@@ -6,18 +6,22 @@ tags: portfolio
 coverImage: 2026/02/New_Calls_List.png
 coverPosition: 72% 30%
 coverZoom: 1.1
-description: Call center quality managers couldn't find the right calls to use to coach their agents. We fixed that.
+description: Call center quality managers couldn't find the right calls to use to coach their agents. We brought them scores and filtering, and they rewarded us with triple the revenue for this area.
 ogImage: /assets/images/og/v2/2026-02-20-call-review-console.png
 ---
 ## The situation
 
-Call center quality managers have a needle-in-a-haystack problem. Thousands of calls, but one coaching session per agent per week with time to talk over a few calls at most. The tools to find the right calls to review didn't exist in the Invoca platform, so we built them.
+Call center quality managers have a needle-in-a-haystack problem. There are thousands of recorded calls, but just one coaching session per agent per week with time to talk over a few calls at most. The tools to find the right calls to review didn't exist in the Invoca platform, so we built them.
 
-At its core, Invoca is conversation intelligence software: tools that help analyze conversations between businesses and their customers. One high-stakes job in any call center is quality management: a manager finding the right calls to review, scoring agents against a rubric, and using those calls to coach agent performance. Before Call Review Console, managers sampled calls at random, hoping to catch a teachable moment or an example of good behavior. That made their coaching inconsistent and low-bandwidth and the preparation for that coaching arduous and ineffective.
+At its core, Invoca is conversation intelligence software, tools that help analyze conversations between businesses and their customers. One high-stakes job in any call center is quality management: a manager finding the right calls to review, scoring agents against a rubric, and using those calls to coach agent performance. Before Call Review Console, managers sampled calls at random, hoping to catch a teachable moment or an example of good behavior. That made their coaching inconsistent and low-bandwidth and the preparation for that coaching arduous and ineffective.
 
 ## My role
 
-I led the UX team on this project as Director of UX. Call Review Console was a major product launch spanning multiple engineering teams and several months of contentious work. I was responsible for overall design direction, managed the designers on the feature, and mentored the product manager.
+I led the UX team on this project as Director of UX. Call Review Console was a major product launch spanning multiple engineering teams and several months of contentious work. I was responsible for overall design direction, managed the designers on the feature, and mentored the product manager. Critical decisions I helped with included:
+
+- We felt we could move faster by making a new call review tool alongside the existing calls report, which was also used by marketers, thus not disturbing the work of two customer types.
+- Based on usage metrics we felt we needed to establish new interaction patterns to make the crucial filtering capabilites of the tool more apparent to users.
+– Based on direct research we felt we needed to add identifying information and scores to the calls in the calls list so that they could be recognized as potentially interesting.
 
 ## The challenge
 
@@ -31,14 +35,14 @@ Reviewing calls to find teachable moments was a time-consuming, hit-or-miss affa
 
 ## How we worked
 
-As we spoke to contact center customers large and small we learned that this unsatisfying process was essentially the same regardless of the experience level of the QA manager, the size of the department, the industry, or whether the agents were high-turnover or long-tenured. Every dimension that we expected might affect customer behavior, didn't. The process needed to be made more informative and straightforward for all of them.
+As we spoke to contact center customers large and small we learned that this unsatisfying process was essentially the same regardless of the experience level of the QA manager, the size of the department, the industry, or whether the agents were high-turnover or long-tenured. Every dimension that we expected might affect customer behavior, did not. The process needed to be made more informative and straightforward for all of them.
 
 ![Vision of a new call review process](/assets/images/2026/02/New_Call_Review_Process.png)
 *In particular, users needed to be led to operate the most useful filters, and be able to see from skimming the list which calls might be interesting, rather than having to click each one to learn about it.*
 
 We also learned that while customers often had several signals (behavioral classifiers) and at least one scorecard configured based on those signals, it was difficult to find calls based on those scores – the value of those scorecards was essentially buried.
 
-It was clear from the research that customers needed a small handful of improvements:
+It was clear from the research that customers needed a handful of improvements:
 
 * Clearly visible filters with the most commonly-useful filters exposed by default
 * Metadata on each call in the list to help them scan the list for calls of interest, especially agent name, scorecard score, and call duration
@@ -75,9 +79,9 @@ We paid attention to small conveniences too, such as:
 
 ## Getting there wasn't clean
 
-A critical decision was made by product leadership, informed by the local engineering team, at the beginning of this project: to deliver a call-center-focused call review experience by building a new UI alongside the existing calls list rather than reworking it. This was attractive to product management because it was believed that this would be the quicker path to launch, and because we could focus on serving contact center folks rather than also having to figure out how to accommodate marketers. Since marketers were the primary users of Invoca, disrupting their workflows would be especially dangerous.
+A critical decision was made by product leadership, informed by the local engineering team, at the beginning of this project: to deliver a call-center-focused call review experience by building a new UI alongside the existing calls list rather than reworking it. This was attractive to product management because it was believed that this would be the quicker path to launch, and because we could focus on serving contact center folks rather than also having to figure out how to accommodate marketers. Since marketers were the primary users of Invoca, disrupting their workflows would be especially dangerous. I was happy to support reducing the blast radius of the project in this way.
 
-The call-center-focused engineering scrum team agreed, but there was great disconcert elsewhere in the engineering organization. Objections from outside the project team would come up repeatedly during development, requiring product and design leaders such as myself to repeatedly practice goal maintenance – the habit of returning attention to users, and the value we were hoping to bring them, to manage or dispel internally-focused objections. (I mention goal maintenance in my recent post about product vision: [Vision isn't magic](/2026/07/09/vision-is-not-magic/).) Goal maintenance also proved critical as the engineering team's local management changed hands twice during the project, and the head of call center product management also left.
+The call-center-focused engineering scrum team agreed, but there was great disconcert elsewhere in the engineering organization. Objections from outside the project team would come up repeatedly during development, requiring product and design leaders such as myself to practice goal maintenance – the habit of explicitly returning attention to users and the value we were hoping to bring them, to manage or dispel internally-focused objections. (I mention goal maintenance in my recent post about product vision: [Vision isn't magic](/2026/07/09/vision-is-not-magic/).) Goal maintenance also proved critical as the scrum team's management changed hands twice during the project, and the head of call center product management also left the firm.
 
 Another wrinkle: engineering teams at Invoca were not used to having their work reviewed by UX people. Often they did not ask questions of UX at all, just plowing through implementation and making decisions on their own that deserved trio discussion. And when we pointed out that UX wanted not just to see demos but comment on them, objections of "raising a gate" and "wasteful delay" arose. SPAN metrics to the rescue – once we showed that UX questions were typically answered within hours, and by short discussion if need be, the correct framing emerged: "it's like code review, but for UX."
 
@@ -94,7 +98,7 @@ Post-launch we kept improving Call Review Console, allowing people to
 
 ## What came of it
 
-Initial customer response was enthusiastic, with key customers reporting that they were able to spend less time and deliver higher-quality feedback to their call center agents. Usage of the original list view dropped to less than half. Sales engineers reported a lift of 12% that they largely attribute to Call Review Console, though this is anecdotal and there are many confounds. Over the year and a half following Call Review Console's initial launch, sales to contact center customers grew from ~$4MM to $12MM+ ARR.
+Initial customer response was enthusiastic, with key customers reporting that they were able to spend less time and deliver higher-quality feedback to their call center agents. Usage of the original list view dropped to less than half, and customer success managers' caseload fell by a fifth. Sales engineers reported a lift of 12% that they largely attribute to Call Review Console, though this is anecdotal and there are many confounds. Over the year and a half following Call Review Console's initial launch, sales to contact center customers grew from ~$4MM to $12MM+ ARR.
 
 *I've been loving the beta and now my agents know where they stand, hint hint.*<br>*– Call Center Leader at a national automotive retailer*
 

@@ -10,7 +10,7 @@ ogImage: /assets/images/og/v2/2018-12-10-wemo-smart-home-accessories-and-app.png
 ---
 2013 UX Award Silver, Best Consumer Device. 2015 IDSA IDEA Bronze, Wemo Insight Switch. 2019 CES Innovation Award, Wemo 3-Way Light Switch.
 
-Wemo started as a single idea done well: a plug-in switch and a motion sensor you could see and control from your phone, from anywhere. It grew fast – Insight, a light switch, LED lighting, a heater, humidifier, slow-cooker, a dimmer, and eventually Wemo Mini. Growth came easier than discipline.
+Wemo started as a single idea done well: a plug-in switch and a motion sensor you could see and control from your phone, from anywhere. It grew fast – Insight, a light switch, LED lighting, a heater, humidifier, slow-cooker, a dimmer, and eventually Wemo Mini. It was a new category for Belkin. Growth came easier than discipline.
 
 ![The early WeMo product line](/assets/images/2022/12/devices_withhand-1024x761.png)
 *The line as it stood early on. A switch, a motion sensor, and an app.*
@@ -286,9 +286,7 @@ A partner's sense of itself has to be compatible with yours, and their products 
 
 People notice when you don't refresh visually, even while the functionality keeps growing. Wemo went through five distinct looks in seven years, and almost every one of them was set in motion by an iOS release changing what current looked like. Designing on someone else's platform means re-learning your own product's appearance on their schedule, and the work of keeping a system coherent through those resets never appears on any roadmap.
 
-And setup deserves more of your organization's attention than it will ever ask for. It's the one moment where the hardware, the packaging, the firmware, the app, and the person are all in the same room at the same time.
-
-What's at stake there is confidence, and I drew that argument before there was a product to make it about.
+Setup deserves a lot of your organization's attention; it's the one moment where the hardware, the packaging, the firmware, the app, and the person are all in the same room at the same time, and where failure is especially costly. Customer confidence is at stake, and without supporting that confidence you'll have support calls and returns.
 
 ![Index card sketch of two satisfaction curves over time](/assets/images/2018/12/wemo-sketch-2011-confidence-curve.jpg)
 *March 2011, on an index card. Satisfaction up the side, time across. One path climbs. The other drops into the hatched trough at setup and spends the rest of the relationship crawling back toward neutral, never catching the first line.*

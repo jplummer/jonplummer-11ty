@@ -13,7 +13,9 @@ A person who got the wiring wrong was dead in the water, with no hope of recover
 
 So we took some of that work away from them entirely. Cables already connected, fewer sockets to choose between, and an instruction attached to each part that was still theirs to plug in.
 
-Fixes like that get made in the box, weeks before anything is printed, by people who don't think of themselves as working on setup. That is the other thing the study made plain. Setup never lived in one place. At any given moment it ran through three things at once: the box, the printed quick install guide, and whichever piece of software was current. The software kept changing – a CD at first, then a web interface served by the router itself, later an app – and each of the three was owned by a different group working to a different schedule. A person doesn't experience three channels. They experience one evening that either ends with the internet working or doesn't.
+Fixes like that get made in the box, weeks before anything is printed, by people who don't think of themselves as working on setup. That is the other thing the study made plain. Setup never lived in one place. At any given moment it ran through three things at once: the box, the printed quick install guide, and whichever piece of software was current. The software kept changing – a CD at first, then a web interface served by the router itself, later an app – and each of the three was owned by a different group working to a different schedule. A person doesn't experience three channels. They have one evening that either ends with the internet working or not.
+
+Getting that experience right paid off. Across the whole run, router support calls fell by roughly 70%, and an entire class of wiring-related calls went nearly to zero. The second is especially gratifying since we went after those calls directly.
 
 ## What I did
 
@@ -109,8 +111,6 @@ The power modem got the same treatment.
 ![Whiteboard sketch of the packout showing the router with pre-connected cables, a fold-out guide, and a CD tucked behind](/assets/images/2016/03/router-setup-packout-whiteboard.jpg)
 *Working the power modem packout out with industrial design and packaging. Cables pre-connected to the router so there's one fewer connection to get wrong, a tag on the RJ11 cable, the power supply coiled loose, the fold-out guide above, and the CD tucked in behind.*
 
-Across the whole run of it, router support calls fell by roughly 70%, and an entire class of wiring-related calls went nearly to zero. The second one is the measure I trust most, because it's the one the design was aimed at directly.
-
 ## Half of setup came from a device that wasn't online yet
 
 The hardest structural problem in this project has nothing to do with copy or layout. A router at the moment of setup is a computer with no internet connection. Anything you want to show a person – help text, a troubleshooting article, a firmware image, a translated string – either already lives on the router or has to come from a server the router can't reach yet.
@@ -189,9 +189,7 @@ Holding one LED language across all of it, so that blinking amber meant the same
 
 ## What carried forward
 
-The lessons went with me into Velop, the Linksys mesh system, where setup has a harder job to do. There isn't one device to configure. There are several, and they have to be placed around a house.
-
-Velop went app-only, chosen for technical expediency. The app uses Bluetooth to find unconfigured nodes nearby and offer them to you, which takes away the worst step in the older flow, where a person has to leave the app, join a network the device is broadcasting, and come back. It's a trade. The app can do something no browser could, and in exchange setup now requires a phone.
+We took these lessons into [Velop](/portfolio/velop-whole-home-wifi-system/), the Linksys mesh system, where a person had several devices to place around a house instead of just one to configure.
 
 ## Lessons learned
 
@@ -203,4 +201,4 @@ The emotional part of setup isn't decoration. Done well it makes a person believ
 
 The software channel kept changing and the other two didn't. Whatever is most durable in a setup experience ends up carrying the most weight, and it's usually the part nobody in the building thinks of as design.
 
-None of it was ever "finished" and set aside. The box, the guide, and the software each got better across a decade of products, and most of that improvement came from watching people fail at the previous version. Shipping is where you find that out.
+None of it was ever "finished" and set aside. The box, the guide, and the software each got better across a decade of products, and most of that improvement came from watching people wrestle with the previous version. Testing and shipping are where you do that.
