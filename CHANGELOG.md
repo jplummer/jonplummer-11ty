@@ -11,6 +11,9 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Cover-crop test: find the Monotasker card on any portfolio list page
 - O9 portfolio: cut the opening paragraph
 - Portfolio intro: name the top four in card order
+- Index on main: fff0af02 Fix typos in IA vision, Call Review Console, and Velop
+- On main: summary block (role/team/result), 2026-12-09
+- Fix typos in IA vision, Call Review Console, and Velop
 
 ## 2026-11-26
 
