@@ -7,12 +7,12 @@ coverImage: 2022/12/SET_103.jpg
 coverPosition: center 16%
 description: "Velop mesh WiFi system design featuring app-based setup, node detection, placement guidance, and network visualization for whole-home coverage."
 ogImage: /assets/images/og/v2/2020-07-03-velop-whole-home-wifi-system.png
+role: "Software and firmware product owner, and Scrum product owner on several blended hardware and software teams at once; set the core experience attributes, developed the software roadmap, and co-developed the hardware roadmap"
+team: "Two UX designers, two UI designers, two industrial designers, a mechanical engineer, and a lead and a second software product manager, partnering closely with a firmware and hardware product manager and a hardware product development manager"
+result: "Linksys' first mesh Wi-Fi system, opening a new product sub-category. After a setup snag in beta and at launch, research and an app release stopped complaints about adding nodes; product ratings recovered and support calls went down"
+recognition: "2018 and 2019 CES Innovation Awards and TWICE Picks Awards, Linksys and Belkin mesh routing portfolios"
 ---
 The Velop Whole-Home Wi-Fi System is a set of identical routers that work together as a single virtual device, blanketing your home in fast, strong Wi-Fi without the speed loss of traditional range extenders. The nodes connect to each other wirelessly over dedicated channels, or by wire, putting Wi-Fi radios and Ethernet ports around your home where you need them.
-
-## What I did
-
-I was software and firmware product owner, and I led the UX, UI, Industrial Design, and Mechanical Engineering teams. I set the core experience attributes of the product, served as Scrum product owner on several blended hardware and software teams at once, developed the software roadmap, and co-developed the hardware roadmap.
 
 ## Setup as a conversation between the node and the app
 
@@ -64,7 +64,7 @@ We were surprised by difficulties users had with placing their nodes, first in b
 
 Amazon and BazaarVoice reviews and support forums carried scattered reports of trouble adding a second or third node, and product ratings dipped, partly because of it. We shipped an app release that explained placement better and told people to work with one node. We also made sure that the app and node worked together to signal which one we were working with in case multiple unconfigured nodes were powered at once.
 
-After that release, the complaints about adding nodes stopped, product ratings recovered, and support calls went down. The Linksys and Belkin mesh routing portfolios won CES Innovation Awards in 2018 and 2019.
+After that release, the complaints about adding nodes stopped, product ratings recovered, and support calls went down.
 
 ## The hardware
 

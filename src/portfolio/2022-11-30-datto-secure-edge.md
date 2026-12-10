@@ -8,6 +8,8 @@ coverPosition: center center
 coverZoom: 1
 description: A work-from-home network gateway with two lights and two audiences – the homeowner who plugged it in and the IT department responsible for keeping it running.
 ogImage: /assets/images/og/v2/2022-11-30-datto-secure-edge.png
+role: "Led the improvement of the AP421's setup and authentication flow for Datto, at Concentric Sky"
+team: "A designer and a lead software engineer, working with Datto"
 ---
 ## The situation
 
@@ -15,7 +17,7 @@ Imagine bringing your work laptop home and connecting to your corporate network 
 
 An MSP (Managed Services Provider), the IT company a business hires to manage its network, sends the device to an employee's home, and from that point on it has to serve two different groups at once: the employee who plugged it in wants an easy, reliable setup and fast access to their work, and the MSP who's actually responsible for it working wants it to work and to be easily able to fix things when it goes wrong.
 
-At Concentric Sky, I led the improvement of the AP421's setup and authentication flow for Datto: the LED behavioral key, the state diagram that reconciles all four setup modes, the authentication and session logic that ties the device to Datto's network, and a full redline of the printed setup guide. The job was making sure the device's lights, its captive portal, and its companion app all told the same story about the same system.
+The work covered the LED behavioral key, the state diagram that reconciles all four setup modes, the authentication and session logic that ties the device to Datto's network, and a full redline of the printed setup guide. The job was making sure the device's lights, its captive portal, and its companion app all told the same story about the same system.
 
 The project was constrained a bit: Datto was in a hurry, and they were repurposing an existing product, so the board, enclosure, silkscreen, and several functions of the hardware were already locked. This is not ideal, but it is incredibly common when hardware companies are trying to respond to new opportunities quickly. We had to make the setup process and device behavior fit the capabilities and appearance of that existing device, not design something custom for the situation.
 

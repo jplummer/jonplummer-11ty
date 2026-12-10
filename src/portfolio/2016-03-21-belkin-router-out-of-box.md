@@ -6,10 +6,14 @@ tags: portfolio
 coverImage: 2022/12/Screenshot2017-06-0321.17.37.png
 description: "At any moment setup ran through three things at once – the box, the printed guide, and whichever software was current. The software kept changing. The other two had to hold."
 ogImage: /assets/images/og/v2/2016-03-21-belkin-router-out-of-box.png
+role: "UX manager when it started, later setting direction across G, N, power modem, and AC router lines"
+team: "With one senior UX designer, industrial design, packaging, product management, the front-end software team, and Customer Care"
+result: "Router support calls down roughly 70%; wiring-related calls nearly to zero"
+recognition: "2011 Best of CES, Belkin router family"
 ---
 An in-home study asking people to replace their existing router with one of three Belkin routers showed us how much work we had to do. People surprised us at every turn – losing the instructions, getting turned around inside them, not knowing which cable was which, plugging things into the wrong places. One nice lady plugged the power supply into the headphone jack on her computer, because it sort of looked like it belonged there and she had missed the step where she was supposed to give the router power.
 
-A person who got the wiring wrong was dead in the water, with no hope of recovery. There's no error message for a cable in the wrong socket, no screen to go back to, and nothing anywhere in the process that could tell them what had happened or how to get out of it. They were simply stuck. And it happened far more often than we had expected going in.
+A person who got the wiring wrong was dead in the water with no hope of recovery. There's no error message for a cable in the wrong socket, no screen to go back to, and nothing anywhere in the process that could tell them what had happened or how to get out of it. They were simply stuck. And it happened far more often than we had expected going in.
 
 So we took some of that work away from them entirely. Cables already connected, fewer sockets to choose between, and an instruction attached to each part that was still theirs to plug in.
 
@@ -19,9 +23,7 @@ Getting that experience right paid off. Across the whole run, router support cal
 
 ## What I did
 
-This ran the length of my time at Belkin. It began on the G routers and went on through several N series, a power modem, and AC.
-
-I was UX manager when it started, and I did the work: the diagnostic in-home studies, the setup flow drawn across the channels, the usability testing. I also cajoled Customer Care into analyzing and reporting call data in ways that could spur action in Design and Product Management, which took longer than the design work did. As it went on I moved up, and the later stretches of it I was setting direction for rather than drawing.
+This ran the length of my time at Belkin. Early on I did the work myself, with a senior designer: the diagnostic in-home studies, the setup flow drawn across the channels, the usability testing. I also cajoled Customer Care into analyzing and reporting call data in ways that could spur action in design and product management, which took longer than the design work did. In the later stretches I was setting direction rather than drawing.
 
 ## The original promise of setup
 

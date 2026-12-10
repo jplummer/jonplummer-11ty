@@ -974,6 +974,26 @@ article.portfolio-detail section::after {
   grid-column: 2;
 }
 
+/* Portfolio summary block: role, team, result at the top of a case study.
+   Labels match the quiet uppercase side-project status line. */
+dl.portfolio-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+
+  & dt {
+    font-size: var(--font-size-quiet);
+    line-height: var(--line-height-quiet);
+    color: var(--text-color-light);
+    text-transform: uppercase;
+  }
+
+  & dd {
+    margin: 0;
+  }
+}
+
 /* Portfolio Detail Styles */
 article.portfolio-detail {
   & header {

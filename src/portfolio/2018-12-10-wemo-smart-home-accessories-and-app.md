@@ -7,9 +7,11 @@ coverImage: 2022/12/wemo-nest-device-list.png
 coverPosition: center top
 description: "Belkin's home automation line – switches, sensors, and the app that ran them. Setup as the moment of truth, rules people could say out loud, and what it took to be one system among several."
 ogImage: /assets/images/og/v2/2018-12-10-wemo-smart-home-accessories-and-app.png
+role: "Made the formative experience sketches for the line and led the UX team while influencing product leadership into the shape of the line, then led the design of the app and hardware behavior"
+team: "Two, then three senior designers reporting to me directly, later through one of them who stepped into the manager role"
+result: "A new category for Belkin: an estimated $20 million in new revenue"
+recognition: "2013 UX Award Silver, Best Consumer Device; 2015 IDSA IDEA Bronze, Wemo Insight Switch; 2019 CES Innovation Award, Wemo 3-Way Light Switch"
 ---
-2013 UX Award Silver, Best Consumer Device. 2015 IDSA IDEA Bronze, Wemo Insight Switch. 2019 CES Innovation Award, Wemo 3-Way Light Switch.
-
 Wemo started as a single idea done well: a plug-in switch and a motion sensor you could see and control from your phone, from anywhere. It grew fast – Insight, a light switch, LED lighting, a heater, humidifier, slow-cooker, a dimmer, and eventually Wemo Mini. It was a new category for Belkin. Growth came easier than discipline.
 
 ![The early WeMo product line](/assets/images/2022/12/devices_withhand-1024x761.png)
