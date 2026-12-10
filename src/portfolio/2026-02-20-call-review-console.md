@@ -8,20 +8,15 @@ coverPosition: 72% 30%
 coverZoom: 1.1
 description: Call center quality managers couldn't find the right calls to use to coach their agents. We brought them scores and filtering, and they rewarded us with triple the revenue for this area.
 ogImage: /assets/images/og/v2/2026-02-20-call-review-console.png
+role: "Set design direction, managed the designers on the feature, and mentored one product manager"
+team: "The lead designer and a part-time design helper on the feature, two product managers, and two scrum teams"
+result: "After launch, contact-center sales grew from about $4MM to $12MM+ ARR in 18 months, and CSM caseload fell by a fifth"
 ---
 ## The situation
 
 Call center quality managers have a needle-in-a-haystack problem. There are thousands of recorded calls, but just one coaching session per agent per week with time to talk over a few calls at most. The tools to find the right calls to review didn't exist in the Invoca platform, so we built them.
 
 At its core, Invoca is conversation intelligence software, tools that help analyze conversations between businesses and their customers. One high-stakes job in any call center is quality management: a manager finding the right calls to review, scoring agents against a rubric, and using those calls to coach agent performance. Before Call Review Console, managers sampled calls at random, hoping to catch a teachable moment or an example of good behavior. That made their coaching inconsistent and low-bandwidth and the preparation for that coaching arduous and ineffective.
-
-## My role
-
-I led the UX team on this project as Director of UX. Call Review Console was a major product launch spanning multiple engineering teams and several months of contentious work. I was responsible for overall design direction, managed the designers on the feature, and mentored the product manager. Critical decisions I helped with included:
-
-- We felt we could move faster by making a new call review tool alongside the existing calls report, which was also used by marketers, thus not disturbing the work of two customer types.
-- Based on usage metrics we felt we needed to establish new interaction patterns to make the crucial filtering capabilities of the tool more apparent to users.
-- Based on direct research we felt we needed to add identifying information and scores to the calls in the calls list so that they could be recognized as potentially interesting.
 
 ## The challenge
 
@@ -49,6 +44,8 @@ It was clear from the research that customers needed a handful of improvements:
 - The ability to filter and sort on scorecard scores
 
 These weren't trivial to produce. The current design system minimized the visibility of filters in favor of leaving lots of space for data. The current calls list minimized the space given to the list, and those list items were unintelligible on their own.
+
+Usage metrics backed the research: making the crucial filtering capabilities apparent would take new interaction patterns.
 
 Competitive and para-competitive analysis revealed a well-established filtering pattern that we could make use of, widely seen in both consumer and B2B workflows.
 

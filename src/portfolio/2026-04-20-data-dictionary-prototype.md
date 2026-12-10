@@ -8,6 +8,8 @@ coverPosition: center 32%
 coverZoom: 1.1
 description: "A close reading of actual customer configuration data leads to new platform capabilities that are enabled by data we already have, and new patterns useful to customers platform-wide."
 ogImage: /assets/images/og/v2/2026-04-20-data-dictionary-prototype.png
+role: "Built the working prototype solo with a coding agent, using the data of a lead customer's real configuration"
+result: "Kept on the roadmap through a reorganization; my checked-in specs let the team and coding agents continue without me"
 ---
 ## The situation
 

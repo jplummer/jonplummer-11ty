@@ -8,6 +8,8 @@ coverPosition: right top
 coverZoom: 1.32
 description: "A project to help customers select classifiers revealed a new direction for the information architecture in general."
 ogImage: /assets/images/og/v2/2026-03-06-invoca-ia-vision.png
+role: "Led the investigation and proposed the customer-facing data model and information architecture"
+result: "Data Dictionary, interaction patterns, and gallery patterns went on the roadmap; the broader IA changes were under way"
 ---
 ## The situation
 

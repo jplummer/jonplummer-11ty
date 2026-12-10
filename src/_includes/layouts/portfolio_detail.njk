@@ -8,6 +8,14 @@ purpose: individual portfolio page
         <h1>{{ title | smartquotes | safe }}</h1>
     </header>
     <section>
+        {%- if role or team or result or recognition %}
+        <dl class="portfolio-summary">
+            {%- if role %}<div><dt>Role</dt><dd>{{ role | smartquotes | safe }}</dd></div>{% endif %}
+            {%- if team %}<div><dt>Team</dt><dd>{{ team | smartquotes | safe }}</dd></div>{% endif %}
+            {%- if result %}<div><dt>Result</dt><dd>{{ result | smartquotes | safe }}</dd></div>{% endif %}
+            {%- if recognition %}<div><dt>Recognition</dt><dd>{{ recognition | smartquotes | safe }}</dd></div>{% endif %}
+        </dl>
+        {%- endif %}
         {{ content | safe }}
     </section>
 </article>

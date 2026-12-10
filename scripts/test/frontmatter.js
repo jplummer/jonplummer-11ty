@@ -167,6 +167,7 @@ function validateRequiredFields(frontMatter, filePath) {
   }
 
   issues.push(...validateCoverCropFields(frontMatter));
+  issues.push(...validateSummaryFields(frontMatter));
 
   return { issues, warnings };
 }
@@ -191,6 +192,27 @@ function validateLeadFigure(frontMatter, body, srcRoot = './src') {
   }
   if (!(body || '').includes(`(${value})`) && !(body || '').includes(`"${value}"`)) {
     issues.push(`leadFigure: the post body doesn't show ${value}`);
+  }
+  return issues;
+}
+
+/**
+ * Optional `role`, `team`, `result`, and `recognition` on portfolio pieces: the summary block at the top of a
+ * case study. Each is one line of prose when present; leave a field off rather than empty.
+ */
+const SUMMARY_FIELDS = ['role', 'team', 'result', 'recognition'];
+function validateSummaryFields(frontMatter) {
+  const issues = [];
+  for (const field of SUMMARY_FIELDS) {
+    const value = frontMatter[field];
+    if (value === undefined) {
+      continue;
+    }
+    if (typeof value !== 'string' || value.trim() === '') {
+      issues.push(`${field}: must be a non-empty string. Delete the line to leave it out`);
+    } else if (value.includes('\n')) {
+      issues.push(`${field}: must be one line`);
+    }
   }
   return issues;
 }
@@ -553,6 +575,16 @@ function assertPostDateAuthoringRegressionGuard() {
     throw new Error(
       'frontmatter regression: portfolio date≠filename day must be allowed'
     );
+  }
+
+  if (validateSummaryFields({ role: 'Director of UX', team: 'Six designers', result: 'Shipped' }).length !== 0) {
+    throw new Error('frontmatter regression: one-line role, team, and result must pass');
+  }
+  if (validateSummaryFields({ result: '' }).length === 0) {
+    throw new Error('frontmatter regression: an empty result must fail');
+  }
+  if (validateSummaryFields({ team: 6 }).length === 0) {
+    throw new Error('frontmatter regression: a non-string team must fail');
   }
 
   const figurePath = '/assets/images/og/v2/index.png'; // always generated, unlike any one post's figure
