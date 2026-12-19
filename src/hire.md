@@ -54,7 +54,7 @@ If your team has designers and no design leader, I can review work, run critique
 
 ### Fractional head of design
 
-For one or two days a week I lead your design team: I set direction, review work before it ships, manage and coach the designers, and help you hire, including the full-time leader who takes over from me. Since Belkin I've led teams of up to six at Concentric Sky, Cayuse, and Invoca, and made design critique a standing practice on each. If you decide the full-time leader should be me, we can talk about that too.
+For one or two days a week I lead your design team: I set direction, review work before it ships, manage and coach the designers, and help you hire, including the full-time leader who takes over from me. Since Belkin I've led teams of up to six at Concentric Sky, Cayuse, and Invoca, and made design critique a standing practice on each. It's also a low-risk way to find out whether I'm the full-time leader you're looking for.
 
 ### Discovery interview training
 
