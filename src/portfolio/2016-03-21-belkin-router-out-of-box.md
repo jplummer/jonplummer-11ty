@@ -4,7 +4,7 @@ layout: layouts/portfolio_detail.njk
 date: "2016-03-21T12:00:00-08:00"
 tags: portfolio
 coverImage: 2022/12/Screenshot2017-06-0321.17.37.png
-description: "At any moment setup ran through three things at once – the box, the printed guide, and whichever software was current. The software kept changing. The other two had to hold."
+description: "Router support calls fell about 70% once setup held together across the box, the printed guide, and whichever software was current. The software kept changing. The other two had to hold."
 ogImage: /assets/images/og/v2/2016-03-21-belkin-router-out-of-box.png
 role: "UX manager when it started, later setting direction across G, N, power modem, and AC router lines"
 team: "With one senior UX designer, industrial design, packaging, product management, the front-end software team, and Customer Care"
