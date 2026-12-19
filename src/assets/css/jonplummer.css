@@ -165,18 +165,14 @@ th, td {
   vertical-align: top;
 }
 
-/* Rows divide on a light rule, except under an empty first cell, so rows
-   that share a first-column label read as one group. */
-tbody td {
+/* Rows divide on a light rule. A row header that spans several rows
+   draws its rule only at the top, so those rows read as one group. */
+tbody th, tbody td {
   border-block-start: 1px solid var(--border-color);
 }
 
 th:last-child, td:last-child {
   padding-inline-end: 0;
-}
-
-tbody td:first-child:empty {
-  border-block-start: none;
 }
 
 /* Remove list styles on ul, ol elements with a list role */
