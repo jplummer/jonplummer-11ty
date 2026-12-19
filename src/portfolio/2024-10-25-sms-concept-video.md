@@ -5,7 +5,7 @@ date: "2025-10-25"
 tags: portfolio
 coverImage: 2024/10/cko-sms-concept-video-8-still.png
 coverPosition: center top
-description: A concept sprint at Invoca settled what our first AI SMS agent should do. This demo video showed customers the consumer experience and the data collected; they asked when it would ship.
+description: "Invoca's first AI SMS agent launched after a concept sprint settled what it should do. Five of the six customers in the sprint asked if it was shipping already. This is its demo video."
 ogImage: /assets/images/og/v2/2024-10-25-sms-concept-video.png
 role: "Planned and ran the concept sprint, harnessing a team of eight leaders and ICs, then made the concept video solo and led the UX design of the feature itself"
 result: "The SMS agent launched and ships as part of Invoca's product suite"

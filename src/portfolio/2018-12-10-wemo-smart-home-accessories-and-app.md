@@ -5,7 +5,7 @@ date: "2018-12-10T12:00:00-08:00"
 tags: portfolio
 coverImage: 2022/12/wemo-nest-device-list.png
 coverPosition: center top
-description: "Belkin's home automation line – switches, sensors, and the app that ran them. Setup as the moment of truth, rules people could say out loud, and what it took to be one system among several."
+description: "A new category for Belkin, worth an estimated $20 million: switches, sensors, and the app that ran them, with setup as the moment of truth and rules people could say out loud."
 ogImage: /assets/images/og/v2/2018-12-10-wemo-smart-home-accessories-and-app.png
 role: "Made the formative experience sketches for the line and led the UX team while influencing product leadership into the shape of the line, then led the design of the app and hardware behavior"
 team: "Two, then three senior designers reporting to me directly, later through one of them who stepped into the manager role"

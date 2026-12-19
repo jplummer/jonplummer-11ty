@@ -5,7 +5,7 @@ date: "2020-07-03T12:00:00-08:00"
 tags: portfolio
 coverImage: 2022/12/SET_103.jpg
 coverPosition: center 16%
-description: "Velop mesh WiFi system design featuring app-based setup, node detection, placement guidance, and network visualization for whole-home coverage."
+description: "Linksys' first mesh Wi-Fi system. When adding nodes tripped people up at launch, an app release that explained placement stopped the complaints, and ratings recovered."
 ogImage: /assets/images/og/v2/2020-07-03-velop-whole-home-wifi-system.png
 role: "Software and firmware product owner, and Scrum product owner on several blended hardware and software teams at once; set the core experience attributes, developed the software roadmap, and co-developed the hardware roadmap"
 team: "Two UX designers, two UI designers, two industrial designers, a mechanical engineer, and a lead and a second software product manager, partnering closely with a firmware and hardware product manager and a hardware product development manager"
