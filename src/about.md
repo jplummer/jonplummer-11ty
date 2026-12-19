@@ -17,7 +17,7 @@ I run teams the modern way: prototypes in code and decisions grounded in custome
 
 ## What I'm looking for
 
-I'm looking for a Director of Product Design role, or better, at a connected devices company of 200 or more people that's close to its customers, or trying to get closer. I'm remote from Eugene, Oregon, and [my resume](https://misc.jonplummer.com/Jon-Plummer-resume.pdf) has the details. While I look I take on concept sprints, discovery, and design work – [two ways to hire me](/hire/).
+I'm looking for a Director of Product Design role, or better, at a connected devices company that's close to its customers, or trying to get closer. I'm remote from Eugene, Oregon, and [my resume](https://misc.jonplummer.com/Jon-Plummer-resume.pdf) has the details. While I look I take on concept sprints, discovery, and design work – [two ways to hire me](/hire/).
 
 ## How I think about design
 
