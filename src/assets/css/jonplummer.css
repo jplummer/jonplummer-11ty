@@ -149,6 +149,16 @@ figure {
   margin-inline: 0;
 }
 
+/* Tables: headers line up with their column's text, and every cell sits at
+   the top of its row so the whitespace divides the rows. */
+th {
+  text-align: start;
+}
+
+th, td {
+  vertical-align: top;
+}
+
 /* Remove list styles on ul, ol elements with a list role */
 ul[role='list'], ol[role='list'] {
   list-style: none;
