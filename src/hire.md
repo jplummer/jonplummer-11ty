@@ -44,7 +44,7 @@ I run usability tests, concept tests that compare possible solutions, and studie
 
 ### Design and prototyping
 
-I take one flow end to end – setup, alerts, onboarding, wherever people get stuck – and prototype it so customers can try it and engineers can build from it. I've done this where software meets hardware on [Wemo](/portfolio/wemo-smart-home-accessories-and-app/), [Linksys](/portfolio/linksys-app-revitalization/), and [Velop](/portfolio/velop-whole-home-wifi-system/), before that at Medtronic MiniMed, and lately with AI tools ([coordinated experience](/portfolio/coordinated-experience-prototype/), [enhanced data dictionary](/portfolio/data-dictionary-prototype/)).
+I take one flow end to end – setup, alerts, onboarding, wherever people get stuck – and prototype it so customers can try it and engineers can build from it. I've done this where software meets hardware on [Wemo](/portfolio/wemo-smart-home-accessories-and-app/), [Linksys](/portfolio/linksys-app-revitalization/), and [Velop](/portfolio/velop-whole-home-wifi-system/), and lately with AI tools ([coordinated experience](/portfolio/coordinated-experience-prototype/), [enhanced data dictionary](/portfolio/data-dictionary-prototype/)). At Medtronic MiniMed, long before anyone called them digital twins, we built software prototypes of [insulin pump](/portfolio/minimed-next-gen-pump-interface/) and glucose monitor interfaces and tested menu configurations, scroll behavior, and navigation modes with them, on products held to FDA design controls.
 
 ## Bringing design in-house
 
