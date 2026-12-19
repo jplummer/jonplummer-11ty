@@ -7,7 +7,7 @@ tags: page
 permalink: /hire/
 ogImage: /assets/images/og/v2/hire.png
 ---
-I work with companies that make hardware and software together, software teams building AI into their products, and the product development firms that design for both. At Belkin, my studies of [router setup](/portfolio/belkin-router-out-of-box/) drove changes that cut router support calls by roughly 70% over the run of those products, and at Invoca the first concept sprint I ran produced the concept that shipped as the AI Messaging Agent. I'm also looking for a full-time role, and the last section covers that.
+I work with companies that make hardware and software together, software teams building AI into their products, and the product development firms that design for both. At Belkin, my in-home studies of [router setup](/portfolio/belkin-router-out-of-box/) drove changes that cut router support calls by roughly 70% over the run of those products, and at Invoca the first concept sprint I ran produced the concept that shipped as the AI Messaging Agent. I'm also looking for a full-time role, and the last section covers that.
 
 Each engagement has a price we agree on before work starts: a fixed fee for projects, a monthly fee for advising and fractional leadership. If the scope changes, we agree on the new price before I do the extra work. These are starting prices; the final number depends on how many people, customers, and weeks are involved.
 
@@ -29,17 +29,17 @@ A blended team of product, design, engineering, and anyone else who knows the pr
 
 ### Discovery study
 
-I interview eight to 10 of your customers across two or three types, plus the people who sell, support, and build the product, to find which problems are worth solving, who has them, and which benefit to go after first. You get a short report, customer profiles, and a readout with your team.
+I go where your customers do the work and interview eight to 10 of them there, across two or three types, plus the people who sell, support, and build the product, to find which problems are worth solving, who has them, and which benefit to go after first. You get a short report, customer profiles, and a readout with your team.
 
 ## Customers struggling with something you've shipped
 
 ### Design research
 
-I run usability tests, concept tests that compare possible solutions, and studies of how people use what you've shipped, then tell your team what to change and why. Research runs through every engagement here; this one is for when it's the whole job.
+I run usability tests, concept tests that compare possible solutions, and studies of how people use what you've shipped, watching them where they use it whenever I can, then tell your team what to change and why. Research runs through every engagement here; this one is for when it's the whole job.
 
 ### Design and prototyping
 
-I take one flow end to end – setup, alerts, onboarding, wherever people get stuck – and prototype it so customers can try it and engineers can build from it. I've done this where software meets hardware on [Wemo](/portfolio/wemo-smart-home-accessories-and-app/), [Linksys](/portfolio/linksys-app-revitalization/), and [Velop](/portfolio/velop-whole-home-wifi-system/), and lately with AI tools ([coordinated experience](/portfolio/coordinated-experience-prototype/), [enhanced data dictionary](/portfolio/data-dictionary-prototype/)).
+I take one flow end to end – setup, alerts, onboarding, wherever people get stuck – and prototype it so customers can try it and engineers can build from it. I've done this where software meets hardware on [Wemo](/portfolio/wemo-smart-home-accessories-and-app/), [Linksys](/portfolio/linksys-app-revitalization/), and [Velop](/portfolio/velop-whole-home-wifi-system/), before that at Medtronic MiniMed, and lately with AI tools ([coordinated experience](/portfolio/coordinated-experience-prototype/), [enhanced data dictionary](/portfolio/data-dictionary-prototype/)).
 
 ## Bringing design in-house
 
@@ -57,13 +57,13 @@ I teach your product managers and designers to run discovery themselves, startin
 
 ## How an engagement works
 
-We talk until I understand the work well enough to scope it; sometimes that's one call, sometimes a few and a look at the product. Then I send a proposal with the scope, what's out of scope, the price, and the dates. Short engagements are half up front and half on delivery, longer ones get milestone payments, and the work is yours once it's paid for. Travel away from Eugene is billed on top: airfare and lodging at cost plus the federal per diem, or IRS mileage plus driving time if I drive. If I take a full-time job partway through, I'll finish the work I agreed to do.
+We talk until I understand the work well enough to scope it; sometimes that's one call, sometimes a few and a look at the product. Then I send a proposal with the scope, what's out of scope, the price, and the dates. Payments come in installments tied to milestones in the proposal, and the work is yours once it's paid for. Travel away from Eugene is billed on top: airfare and lodging at cost plus the federal per diem, or IRS mileage plus driving time if I drive. If I take a full-time job partway through, I'll finish the work I agreed to do.
 
 ## Or hire me full-time
 
 If you need a design leader every day, I'm looking for a Director of Product Design role, or better, at a connected devices company that's close to its customers (or trying to get closer). Device companies need the hardware, the app, and the service to work as one product, often where a light or a sound has to do a screen's job. I've led the teams that did that for insulin pumps and glucose monitors at Medtronic MiniMed and for routers and smart-home devices at Belkin, Linksys, and Wemo, where I led a 25+ person org across industrial design, UX, and mechanical engineering. Next I'd welcome doing it for devices in homes, factories, fields, and hospitals: consumer electronics, industrial equipment, robots, and medical devices.
 
-With AI tools, anyone on a product team can build fast and still miss the problem. I keep teams focused on what customers need by getting everyone close to customers, trying ideas as working prototypes, and letting what customers do decide what gets built. I wrote more about this in [Designers who ship](/2026/06/03/designers-who-ship/).
+With AI tools, anyone on a product team can build fast and still miss the problem. I keep teams focused on what customers need by getting everyone close to customers where they use the product, trying ideas as working prototypes, and letting what customers do decide what gets built. I wrote more about this in [Designers who ship](/2026/06/03/designers-who-ship/).
 
 I'm in Eugene, Oregon, and can work remotely, nearby, or hybrid with office days in Corvallis, Salem, or Portland, and I'm glad to travel. [My resume](https://misc.jonplummer.com/Jon-Plummer-resume.pdf) and [/about](/about/) have the details.
 

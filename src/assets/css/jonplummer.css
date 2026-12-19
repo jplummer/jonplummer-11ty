@@ -159,18 +159,24 @@ table {
   border-collapse: collapse;
 }
 
-tbody tr {
-  border-block-start: 1px solid var(--border-color);
-}
-
 th, td {
   padding-block: var(--spacing-xs);
   padding-inline-end: var(--spacing-md);
   vertical-align: top;
 }
 
+/* Rows divide on a light rule, except under an empty first cell, so rows
+   that share a first-column label read as one group. */
+tbody td {
+  border-block-start: 1px solid var(--border-color);
+}
+
 th:last-child, td:last-child {
   padding-inline-end: 0;
+}
+
+tbody td:first-child:empty {
+  border-block-start: none;
 }
 
 /* Remove list styles on ul, ol elements with a list role */
