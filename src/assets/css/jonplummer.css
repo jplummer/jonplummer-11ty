@@ -155,8 +155,22 @@ th {
   text-align: start;
 }
 
+table {
+  border-collapse: collapse;
+}
+
+tbody tr {
+  border-block-start: 1px solid var(--border-color);
+}
+
 th, td {
+  padding-block: var(--spacing-xs);
+  padding-inline-end: var(--spacing-md);
   vertical-align: top;
+}
+
+th:last-child, td:last-child {
+  padding-inline-end: 0;
 }
 
 /* Remove list styles on ul, ol elements with a list role */
