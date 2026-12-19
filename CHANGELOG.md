@@ -13,6 +13,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - /hire/: fractional section ends on the low-risk-trial line
 - /hire/: match the capabilities deck – first moment wording and a What helps line per moment
 - Drop the company-size floor from What I am looking for
+- Lead portfolio descriptions with outcomes; trim list intros
 
 ## 2026-12-09
 
