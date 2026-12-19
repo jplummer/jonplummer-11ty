@@ -16,7 +16,7 @@ Each engagement has a price we agree on before work starts: a fixed fee for proj
 <tr><td></td><th scope="col">Engagement</th><th scope="col">What you get</th><th scope="col">How long</th><th scope="col">Starts at</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row" rowspan="2">About to commit to a new product</th><td>Concept sprint</td><td>A concept customers have tried, with a rough cost and timeline</td><td>A week of prep, then an in-person week</td><td>$12,000</td></tr>
+<tr><th scope="row" rowspan="2">Looking for direction on a new product</th><td>Concept sprint</td><td>A concept customers have tried, with a rough cost and timeline</td><td>A week of prep, then an in-person week</td><td>$12,000</td></tr>
 <tr><td>Discovery study</td><td>Which problems to solve first, and for whom</td><td>Four or five weeks</td><td>$7,500</td></tr>
 <tr><th scope="row" rowspan="2">Customers struggling with something shipped</th><td>Design research</td><td>What to change and why</td><td>Set by the study</td><td>$6,000</td></tr>
 <tr><td>Design and prototyping</td><td>One flow, prototyped for customers to try and engineers to build from</td><td>About a week per flow</td><td>$7,000</td></tr>
@@ -26,7 +26,9 @@ Each engagement has a price we agree on before work starts: a fixed fee for proj
 </tbody>
 </table>
 
-## About to commit to a new product
+## Looking for direction on a new product
+
+What helps is a concept sprint or a discovery study, followed by benefit and concept generation.
 
 ### Concept sprint
 
@@ -38,6 +40,8 @@ I go where your customers do the work and interview eight to 10 of them there, a
 
 ## Customers struggling with something you've shipped
 
+What helps is design research, then experience goals, prototyping, and testing.
+
 ### Design research
 
 I run usability tests, concept tests that compare possible solutions, and studies of how people use what you've shipped, watching them where they use it whenever I can, then tell your team what to change and why. Research runs through every engagement here; this one is for when it's the whole job.
@@ -47,6 +51,8 @@ I run usability tests, concept tests that compare possible solutions, and studie
 I take one flow end to end – setup, alerts, onboarding, wherever people get stuck – and prototype it so customers can try it and engineers can build from it. I've done this where software meets hardware on [Wemo](/portfolio/wemo-smart-home-accessories-and-app/), [Linksys](/portfolio/linksys-app-revitalization/), and [Velop](/portfolio/velop-whole-home-wifi-system/), and lately with AI tools ([coordinated experience](/portfolio/coordinated-experience-prototype/), [enhanced data dictionary](/portfolio/data-dictionary-prototype/)). At Medtronic MiniMed, long before anyone called them digital twins, we built HTML and JavaScript prototypes of [insulin pump](/portfolio/minimed-next-gen-pump-interface/) and glucose monitor interfaces and tested menu configurations, scroll behavior, and navigation modes with them, on products held to FDA design controls.
 
 ## Bringing design in-house
+
+What helps is advising or fractional leadership, diagnosis, and skills training, such as discovery interviews.
 
 ### Advising
 
