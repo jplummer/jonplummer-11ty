@@ -11,15 +11,20 @@ I work with companies that make hardware and software together, software teams b
 
 Each engagement has a price we agree on before work starts: a fixed fee for projects, a monthly fee for advising and fractional leadership. If the scope changes, we agree on the new price before I do the extra work. These are starting prices; the final number depends on how many people, customers, and weeks are involved.
 
-| When | Engagement | What you get | How long | Starts at |
-| --- | --- | --- | --- | --- |
-| About to commit to a new product | Concept sprint | A concept customers have tried, with a rough cost and timeline | A week of prep, then an in-person week | $12,000 |
-| | Discovery study | Which problems to solve first, and for whom | Four or five weeks | $7,500 |
-| Customers struggling with something shipped | Design research | What to change and why | Set by the study | $6,000 |
-| | Design and prototyping | One flow, prototyped for customers to try and engineers to build from | About a week per flow | $7,000 |
-| Bringing design in-house | Advising | Reviews, critiques, and roadmap input | About four hours a week, a quarter at a time | $3,000 a month |
-| | Fractional head of design | A part-time leader for your design team | One or two days a week, a quarter at a time | $8,000 a month |
-| | Discovery interview training | Your own people running discovery | Four sessions | $5,000 |
+<table>
+<thead>
+<tr><td></td><th scope="col">Engagement</th><th scope="col">What you get</th><th scope="col">How long</th><th scope="col">Starts at</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" rowspan="2">About to commit to a new product</th><td>Concept sprint</td><td>A concept customers have tried, with a rough cost and timeline</td><td>A week of prep, then an in-person week</td><td>$12,000</td></tr>
+<tr><td>Discovery study</td><td>Which problems to solve first, and for whom</td><td>Four or five weeks</td><td>$7,500</td></tr>
+<tr><th scope="row" rowspan="2">Customers struggling with something shipped</th><td>Design research</td><td>What to change and why</td><td>Set by the study</td><td>$6,000</td></tr>
+<tr><td>Design and prototyping</td><td>One flow, prototyped for customers to try and engineers to build from</td><td>About a week per flow</td><td>$7,000</td></tr>
+<tr><th scope="row" rowspan="3">Bringing design in-house</th><td>Advising</td><td>Reviews, critiques, and roadmap input</td><td>About four hours a week, a quarter at a time</td><td>$3,000 a month</td></tr>
+<tr><td>Fractional head of design</td><td>A part-time leader for your design team</td><td>One or two days a week, a quarter at a time</td><td>$8,000 a month</td></tr>
+<tr><td>Discovery interview training</td><td>Your own people running discovery</td><td>Four sessions</td><td>$5,000</td></tr>
+</tbody>
+</table>
 
 ## About to commit to a new product
 
