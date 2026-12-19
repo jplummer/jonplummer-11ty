@@ -1,5 +1,19 @@
 This file shows all notable changes, formatted per [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), newest first.
 
+## 2026-12-18
+
+- Hire page: drop the company-size floor, add consumer electronics
+- Rework /hire/: sort engagements by the moment a client is in, add a comparison table and a fractional head of design offer, move full-time to the last section
+- Regenerate the /hire/ OG card for the new title
+- Tighten /hire/ by about a third; table rows get a light border and column padding
+- /hire/: field work in discovery and research, Medtronic back in prototyping, milestone payments throughout; no row rule under an empty first cell
+- /hire/: table becomes HTML with spanning row headers; drop the When heading
+- /hire/: Medtronic pump and CGM prototyping in the prototyping section
+- /hire/: pre-send check pass 1 fixes – occasional office days, design teams, HTML and JavaScript MiniMed prototypes
+- /hire/: fractional section ends on the low-risk-trial line
+- /hire/: match the capabilities deck – first moment wording and a What helps line per moment
+- Drop the company-size floor from What I am looking for
+
 ## 2026-12-09
 
 - Move agent rules to .agents/rules/*.md, linked from .claude and .cursor
@@ -1128,4 +1142,4 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 
 
-Last deployed on 2026-12-09
+Last deployed on 2026-12-18
