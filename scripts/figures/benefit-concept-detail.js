@@ -1,7 +1,7 @@
 /**
  * Benefit, concept, detail, for "Prototyping in a regulated environment" (2026-08-27).
  * Exploration (benefit and concept) is a wild cloud of single diamonds that AI prototyping makes
- * cheap; regulators start watching once the concept is nailed down. The cloud narrows at both
+ * cheap; regulators start watching once the concept is chosen. The cloud narrows at both
  * ends: a big benefit pan opens it, a smaller concept pan stops just short of the line, and a
  * small pan beside it is what crosses into detail. Detail is one bar under scrutiny, with a few
  * tiny, evenly spaced diamonds for the changes design control lets through.
@@ -14,7 +14,7 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2026', '08', 'benefit-concept-detail.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
+const LABEL_SIZE = 48; // the spec's size for labels
 const CY = 290;
 const FREEZE = 735;
 const DETAIL_END = 1140;
@@ -117,11 +117,11 @@ ${crowd().map((p) => `<path class="pan" d="${pan(p)}"/>`).join('\n')}
 <path class="strong" d="${pan(TOUCH)}"/>
 <path class="strong" d="${bar}"/>
 <line class="freeze" x1="${FREEZE}" x2="${FREEZE}" y1="60" y2="540"/>
-<path class="label" d="${outlineText('Benefit', 250, 570, LABEL_SIZE, 'middle')}"/>
-<path class="label" d="${outlineText('Concept', 545, 570, LABEL_SIZE, 'middle')}"/>
-<path class="label" d="${outlineText('Detail', 950, 570, LABEL_SIZE, 'middle')}"/>
-<path class="label label-accent" d="${outlineText('Concept', FREEZE + 20, 120, LABEL_SIZE)}"/>
-<path class="label label-accent" d="${outlineText('nailed down', FREEZE + 20, 178, LABEL_SIZE)}"/>
+<path class="label" d="${outlineText('Benefit', 250, 561, LABEL_SIZE, 'middle')}"/>
+<path class="label" d="${outlineText('Concept', 545, 561, LABEL_SIZE, 'middle')}"/>
+<path class="label" d="${outlineText('Detail', 950, 561, LABEL_SIZE, 'middle')}"/>
+<path class="label label-accent" d="${outlineText('Concept', FREEZE + 20, 111, LABEL_SIZE)}"/>
+<path class="label label-accent" d="${outlineText('chosen', FREEZE + 20, 169, LABEL_SIZE)}"/>
 </svg>
 `;
 }

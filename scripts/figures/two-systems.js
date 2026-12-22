@@ -3,7 +3,7 @@
  * The design system in Figma above, the design system in code below, which were supposed to be
  * one system. A component is a box with one cell per variant; a component that matches across the
  * two is tied to its twin. Each kind of drift the post found appears once, in red: a component only
- * in Figma, values that differ (≠), a variant missing in code, a component only in code.
+ * in Figma, values that differ (≠, and a cell turned on its corner), a variant missing in code, a component only in code.
  */
 
 const path = require('path');
@@ -13,8 +13,8 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2026', '07', 'two-systems.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
-const BASELINE = 20; // drops a label's baseline so its capitals center on a row
+const LABEL_SIZE = 48; // the spec's size for labels
+const BASELINE = 11; // drops a label's baseline so its capitals center on a row
 const FIGMA_Y = 170;
 const CODE_Y = 440;
 const BOX_W = 136;
@@ -36,14 +36,16 @@ const COLUMNS = [
 const n = (v) => Math.round(v * 10) / 10;
 const rect = (cx, cy, w, h, cls) => `<rect class="${cls}" x="${n(cx - w / 2)}" y="${n(cy - h / 2)}" width="${n(w)}" height="${n(h)}"/>`;
 
-// A component with `variants` cells; `missing` more cells are slots this side lacks
-function component(cx, cy, variants, missing = 0) {
+// A component with `variants` cells; `missing` more cells are slots this side lacks. `turned` stands
+// its cells on a corner, for a component whose values differ from its twin's
+function component(cx, cy, variants, { missing = 0, turned = false } = {}) {
   const count = variants + missing;
   const span = count * CELL + (count - 1) * CELL_GAP;
   let out = rect(cx, cy, BOX_W, BOX_H, 'component');
   for (let i = 0; i < count; i++) {
     const x = cx - span / 2 + CELL / 2 + i * (CELL + CELL_GAP);
-    out += rect(x, cy + CELL_DROP, CELL, CELL, i < variants ? 'variant' : 'variant-missing');
+    const cell = rect(x, cy + CELL_DROP, CELL, CELL, i < variants ? 'variant' : 'variant-missing');
+    out += turned ? cell.replace('/>', ` transform="rotate(45 ${n(x)} ${n(cy + CELL_DROP)})"/>`) : cell;
   }
   return out;
 }
@@ -51,7 +53,7 @@ function component(cx, cy, variants, missing = 0) {
 const absent = (cx, cy) => rect(cx, cy, BOX_W - 6, BOX_H - 6, 'absent');
 const tie = (cx) => `<path class="tie" d="M${cx} ${FIGMA_Y + BOX_H / 2}V${CODE_Y - BOX_H / 2}"/>`;
 
-// Big Shoulders has no ≠, so it's drawn: two bars and a slash at about the labels' stroke weight
+// ≠ is drawn, not set: two bars and a slash at about the labels' stroke weight
 function notEqual(cx, cy) {
   return `<path class="not-equal" d="M${cx - 17} ${cy - 8}H${cx + 17}M${cx - 17} ${cy + 8}H${cx + 17}M${cx + 9} ${cy - 20}L${cx - 9} ${cy + 20}"/>`;
 }
@@ -65,9 +67,9 @@ function column({ x, kind }) {
     case 'codeOnly':
       return absent(x, FIGMA_Y) + component(x, CODE_Y, 2);
     case 'variant':
-      return tie(x) + component(x, FIGMA_Y, 3) + component(x, CODE_Y, 2, 1);
+      return tie(x) + component(x, FIGMA_Y, 3) + component(x, CODE_Y, 2, { missing: 1 });
     case 'drift':
-      return notEqual(x, (FIGMA_Y + CODE_Y) / 2) + component(x, FIGMA_Y, 1) + component(x, CODE_Y, 1);
+      return notEqual(x, (FIGMA_Y + CODE_Y) / 2) + component(x, FIGMA_Y, 1) + component(x, CODE_Y, 1, { turned: true });
     default:
       throw new Error(`unknown column kind ${kind}`);
   }
@@ -95,8 +97,8 @@ function render() {
 .label { fill: var(--text-color); }
 </style>
 ${COLUMNS.map(column).join('\n')}
-<path class="label" d="${outlineText('Figma', 40, FIGMA_Y + BASELINE, LABEL_SIZE)}"/>
-<path class="label" d="${outlineText('Code', 40, CODE_Y + BASELINE, LABEL_SIZE)}"/>
+<path class="label" d="${outlineText('Figma', 30, FIGMA_Y + BASELINE, LABEL_SIZE)}"/>
+<path class="label" d="${outlineText('Code', 30, CODE_Y + BASELINE, LABEL_SIZE)}"/>
 </svg>
 `;
 }

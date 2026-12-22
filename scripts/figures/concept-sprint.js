@@ -15,8 +15,8 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2026', '05', 'concept-sprint.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
-const CAP = 22.5; // half the label font's cap height at LABEL_SIZE, to center a label on a point
+const LABEL_SIZE = 48; // the spec's size for labels
+const CAP = 13.5; // drops a label's baseline so it centers on a point, a little high to allow for descenders
 
 const Y = 300; // the center line
 

@@ -3,7 +3,7 @@
  *
  * Figures are standalone SVG files shown with <img>, so they can't see the page's CSS or fonts.
  * Each one carries a copy of the site tokens it needs (checked by `pnpm run test figure-tokens`)
- * and its labels are outlined here, at generation time, from a static Big Shoulders Bold.
+ * and its labels are outlined here, at generation time, from a static Libre Franklin Bold.
  * Nothing here runs during the build. figure-tokens.js uses only SITE_TOKENS and readSiteTokens.
  */
 
@@ -17,8 +17,11 @@ const SITE_TOKENS = ['text-color', 'text-color-light', 'content-background-color
 // The variable font the site serves can't be instanced by fontkit from WOFF2, so labels use
 // fontsource's static 700 cut of the same family.
 const LABEL_FONT = path.join(
-  __dirname, '..', '..', 'node_modules', '@fontsource', 'big-shoulders', 'files', 'big-shoulders-latin-700-normal.woff2'
+  __dirname, '..', '..', 'node_modules', '@fontsource', 'libre-franklin', 'files', 'libre-franklin-latin-700-normal.woff2'
 );
+
+// Letterspacing as a share of the label size, matching the Figma catalog's "Figure label" style
+const LABEL_TRACKING = 0.02;
 
 function stripComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -86,13 +89,15 @@ let labelFont;
 /**
  * Outlines `text` on the baseline y, `size` in viewBox units. `anchor` works like SVG's
  * text-anchor: x is the left edge for 'start', the center for 'middle', the right edge for 'end'.
+ * Tracking follows every glyph, the last one included, the way Figma and CSS measure it.
  */
 function outlineText(text, x, y, size, anchor = 'start') {
   // Required here, not at the top, so figure-tokens.js can share this file without fontkit
   labelFont = labelFont || require('fontkit').openSync(LABEL_FONT);
   const scale = size / labelFont.unitsPerEm;
   const run = labelFont.layout(text);
-  const width = run.positions.reduce((sum, pos) => sum + pos.xAdvance, 0) * scale;
+  const tracking = size * LABEL_TRACKING;
+  const width = run.positions.reduce((sum, pos) => sum + pos.xAdvance * scale + tracking, 0);
   let penX = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x;
   let d = '';
   run.glyphs.forEach((glyph, i) => {
@@ -101,7 +106,7 @@ function outlineText(text, x, y, size, anchor = 'start') {
       .scale(scale, -scale)
       .translate(penX + pos.xOffset * scale, y - pos.yOffset * scale);
     d += glyphPath.toSVG();
-    penX += pos.xAdvance * scale;
+    penX += pos.xAdvance * scale + tracking;
   });
   return d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(Number(n) * 10) / 10));
 }
