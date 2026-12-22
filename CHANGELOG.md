@@ -3,6 +3,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 ## 2026-12-22
 
 - Lead figures: Libre Franklin labels and layout changes from Figma
+- Designer range: arrows and dashed edge in the page color, so they show on the red
 
 ## 2026-12-18
 
