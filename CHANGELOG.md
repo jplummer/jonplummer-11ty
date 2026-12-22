@@ -1,5 +1,9 @@
 This file shows all notable changes, formatted per [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), newest first.
 
+## 2026-12-22
+
+- Lead figures: Libre Franklin labels and layout changes from Figma
+
 ## 2026-12-18
 
 - Hire page: drop the company-size floor, add consumer electronics
@@ -1143,4 +1147,4 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 
 
-Last deployed on 2026-12-18
+Last deployed on 2026-12-22
