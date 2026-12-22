@@ -15,7 +15,7 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2026', '07', 'craft-bottleneck.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
+const LABEL_SIZE = 48; // the spec's size for labels
 const CY = 290;
 const X0 = 240;
 const X1 = 975;
@@ -87,9 +87,9 @@ function render() {
 <path class="channel" d="${band(capacity)}"/>
 <path class="flow" d="${band(carried)}"/>
 <path class="bottleneck" d="${walls}"/>
-${PINCHES.map((k) => `<path class="label" d="${outlineText(k.name, k.x, CY + FULL + 64, LABEL_SIZE, 'middle')}"/>`).join('\n')}
-<path class="label" d="${outlineText('Designed', X0 - 16, CY + 18, LABEL_SIZE, 'end')}"/>
-<path class="label" d="${outlineText('Shipped', X1 + 16, CY + 18, LABEL_SIZE)}"/>
+${PINCHES.map((k) => `<path class="label" d="${outlineText(k.name, k.x, CY + FULL + 55, LABEL_SIZE, 'middle')}"/>`).join('\n')}
+<path class="label" d="${outlineText('Designed', X0 - 16, CY + 9, LABEL_SIZE, 'end')}"/>
+<path class="label" d="${outlineText('Shipped', X1 + 16, CY + 9, LABEL_SIZE)}"/>
 </svg>
 `;
 }

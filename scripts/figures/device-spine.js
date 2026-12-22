@@ -15,7 +15,7 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2026', '09', 'device-spine.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
+const LABEL_SIZE = 48; // the spec's size for labels
 const TOP = 200; // first row; the stored-token decision sits above it, at the head of the spine
 const ROW_GAP = 100;
 const BOX_H = 64;
@@ -92,10 +92,10 @@ ${rect(PHONE.x, laneY, PHONE.boxW + 2 * PHONE.pad, laneH, 'lane-phone')}
 ${boxes}
 ${diamond(DEVICE.x, tokenY, DIAMOND_R, 'device-on')}
 ${diamond(PHONE.x, pinY, DIAMOND_R, 'phone-on')}
-<path class="label" d="${outlineText('Device', DEVICE.x, laneTop - 16, LABEL_SIZE, 'middle')}"/>
-<path class="label-quiet" d="${outlineText('Phone', PHONE.x, laneTop - 16, LABEL_SIZE, 'middle')}"/>
-<path class="label-quiet" d="${outlineText('Token stored?', DEVICE.x - DEVICE.boxW / 2 - DEVICE.pad - 18, tokenY + 16, LABEL_SIZE, 'end')}"/>
-<path class="label-quiet" d="${outlineText('PINs match?', PHONE.x + PHONE.boxW / 2 + PHONE.pad + 18, pinY + 16, LABEL_SIZE)}"/>
+<path class="label" d="${outlineText('Device', DEVICE.x, laneTop - 25, LABEL_SIZE, 'middle')}"/>
+<path class="label-quiet" d="${outlineText('Phone', PHONE.x, laneTop - 25, LABEL_SIZE, 'middle')}"/>
+<path class="label-quiet" d="${outlineText('Token stored?', DEVICE.x - DEVICE.boxW / 2 - DEVICE.pad - 18, tokenY + 7, LABEL_SIZE, 'end')}"/>
+<path class="label-quiet" d="${outlineText('PINs match?', PHONE.x + PHONE.boxW / 2 + PHONE.pad + 18, pinY + 7, LABEL_SIZE)}"/>
 </svg>
 `;
 }

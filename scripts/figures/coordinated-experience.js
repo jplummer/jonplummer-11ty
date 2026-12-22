@@ -14,8 +14,8 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2025', '07', 'coordinated-experience.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
-const BASELINE = 20; // drops a label's baseline so its capitals center on a row
+const LABEL_SIZE = 48; // the spec's size for labels
+const BASELINE = 11; // drops a label's baseline so its capitals center on a row
 const TITLE_X = 40;
 const ROW_X0 = 420;
 const ROW_X1 = 1150;

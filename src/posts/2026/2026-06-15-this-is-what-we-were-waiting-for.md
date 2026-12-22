@@ -45,7 +45,7 @@ What didn't change is just as important: we still need to understand customers a
 
 What is going away is the need for the handoff overhead: the detailed specs, the exhaustive documentation, the waiting, the re-explaining. UX effort gets reorganized around customer understanding, concept generation, judgment, and iterating on quality, and that reorganization is exactly what we UX people always said we wanted.
 
-![Then, UX's work ended at the spec: what we learned from customers was lost to negotiation, drift, and bugs on its way to the product, and much of it sat in the backlog. Now, UX carries it into a prototype, shares the building, and pulls from the backlog or fixes the product directly, so far more of it arrives.](/assets/images/2026/06/handoff-to-hands-on.svg)
+![Then, UX's work ended at the spec: what we learned from customers was lost to negotiation and bugs on its way to the product, and much of it sat in the backlog. Now, UX carries it into a prototype, shares the building, and pulls from the backlog or fixes the product directly, so far more of it arrives.](/assets/images/2026/06/handoff-to-hands-on.svg)
 
 ## The job UX always wanted
 

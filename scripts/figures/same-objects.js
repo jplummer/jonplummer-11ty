@@ -15,8 +15,8 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2026', '04', 'same-objects.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
-const LABEL_Y = 588; // baseline for the labels under the objects and the tools
+const LABEL_SIZE = 48; // the spec's size for labels
+const LABEL_Y = 579; // baseline for the labels under the objects and the tools
 
 // Objects: a column, linked top to bottom. The agent changed the middle two.
 const OBJ_X = 600;
@@ -37,7 +37,8 @@ const LENS_Y = 300;
 const LENS_R = 140;
 const MAGNIFY = 1.4;
 const HANDLE_ANGLE = Math.PI / 6; // down-left, 30° below horizontal, into the empty left side
-const HANDLE_LEN = 170;
+const HANDLE_LEN = 170; // neck and grip together
+const GRIP_LEN = 138; // the thick part, at the far end
 
 const n = (v) => Math.round(v * 10) / 10;
 const rect = (x0, y0, x1, y1, cls, r = 0) =>
@@ -63,6 +64,8 @@ function lens(content) {
   const hy = LENS_Y + (LENS_R + 4) * dy;
   const ex = hx + HANDLE_LEN * dx;
   const ey = hy + HANDLE_LEN * dy;
+  const gx = ex - GRIP_LEN * dx;
+  const gy = ey - GRIP_LEN * dy;
   return {
     svg: [
       `<defs><clipPath id="same-objects-lens"><circle cx="${LENS_X}" cy="${LENS_Y}" r="${LENS_R}"/></clipPath></defs>`,
@@ -72,11 +75,12 @@ function lens(content) {
       content,
       '</g>',
       '</g>',
-      `<path class="handle" d="M${n(hx)} ${n(hy)}L${n(ex)} ${n(ey)}"/>`,
+      `<path class="neck" d="M${n(hx)} ${n(hy)}L${n(ex)} ${n(ey)}"/>`,
+      `<path class="grip" d="M${n(gx)} ${n(gy)}L${n(ex)} ${n(ey)}"/>`,
       `<circle class="rim" cx="${LENS_X}" cy="${LENS_Y}" r="${LENS_R}"/>`,
     ].join('\n'),
     labelX: ex - 30,
-    labelY: ey + 30,
+    labelY: ey + 21,
   };
 }
 
@@ -101,7 +105,9 @@ function render() {
 /* The lens is opaque, so the magnified copy hides the scene under it */
 .lens { fill: var(--content-background-color); }
 .rim { fill: none; stroke: var(--link-color); stroke-width: 10; }
-.handle { fill: none; stroke: var(--link-color); stroke-width: 28; stroke-linecap: round; }
+.neck, .grip { fill: none; stroke: var(--link-color); stroke-linecap: round; }
+.neck { stroke-width: 14; }
+.grip { stroke-width: 28; }
 .label { fill: var(--text-color); }
 .label-accent { fill: var(--link-color); }
 </style>

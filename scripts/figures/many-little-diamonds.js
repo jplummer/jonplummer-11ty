@@ -12,7 +12,7 @@ const W = 1200;
 const H = 600;
 const output = path.join(__dirname, '..', '..', 'src', 'assets', 'images', '2026', '10', 'many-little-diamonds.svg');
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
+const LABEL_SIZE = 48; // the spec's size for labels
 
 // The pans the post names, placed by hand. Left vertex of "Find the benefit" (x=110) sits just
 // before the double diamond's (x=140).
@@ -57,9 +57,9 @@ function crowd() {
 
 function label(p) {
   if (p.side === 'below') {
-    return outlineText(p.text, p.cx - p.h / 3, p.cy + p.r + 54, LABEL_SIZE, 'middle');
+    return outlineText(p.text, p.cx - p.h / 3, p.cy + p.r + 45, LABEL_SIZE, 'middle');
   }
-  return outlineText(p.text, p.cx + p.r + 14, p.cy + 19, LABEL_SIZE);
+  return outlineText(p.text, p.cx + p.r + 14, p.cy + 16, LABEL_SIZE);
 }
 
 // The textbook double diamond: two equal diamonds across the frame

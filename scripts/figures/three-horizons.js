@@ -18,7 +18,7 @@ const MID = [[0, 252], [90, 266], [170, 290], [260, 330], [420, 392], [560, 410]
 // Near crag: rises to the right, with the spire left of center
 const NEAR = [[0, 520], [180, 505], [330, 470], [420, 440], [470, 430], [500, 330], [525, 325], [560, 345], [575, 470], [620, 440], [700, 330], [800, 250], [920, 215], [1060, 195], [1200, 170]];
 
-const LABEL_SIZE = 56; // near 12px at phone width; the spec's floor
+const LABEL_SIZE = 48; // the spec's size for labels
 
 function render() {
   const site = readSiteTokens();
@@ -66,9 +66,9 @@ function render() {
 <path fill="url(#far)" d="${far}"/>
 <path fill="url(#mid)" d="${mid}"/>
 <path fill="url(#near)" d="${near}"/>
-<path class="label label-on-ridge" d="${outlineText('Horizon 1: Ship', 40, 578, LABEL_SIZE)}"/>
-<path class="label" d="${outlineText('Horizon 2: Choose', 36, 378, LABEL_SIZE)}"/>
-<path class="label label-accent" d="${outlineText('Horizon 3: Discover', 180, 236, LABEL_SIZE)}"/>
+<path class="label label-on-ridge" d="${outlineText('Horizon 1: Ship', 36, 569, LABEL_SIZE)}"/>
+<path class="label" d="${outlineText('Horizon 2: Choose', 36, 369, LABEL_SIZE)}"/>
+<path class="label label-accent" d="${outlineText('Horizon 3: Discover', 36, 227, LABEL_SIZE)}"/>
 </svg>
 `;
 }
