@@ -31,14 +31,32 @@ function getChangedFilesSinceHead() {
   }
 }
 
+// An image tag as the dev server writes it. Matching the attribute, not the bare
+// URL, leaves alone a page that only writes about /.11ty/image/.
+const DEV_SERVER_IMAGE = /\ssrc(?:set)?="\/\.11ty\/image\/\?/;
+
 /**
- * Check if _site directory exists
+ * True when the dev server (`pnpm run dev`) wrote this site. It points images at
+ * /.11ty/image/ and copies no assets, so checks on its output fail for no reason.
+ * @param {string} siteDir - Site directory path
+ * @returns {boolean} True if any page has a dev-server image
+ */
+function isDevServerOutput(siteDir) {
+  return findHtmlFiles(siteDir).some((file) => DEV_SERVER_IMAGE.test(readFile(file)));
+}
+
+/**
+ * Check that _site exists and holds a production build. Exits if not.
  * @param {string} siteDir - Site directory path (default: './_site')
- * @returns {boolean} True if directory exists
+ * @returns {boolean} True if the directory is fit to test
  */
 function checkSiteDirectory(siteDir = './_site') {
   if (!fs.existsSync(siteDir)) {
-    console.log('❌ _site directory not found. Run "npm run build" first.');
+    console.log('❌ _site directory not found. Run "pnpm run build" first.');
+    process.exit(1);
+  }
+  if (isDevServerOutput(siteDir)) {
+    console.log('❌ _site/ is dev-server output. Stop "pnpm run dev" if it is running, then run "pnpm run build" first.');
     process.exit(1);
   }
   return true;

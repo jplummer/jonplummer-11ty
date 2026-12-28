@@ -161,6 +161,8 @@ const TESTS = [
     name: 'Drafts and held posts', description: 'What a production build leaves out, and the line it prints for each', emoji: '⏳' },
   { id: 'shortlink-command', script: 'shortlink-command.js', groups: ['unit'],
     name: 'Short link command', description: 'pnpm run shortlink, and the Apache rule each link gets', emoji: '🪝' },
+  { id: 'site-directory', script: 'site-directory.js', groups: ['unit'],
+    name: 'Site directory check', description: 'Tests that read _site/ stop when it is missing or dev-server output', emoji: '🚧' },
   { id: 'unit-reporter', script: 'unit-reporter.js', groups: ['unit'],
     name: 'Unit test reporter', description: 'Result lines, counts, and failures for node:test unit tests', emoji: '📋' },
   { id: 'unit-wiring', script: 'unit-wiring.js', groups: ['unit'],

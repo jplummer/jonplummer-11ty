@@ -349,10 +349,8 @@ async function validateAccessibility() {
   const useChanged = args.includes('--changed');
   
   const siteDir = './_site';
-  if (!fs.existsSync(siteDir)) {
-    console.log('❌ _site directory not found. Run "npm run build" first.');
-    process.exit(1);
-  }
+  const { checkSiteDirectory } = require('../utils/test-helpers');
+  checkSiteDirectory(siteDir);
   
   const foundHtmlFiles = findHtmlFiles(siteDir);
   const allHtmlFiles = foundHtmlFiles.filter(file => !isExcluded(file));

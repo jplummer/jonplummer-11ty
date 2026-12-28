@@ -36,7 +36,7 @@ _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see 
 
 **Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `portfolio-cover-crop`
 
-**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
+**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
 **Slow Tests:** `a11y` (launches browser)
 
@@ -282,6 +282,10 @@ Unit tests for what a production build leaves out: drafts of any kind, and posts
 Unit tests for `pnpm run shortlink` (`scripts/content/shortlink.js`) and the helpers behind it in `scripts/utils/shortlinks.js`. The command is run for real in a scratch folder holding a copy of `shortlinks.yaml`; the real file is read, never written. One test starts a real Apache on a private port (`/usr/sbin/httpd`, which macOS ships) with the rules the site would write, and checks that each short link redirects to exactly its destination, upper and lower case. It covers destinations with a query string, a fragment, percent-encoding, and `$`. On a machine with no Apache that test shows as skipped (⚠️), and the rules are unproved there. Another renders the short link block of `src/.htaccess.njk` with Nunjucks and checks it writes the same rules, with no `&` turned into `&amp;`.
 
 It guards four faults fixed on 2026-11-10. `add` rewrote the whole file, which deleted the comment above the `JP` canary; it now appends, and a test requires the old file to be the start of the new one. `add` refused a second link to the same page with a different query string, such as two videos on one site. A destination with `%` or `#` got a rule Apache mangles: `%20` is read as a back-reference, and `#` is re-encoded to `%23`. Such a rule now escapes `%`, `$`, and `\`, and carries Apache's `NE` flag. And `created` came from the UTC day. A destination made only of characters Apache leaves alone keeps the plain rule, and a test requires every rule for the real file to be in that form, so the links printed on cards keep the rules they always had.
+
+### site-directory.js
+
+Tests `checkSiteDirectory()` in `scripts/utils/test-helpers.js`, which the checks that read `_site/` run first. They stop with one line when `_site/` is missing, or when a page has an image pointing at `/.11ty/image/`, which only `pnpm run dev` writes. The dev server copies no assets either, so without this the checks list hundreds of broken links that a production build doesn't have. A page that only mentions the URL in its text or code doesn't count. Runs `internal-links.js` on scratch folders, never the real `_site/`.
 
 ### noteplan-import.js
 
