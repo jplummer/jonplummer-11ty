@@ -1,6 +1,6 @@
 ---
 title: About Jon Plummer
-description: Jon Plummer leads product design where hardware and software have to work as one, from insulin pumps to routers and smart-home devices. He now runs teams that prototype in code.
+description: Jon Plummer leads product design where hardware and software have to work as one, from insulin pumps to smart-home devices. His teams prototype in code.
 date: "2026-11-20"
 layout: base.njk
 tags: page

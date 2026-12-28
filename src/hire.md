@@ -1,5 +1,6 @@
 ---
 title: Hire me
+computedTitle: Hire Jon Plummer – product design and UX leader
 description: "Concept sprints, discovery, design research, prototyping, advising, and fractional design leadership from Jon Plummer, plus the full-time role he's looking for."
 date: "2026-11-19"
 layout: base.njk
