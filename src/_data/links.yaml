@@ -1,3 +1,17 @@
+2026-12-27:
+  - url: "https://grgrdvrt.com/writing/pages/a-universe-for-agents/?ref=sidebar"
+    title: A Universe for Agents – Grégoire Divaret-Chauveau
+    description: Self-modifying interfaces might be the future of working – at least, of working with AI. On the other hand, people like stability…
+  - url: "https://www.gustavofior.com/blog/how-to-innovate"
+    title: How to innovate? – Gustavo Fior
+    description: "The key is to differentiate as much as you can while requiring a minimum of user adaptation. Greater value can encourage users to adapt, and sometimes a lot of differentiation can be packed into a single experience, if made especially coherent. \"Every convention you break should buy something worth more than the familiarity you destroy.\""
+  - url: "https://www.petermerholz.com/newsletter/of-course-you-can-measure-design-quality/"
+    title: Of course you can measure design quality – Peter Merholz
+    description: "Just as engineering has multiple measures that add up to an overall sense of engineering quality, design has a handful of measures that indicate overall design quality. Just as the connection between any one engineering quality metric and the bottom line is tenuous (what is the revenue impact of fixing this bug?), the connection between any one design quality metric and the bottom line is tenuous. Don't throw up your hands! Measure."
+  - url: "https://catalini.com/s/some-simple-economics-of-agi-short.pdf"
+    title: Some Simple Economics of AGI – Catalini, et al.
+    description: "The \"binding constraint\" as production costs fall toward zero is verifying the output and ensuring that it does not create undue liability. At the moment, good judgement is expensive and in their haste, firms are forgoing it. This will be economically painful."
+
 2026-11-18:
   - url: "https://rongoldin.substack.com/p/three-kinds-of-design-craft"
     title: "Demystifying \"Craft\" – Ron Goldin"
