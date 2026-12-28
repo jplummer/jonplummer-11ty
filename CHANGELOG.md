@@ -4,6 +4,10 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 - Stop with one line when _site/ is dev-server output
 - Add links for 2026-12-27, with their names in the spelling dictionary
+- Clear Dependabot alerts: ws, postcss-selector-parser, semver
+- Agent-memory: Ahrefs crawl skips subdomains; known harmless errors
+- Give /hire/ a fuller search title and shorten the /about/ description
+- Agent-memory: computedTitle, and confirming Ahrefs saves
 
 ## 2026-12-22
 
