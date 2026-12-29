@@ -8,7 +8,7 @@ tags: page
 permalink: /hire/
 ogImage: /assets/images/og/v2/hire.png
 ---
-I work with companies that make hardware and software together, software teams building AI into their products, and the product development firms that design for both. At Belkin, my in-home studies of [router setup](/portfolio/belkin-router-out-of-box/) drove changes that cut router support calls by roughly 70% over the run of those products, and at Invoca the first concept sprint I ran produced the concept that shipped as the AI Messaging Agent. I'm also looking for a full-time role, and the last section covers that.
+I work with companies that make hardware and software together, software teams building AI into their products, and the product development firms that design for both. At Belkin, my in-home studies of [router setup](/portfolio/belkin-router-out-of-box/) drove changes that cut router support calls by roughly 70% across the G and N generations, and at Invoca the first concept sprint I ran produced the concept that shipped as the AI Messaging Agent. I'm also looking for a full-time role, and the last section covers that.
 
 Each engagement has a price we agree on before work starts: a fixed fee for projects, a monthly fee for advising and fractional leadership. If the scope changes, we agree on the new price before I do the extra work. These are starting prices; the final number depends on how many people, customers, and weeks are involved.
 

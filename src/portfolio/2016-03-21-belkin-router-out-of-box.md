@@ -6,39 +6,39 @@ tags: portfolio
 coverImage: 2022/12/Screenshot2017-06-0321.17.37.png
 description: "Router support calls fell about 70% once setup held together across the box, the printed guide, and whichever software was current. The software kept changing. The other two had to hold."
 ogImage: /assets/images/og/v2/2016-03-21-belkin-router-out-of-box.png
-role: "UX manager when it started, later setting direction across G, N, power modem, and AC router lines"
+role: "Senior UX designer, then UX manager for the main work, later setting direction across G, N, power modem, and AC router lines"
 team: "With one senior UX designer, industrial design, packaging, product management, the front-end software team, and Customer Care"
 result: "Router support calls down roughly 70%; wiring-related calls nearly to zero"
 recognition: "2011 Best of CES, Belkin router family"
 ---
-An in-home study asking people to replace their existing router with one of three Belkin routers showed us how much work we had to do. People surprised us at every turn – losing the instructions, getting turned around inside them, not knowing which cable was which, plugging things into the wrong places. One nice lady plugged the power supply into the headphone jack on her computer, because it sort of looked like it belonged there and she had missed the step where she was supposed to give the router power.
+I was assigned to fix router setup at Belkin, and it was assumed to be just a software problem. Then our in-home study asking people to replace their existing router with one of three Belkin routers showed us how much work we had to do. People surprised us at every turn – losing the instructions, getting turned around inside them, not knowing which device or cable was which, plugging things into the wrong places. One nice lady plugged the power supply into the headphone jack on her computer, because it sort of looked like it belonged there and she had missed the step where she was supposed to give the router power.
 
-A person who got the wiring wrong was dead in the water with no hope of recovery. There's no error message for a cable in the wrong socket, no screen to go back to, and nothing anywhere in the process that could tell them what had happened or how to get out of it. They were simply stuck. And it happened far more often than we had expected going in.
+A person who got the wiring wrong was dead in the water with no hope of recovery. There was no error message for a cable in the wrong socket, no screen to go back to, and nothing anywhere in the process that could tell them what had happened or how to get out of it. They were simply stuck. And it happened far more often than we had expected going in.
 
-So we took some of that work away from them entirely. Cables already connected, fewer sockets to choose between, and an instruction attached to each part that was still theirs to plug in.
+This wasn't just a software problem, so we took on the entire experience to solve problems where they appeared. That meant taking some of the wiring work away from people entirely. Cables already connected, and an instruction attached to each part that was still theirs to plug in.
 
-Fixes like that get made in the box, weeks before anything is printed, by people who don't think of themselves as working on setup. That is the other thing the study made plain. Setup never lived in one place. At any given moment it ran through three things at once: the box, the printed quick install guide, and whichever piece of software was current. The software kept changing – a CD at first, then a web interface served by the router itself, later an app – and each of the three was owned by a different group working to a different schedule. A person doesn't experience three channels. They have one evening that either ends with the internet working or not.
+Fixes like that get made in the box and require coordination of people who didn't work together at first – packaging engineering, industrial design, marketing, software, and UX, weeks before anything is printed. That and changes to the manufacturing process, so your manufacturing process engineers are involved.
 
-Getting that experience right paid off. Across the whole run, router support calls fell by roughly 70%, and an entire class of wiring-related calls went nearly to zero. The second is especially gratifying since we went after those calls directly.
+The study revealed that an experience is never worked on in just one place. Setup worked once we coordinated five things: the box, the printed quick install guide, the hardware, the firmware, and whichever piece of software was current. And the coordination work was significant, since the pieces ran on different schedules. A person doesn't experience three separate interactions – they have one evening that either ends with the internet working or a support call.
+
+Getting that experience right paid off. Across the G and N generations, router support calls fell by roughly 70%, and an entire class of wiring-related calls went nearly to zero. The second is especially gratifying since we went after those calls directly.
 
 ## What I did
 
-This ran the length of my time at Belkin. Early on I did the work myself, with a senior designer: the diagnostic in-home studies, the setup flow drawn across the channels, the usability testing. I also cajoled Customer Care into analyzing and reporting call data in ways that could spur action in design and product management, which took longer than the design work did. In the later stretches I was setting direction rather than drawing.
+We worked on setup to some extent the entire time I was at Belkin. This is not a bug! Moments of truth in the product deserve the lion's share of team attention. Early on I did the work myself, with a senior designer: first lab studies, then diagnostic in-home studies, the setup flow drawn across the channels, the usability testing. I also cajoled Customer Care into analyzing and reporting call data in ways that could spur action in design and product management, which took longer than the design work did. In the later stretches I was setting direction rather than drawing.
 
 ## The original promise of setup
 
-We started by asking what we had actually promised. Four things, in the shorthand we used at the time.
+The first improvements to setup went back to 2008. We started a second round in 2011 by asking what we had actually promised. Four things, in the shorthand we used at the time.
 
-Fast, with an optional install. The install is the companion software, and optional meant optional: a person who never runs it still gets a working network.
-
-Easy, with help for wiring and help with MAC addresses. Wiring meant showing the person what goes where. MAC addresses meant taking that problem off their plate entirely, because a MAC address is not something anyone should have to know exists.
-
-No information needed from the person unless we have to ask for it.
-
-And works with whatever they have handy. A Mac, a PC, an iPhone, an Android phone, a tablet. We don't get to know which one they'll pick up, so all of them have to work.
+* Fast, with an optional install. The install is the companion software, and optional meant optional: a person who never runs it still gets a working network. The software changed from a CD to a web interface served by the router itself.
+* Easy, with help for wiring and help with MAC addresses. Wiring meant showing the person what goes where, and checking that it was done right, with gentle instructions to fix things that needed it. This also meant taking the MAC address problem off their plate entirely, because a MAC address is not something anyone should have to know about.
+* No information needed from the person unless we *have* to ask for it.
+* Works with whatever they have handy. A Mac, a PC, an iPhone, an Android phone, a tablet. We don't get to know which one they'll pick up, so all of them have to work. This is another reason the CD went away.
+* Secure, right out-of-the-box.
 
 ![Whiteboard reading "What do we need to do to fulfill the original promise of setup?" with a list of qualities beside sketches of a modem, a laptop, and two houses](/assets/images/2016/03/router-setup-original-promise.jpg)
-*March 2011. The question we started from. The sketches on the right are the two house scenarios – where the equipment sits, and what correct router behavior looks like in each.*
+*March 2011. The question the second round started from. The sketches on the right are the two house scenarios – where the equipment sits, and what correct router behavior looks like in each.*
 
 Then we listed the situations a person could actually be in, and ranked them.
 
@@ -47,17 +47,17 @@ Then we listed the situations a person could actually be in, and ranked them.
 
 We worked the ones marked 1 first. Those tracked to support calls and returns more strongly than the 2s did.
 
-The one about recognizing the modem caused more trouble than its place on the list suggests. People don't reliably know the difference between a modem, a router, and a gateway, and the industry gives them no help – ISPs use all three words and a few of their own, and plenty of people call the whole arrangement "the WiFi." Any setup process that opens with "connect the cable from your modem" is asking a question a lot of people can't answer. The work went two directions at once: get better at helping someone identify their customer premises equipment, or identify it ourselves and stop asking.
+The one about recognizing the modem caused more trouble than we expected. People don't often know the difference between a modem, a router, and a gateway, and the industry gives them no help – ISPs use all three words and a few of their own, and plenty of people call the whole arrangement "the WiFi." Any setup process that opens with "connect the cable from your modem" is asking a question a lot of people can't answer. The work went two directions at once: get better at helping someone identify their "customer premises equipment," or identify it ourselves and stop asking.
 
-The same session named three more things. Unsupported ISP connection types, an open problem with no good answer yet. Companion software, which had to be truly optional if it shipped at all – the CD-based installs were not, and that is why people hated them. And router monitoring, which had to stay independent of setup, so that declining one still left a person with the other.
+The same session revealed three more things. Most folks in the US had one of two connection types, dynamic or PPPoE, and in Europe it was mainly PPPoA or dynamic, but they couldn't tell you which – that was a bit of networking arcana. Companion software, which had to be truly optional if it shipped at all – the CD-based installs were not, and that is one reason why people hated them. And router monitoring, which had to stay independent of setup software, so that declining one still left a person with the other.
 
-This is roughly where we started from.
+This is roughly where the second round started from.
 
 ![Belkin router setup instructions with labels directly on components](/assets/images/2022/12/Screenshot2017-06-0321.17.37-1024x477.png)
 *One of the earliest examples of the improved out-of-box experience: a G router, printed instruction with labels on the physical components, and a CD still in the box.*
 
 ![Marker sketch of packaging concepts, one labelled "clear sleeve w/ printed insert"](/assets/images/2016/03/router-setup-sleeve-sketch.jpg)
-*Packaging concepts from the same period, for getting printed instruction in front of the person before they've unpacked anything.*
+*Packaging concepts from early in the second round, for getting printed instruction in front of the person before they've unpacked anything.*
 
 ## What each channel could actually help with
 
@@ -66,47 +66,47 @@ The following summer we assessed the candidates. Not a delivery plan – an eval
 ![Whiteboard matrix with QIG, Android App, iOS App, CD/Etc, and FW UI down the left and Wiring, Connect to Router, Connect to ISP, Enjoy Wireless across the top](/assets/images/2016/03/router-setup-channel-coverage.jpg)
 *August 2011. Five candidate channels down the side, the stages of getting online across the top, and a judgement in each cell about how much help that channel could be at that stage.*
 
-No row is complete, and none of them could have been. The firmware interface has an X at "connect to router" for the obvious reason that you have to reach the router before you can see it. The printed guide is at its strongest on wiring, where a picture of a plug beats anything on a screen. Whatever we shipped was going to be a combination, and the board is how we chose which combination.
+Three of the five rows have a gap in them. The firmware interface has an X at "connect to router" for the obvious reason that you have to reach the router before the firmware can relay a message. The printed guide is at its strongest on wiring, where a picture of a plug aiming for the right place beats the same diagram on a screen. Whatever we shipped was going to be a combination, and the board is how we chose which combination.
 
-In practice it settled into the same three every time. The box and the quick install guide, which were always there, plus one piece of software: the CD at first, then the router's own web interface, later an app. The software channel is the one that kept changing.
+In practice it settled into the same three every time. The box and the quick install guide, which were always there, plus one piece of software: the CD at first, then the router's own web interface.
 
-## What we required of it
+## That became a roadmap
 
-Two boards from April 2011. We used them to set priorities and build a roadmap out of them: red stars marked what we would do first, and the arrows marked experience guidelines that applied to everything.
+One board from April 2011, in two photos. We used it to set priorities and build a roadmap: red stars marked what we would do first, and the arrows marked experience guidelines that applied to everything.
 
 ![Whiteboard listing setup requirements in green marker](/assets/images/2016/03/router-setup-requirements-left.jpg)
-*Get the user online. Allow basic customization. Faster router replacement, so a person doesn't have to go around visiting every other device in the house. Handle common installation problems, with corrective action when necessary. Adapt to the level of user knowledge – give novices all the help they need, let experienced people go fast, and be manually overridable. Correct posture depending on what the person needs, router or access point, and work with everything. Don't ask for manual SSID input. Use standard jargon. Install nothing.*
+*Get the user online. Allow basic customization. Foster router replacement, so a person doesn't have to go around visiting every other device in the house. Handle common installation problems, with corrective action when necessary. Adapt to the level of user knowledge – give novices all the help they need, let experienced people go fast, and be manually overridable. Correct posture depending on what the person needs, router or access point, and work with everything. Don't ask for manual SSID input. Use standard jargon. Install nothing.*
 
 ![Second half of the same whiteboard, listing qualities the setup experience had to have](/assets/images/2016/03/router-setup-requirements-right.jpg)
-*Guide people to the appropriate setup based on what they already have. Handle MAC address issues gracefully. Then three that aren't about the person at all: guides tech support in helping, guides product management and engineering in improving, and looks coherent with the out-of-box experience and the packaging. Below those, independent of other software, solid and fast, and not dependent on a CD.*
+*Guide people to the appropriate setup based on what they already have. Handle MAC address issues gracefully. Then two that aren't about the person at all: guides tech support in helping, and guides product management and engineering in improving. Looks coherent with the out-of-box experience and the packaging. Below those, independent of other software, solid and fast, and not dependent on a CD.*
 
 "Use standard jargon" reads like a failure to speak the customer's language. The reason it's there: a person setting up a router could end up on a forum or on the phone with their ISP, and if we've invented friendly words for WAN and DHCP we've made them fluent in a language nobody else speaks. Every word we invent is one more thing they have to translate the moment they go looking for help.
 
 Two of those lines aren't about the customer at all, and they're the ones I'd defend hardest now. A setup experience a customer can't describe to a support rep costs money every day it ships. One that never tells the team where people fall out never improves. Designing for those two audiences alongside the customer is most of what keeps a design intact once an organization gets hold of it.
 
-## The box is where setup starts
+## Unboxing is where setup begins
 
-Nobody reads a manual, and everybody looks in the box. So we designed the box as the first step rather than as the container the first step arrives in.
+Lots of people avoid reading the manual, but everybody looks in the box. So we designed the box as the first step rather than as the container the first step arrives in.
 
-Before drawing anything we bought the competition and laid the packouts out side by side, which is a cheap afternoon that settles a lot of opinions.
+We bought the competition and laid the packouts out side by side, which is a cheap afternoon that settles a lot of opinions. What do you see first? How easily do the parts you need fall to hand? Does it seem thoughtful?
 
 ![Three opened router boxes side by side on a desk, one Netgear and one Belkin](/assets/images/2016/03/router-setup-competitive-packouts.jpg)
 *Netgear in the middle, ours on the right. What matters in the comparison is what the person sees first when the lid comes off, and how many decisions they have to make before anything is plugged in.*
 
 ![Pencil sketch of a router box with numbered recesses and arrows, annotated "instrument case"](/assets/images/2016/03/router-setup-instrument-case.jpg)
-*The idea that organized the rest. An instrument case – every part in its own recess, in the order you need it, with an arrow showing where it goes. The router sits in the middle at position 1. The parts you touch second, third, and fourth run down the left. The flap across the top carries the wiring diagram.*
+*The idea that organized the rest: an instrument case. Every part in its own recess, in the order you need it, with an arrow showing where it goes. The router sits on the right, with step 1 just below it. The parts you touch second, third, and fourth run down the left. The flap across the top carries the wiring diagram.*
 
 ![Belkin N300 box open on a desk with a "Start here" card showing three numbered steps](/assets/images/2016/03/router-setup-start-here-card.jpg)
 *"Start here," three steps, one per panel, each with a picture of the thing you're holding.*
 
-And then the piece I'm still fondest of. The instruction is attached to the part it describes.
+And then the piece I'm still fondest of: the instruction is attached to the part it describes.
 
-![Router box with a card tied to the ethernet cable showing the modem-to-router connection, and a card on the power supply showing a wall outlet](/assets/images/2016/03/router-setup-labels-on-parts.jpg)
-*The card on the ethernet cable shows the modem, the router, and a green arrow at the socket it goes into. The card on the power supply shows a wall outlet and a green arrow. Neither one has any words on it, which is also how it shipped in every language at once.*
+![Router box with a card tied to the ethernet cable showing where it plugs into the modem, and a card on the power supply showing a wall outlet](/assets/images/2016/03/router-setup-labels-on-parts.jpg)
+*The card on the ethernet cable shows the modem and a green arrow at the socket it goes into. The router end is already plugged in. The card on the power supply shows a wall outlet and a green arrow. Neither one has any words on it. No translation problems; a worldwide solution.*
 
 The guide offered the best sequence rather than enforcing it, and that distinction did more work than it looks like it should. People miss steps. They get called away, they skip the panel that looked like packaging copy, they do the thing they already know how to do first. A process that requires its own order turns every one of those into a dead end. So the guide laid out the best sequence, and everything downstream was built to find out what had actually been done and offer the guidance that closed the gap. Nobody has to start over.
 
-We shipped the router pre-secured, with the network name and password printed on a card, changeable at any time or during setup, with blanks on the back to write down new settings. Later routers had a slot on the foot to keep the card in. That card cut the volume of "what's my network password" calls on its own.
+We shipped the router pre-secured, with the network name and password printed on a card, changeable at any time or during setup, with blanks on the back to write down new settings. Later routers had a slot on the foot to keep the card in. That card probably cut the volume of "what's my network password" calls, and it showed people that the router was already secured.
 
 The power modem got the same treatment.
 
@@ -125,19 +125,23 @@ The other half of that problem is that the router has to guess how the person's 
 ![Large whiteboard decision tree in red and black covering ISP connection types, encapsulation, and detection order](/assets/images/2016/03/router-setup-isp-detection-tree.jpg)
 *April 2012. Synchronization, then showtime, then establish the connection, then run through the list of likely configurations for the region. Encapsulation type, static or dynamic IP, PPPoE, PPPoA. The number in red at the top is what this costs in real life: roughly 30 to 90 seconds before we know anything.*
 
-Most of the design effort in setup went into this one step. It used to be a form. It asked people which encapsulation their ISP used, whether their IP address was static or dynamic, whether they were on PPPoE or PPPoA – questions almost nobody is equipped to answer, about a service they never configured. We wanted all of it gone. Don't ask if you don't have to, and when you do have to ask, ask something the person is in a position to answer.
+A lot of effort in setup went into this one step. It used to be a form that asked people which encapsulation their ISP used, whether their IP address was static or dynamic, whether they were on PPPoE or PPPoA – questions almost no one can answer. We wanted to take that problem away – don't ask if you don't have to, and when you do have to ask, ask something the person is in a position to answer.
 
-What that buys is silence, and silence has a cost of its own. Even 30 seconds is a long time to wait, and it can run to three times that. The person has done everything they were asked to do. Now they're watching a light and starting to wonder whether they got something wrong, or broke something.
+Detecting the customer's ISP connection instead is reliable but takes time, and a wait leaves people wondering if the system is working or broken. Even 30 seconds is a long time to wait, and it can run to three times that in extreme cases. The person has done everything they were asked to do. Now they're watching a light and starting to wonder whether they got something wrong, or broke something.
 
 So the note in the corner: no response, ask the user, while detection and repeated reboots carry on in the background. Keep working, keep talking, and don't leave the person in silence waiting for a result you already suspect isn't coming.
 
-The order of the checks isn't universal either. We shipped different firmware for Europe that ran the same list in a different sequence, because what's likely depends on where the router is being installed. Same checks, regional ordering, and a meaningful number of seconds off the wait for most people there.
+The order of the checks isn't universal, though. We shipped different firmware for Europe that ran the same list in a different sequence, because the most likely answer depends on where the router is being installed. Same checks, regional ordering, and a meaningful number of seconds off the wait for most people there.
+
+When we did away with the CD, moving the detection routine into the firmware of the router made it faster and more reliable. That's a double cost-savings: no CD to press and fewer support calls from failed ISP setups.
 
 ## Belkin's first responsive router interface
 
-This is the router's own web interface, running in a phone browser. It was the first responsive web UI Belkin shipped, and there is no app involved anywhere in it.
+This is the router's own web interface, running in a phone browser. It was the first responsive web UI Belkin shipped, and there is no app involved.
 
-That mattered because of the arithmetic of the third channel. An app means picking platforms, shipping to stores, and hoping the customer owns a phone you built for. A web interface served by the router is available to anything with a browser, which is every device a person could plausibly be holding while they set up a router. Getting there meant one interface that rearranged itself for whatever asked for it, at a point when Ethan Marcotte had named responsive design 18 months earlier.
+That mattered because of the arithmetic of the third channel. An app means picking platforms, shipping to stores, and hoping the customer owns a phone you built for. A web interface served by the router is available to anything with a browser, which is every device a person could plausibly be holding while they set up a router. Getting there meant one interface that rearranged itself for whatever asked for it, about 18 months after Ethan Marcotte coined the term "responsive design."
+
+This interface worked great. I don't have screenshots of the finished version, so the images here and in the next section are older ones, and some still show placeholder text.
 
 {% portraitGrid %}
 
@@ -145,7 +149,7 @@ That mattered because of the arithmetic of the third channel. An app means picki
 *Numbered step in the chrome, so "am I nearly done" has an answer at every moment. This is the router talking, on a phone, in 2012.*
 
 ![Screen offering to reuse the old network name and password so existing devices reconnect](/assets/images/2016/03/router-setup-reuse-old-network.png)
-*"If you had an old network, try using the same network name and password so that those devices still connect." This is what the faster-router-replacement requirement looks like once it reaches a screen. Without it, replacing a router means walking around the house re-joining a printer, two laptops, and a game console.*
+*"If you had an old network, try using the same network name and password so that those devices still connect." This is what the requirement to foster router replacement looks like once it reaches a screen. Without it, replacing a router means walking around the house re-joining a printer, two laptops, and a game console.*
 
 ![Screen reading "We're checking your firmware now"](/assets/images/2016/03/router-setup-firmware-check.png)
 *Work happening in the open, with a reason given for it.*
@@ -166,7 +170,7 @@ That mattered because of the arithmetic of the third channel. An app means picki
 
 ## Say what to try next
 
-The interesting screens in any setup are the ones where it didn't work.
+The interesting screens in any setup are the ones where something is going wrong.
 
 {% portraitGrid %}
 
@@ -180,16 +184,16 @@ The interesting screens in any setup are the ones where it didn't work.
 
 ## What the light says
 
-The router isn't silent while all this is going on. It has one LED, and that LED is the only channel available when the browser can't load and the app can't find anything.
+The router isn't silent while all this is going on. The G routers had a bunch of LEDs. We took that down to two on the N routers, and one on Velop. However many there are, they're the only communication channel available when the browser can't load.
 
 ![Whiteboard matrix of LED states against three product types](/assets/images/2016/03/router-setup-led-state-matrix.jpg)
 *Blue, blinking blue, amber, and blinking amber down the side. Router, power modem, and integrated modem-router across the top, so the same color means the same thing whichever one you bought.*
 
-That middle column is worth explaining, because it is a piece of product thinking I still like. An integrated modem-router puts the DSL modem inside the router, which drags the whole product onto the modem's regulatory timeline – the router can only be revised as often as the modem's certification allows. A power modem moves the DSL modem into the power brick instead. One purchase, the same two functions, and two pieces that can be updated on their own schedules.
+That middle column is worth explaining, because it is a piece of product thinking I still like. An integrated modem-router puts the DSL modem inside the router, which drags the whole product onto the modem's regulatory timeline – the router can only be revised as often as the modem's certification allows. A power modem moves the DSL modem into the power brick instead. One purchase, the same two functions, and two pieces that can be certified and updated on their own schedules.
 
-Holding one LED language across all of it, so that blinking amber meant the same thing whichever generation of the family a person had bought, was its own body of work. Some of it is in the [hardware behavioral specifications](/portfolio/belkin-hardware-behavior-samples/) piece.
+One LED language is used across all of the parts; blinking amber meant the same thing whichever generation of the family a person had bought. Some of this is explained in the [hardware behavioral specifications](/portfolio/belkin-hardware-behavior-samples/) piece.
 
-## What carried forward
+## A lot of this carried forward
 
 We took these lessons into [Velop](/portfolio/velop-whole-home-wifi-system/), the Linksys mesh system, where a person had several devices to place around a house instead of just one to configure.
 
