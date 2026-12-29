@@ -44,8 +44,8 @@ A diamond marks where an even, steady burn would put you right now, and a word b
 
 ## Extra usage
 
-![Two screens. On the left a blue vessel with a dollar sign straddling the bar's end edge; on the right an empty vessel with a red X on the same edge.](/assets/images/2026/09/usage-chan-overage.png)
-*Paying for extra usage, or blocked due to hitting the cap. The mark sits on the edge when your quota is exhausted.*
+![Two screens. On the left, a blue vessel with a dollar sign inside its bottom end, labeled paying. On the right, an empty vessel outlined in red with a red X in the same spot, labeled blocked, out of credits.](/assets/images/2026/09/usage-chan-overage.png)
+*Paying for extra usage, or blocked because the credits ran out. The mark sits inside the bottom of the bar whose limit you hit.*
 
 I especially wanted to know when I had run off the end and started consuming real dollars. When billing starts because you're past your quota, the bar becomes a vessel: an inner stroke around the track, a fill for whatever the extra allowance has left, and a `$` inside the end of the bar. Or a red X if you have hit the quota and don't have money to spend on more usage. Either mark shows on the bar whose limit you hit.
 
