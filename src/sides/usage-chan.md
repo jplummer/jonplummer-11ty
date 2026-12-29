@@ -40,7 +40,7 @@ So, there are two bottom-anchored columns now – a wide one for the five-hour w
 
 The columns used to trade places, with the wide one going to whichever limit was about to stop you. The first time the seven-day limit was the one about to stop me, the screen looked almost the same but a little…off and it took some doing to figure out why. That's a clear failure of design – my probably logically sound idea didn't work in practice. So now every element stays in one place and holds one kind of fact. The headline is always the amount left, and the reset time sits at the foot of its column.
 
-A diamond marks where an even, steady burn would put you right now, and a word beside it says how far off you are – `well ahead` through `well behind`. You can tell if your burn rate is faster than your quota would allow (you're ahead), or if you can act a little more freely (you're behind). A bar that's a bit ahead turns amber and one that's well ahead turns red. Its amount takes the same color, so colored text always means something is off.
+A diamond marks where an even, steady burn would put you right now, and a word beside it says how far off you are – `well ahead` through `well behind`. You can tell if your burn rate is faster than your quota would allow (you're ahead), or if you can act a little more freely (you're behind). A bar that's a bit ahead turns amber and one that's well ahead turns red. On the five-hour bar the amount takes the same color, so a colored headline means something is off.
 
 ## Extra usage
 
@@ -49,7 +49,7 @@ A diamond marks where an even, steady burn would put you right now, and a word b
 
 I especially wanted to know when I had run off the end and started consuming real dollars. When billing starts because you're past your quota, the bar becomes a vessel: an inner stroke around the track, a fill for whatever the extra allowance has left, and a `$` inside the end of the bar. Or a red X if you have hit the quota and don't have money to spend on more usage. Either mark shows on the bar whose limit you hit.
 
-The blocked case works today. The paying case might not, because I haven't caused an overage to verify it. I don't fully understand the overage numbers yet, either. `overage-reset` reads 2026-10-01 00:00 UTC, so the allowance resets on the first of the month, which is not a visible place on either of the bars; the pace diamond on any bar might sit in the wrong place. I added logging to Usage-Chan and, paradoxically, hope to hit the limit someday!
+I've seen both on the device, but only with made-up numbers: a test build steps the screen through states I can't produce on demand. The paying case might still be wrong, because I haven't caused an overage to verify it. I don't fully understand the overage numbers yet, either. In September `overage-reset` read 2026-10-01 00:00 UTC, and in late December it reads 2027-01-01, so the allowance resets on the first of the month, which is not a visible place on either of the bars; the pace diamond on any bar might sit in the wrong place. I added logging to Usage-Chan and, paradoxically, hope to hit the limit someday!
 
 ## A simulator that is the spec
 
@@ -110,6 +110,14 @@ The PIN entry screen I borrowed from claude-usage-stick dialed each digit with t
 
 So I pulled the fix forward from a later polish phase. It's a keypad: four taps, and the fourth digit submits the PIN, so there's no confirmation tap.
 
+## When you forget the PIN
+
+The PIN isn't stored anywhere, so forgetting it means erasing the device's settings and setting it up again. That used to mean holding two unmarked spots along the bottom of the screen while the device booted. I tried it and got the PIN screen every time. The firmware looked for fingers once, about a third of a second after the hardware came up, and skipped the reset if it didn't see them. (I still don't know why it didn't see mine.)
+
+Someone who needs a reset has probably just gotten the PIN wrong, so the reset lives there now. After the third wrong PIN, the lockout screen offers a button, and holding it for five seconds erases the settings. A red countdown runs above the button while you hold it, and letting go cancels. The first version put the progress inside the button, right where your finger covers it.
+
+The first lockout used to last a minute. Now it lasts five seconds and doubles with each miss, and the tenth wrong PIN still erases everything.
+
 ## Working this out with Claude
 
 I built all of this pairing with [Claude Code](https://code.claude.com/docs), and learned to have Claude help me diagnose workflow problems as we went. None of the tools mentioned above were planned; each came out of talking about how the work was going while we talked about what to build. The move was thinking and talking about my thinking, noticing the third time I'd done something by hand and asking how we might be more efficient or make things easier.
@@ -122,7 +130,7 @@ I'm in charge of what the screen is for, what the bar means, which of two treatm
 
 Phase one is done – numbers make it to the screen – and has been running live since early September. The repo is public, MIT, warts and all.
 
-What's still open is written down in [`plan.md`](https://github.com/jplummer/usage-chan/blob/main/plan.md). Which spinner? What does a more sedate refresh timer look like? Where does the pace diamond belong once the overage bar is figured out? And, of course, meaningful improvements to the setup process: on-screen instructions, an on-screen menu, a web-based settings panel, etc. Watch this space.
+What's still open is written down in [`plan.md`](https://github.com/jplummer/usage-chan/blob/main/plan.md). Which spinner? What does a more sedate refresh timer look like? Where does the pace diamond belong once the overage bar is figured out? And, of course, meaningful improvements to the setup process: on-screen instructions, a more capable on-screen menu, a web-based settings panel, etc. Watch this space.
 
 ## Getting started
 
@@ -136,12 +144,12 @@ Save it someplace secure. I put mine in my password keeper.
 
 Build and flash following [`docs/flashing.md`](https://github.com/jplummer/usage-chan/blob/main/docs/flashing.md), which covers what actually gets written to the device and what it overwrites. First boot has no configuration data, so the device opens its own WiFi network – `UsageChan-XXXX`, password on screen – and a captive portal at http://192.168.4.1 once you join it.
 
-Copy the token to your clipboard before joining that network. The device's own WiFi takes over your connection, so anything you still need to look up is out of reach until setup finishes – the one awkward moment in the whole flow. (I plan to fix that.) Fill in your home WiFi, paste the token, and pick a four-digit PIN. The device encrypts the token with that PIN and writes it to flash; the PIN itself is never stored anywhere, and it's asked for again at every boot.
+Copy the token to your clipboard before joining that network. The device's own WiFi takes over your connection, so anything you still need to look up is out of reach until setup finishes – the one awkward moment in the whole flow. (I've sketched a two-step setup that fixes that, but haven't built it.) Fill in your home WiFi, paste the token, and pick a four-digit PIN. The device encrypts the token with that PIN and writes it to flash; the PIN itself is never stored anywhere, and it's asked for again at every boot.
 
 Full detail, including what to do when something goes sideways, is in [`docs/setup.md`](https://github.com/jplummer/usage-chan/blob/main/docs/setup.md).
 
 <h2 id="privacy-and-terms">Privacy and terms</h2>
 
-Usage-Chan doesn't have an app or a server of its own. It holds a Claude Code OAuth token, AES-256-GCM encrypted at rest with a key derived from a PIN you set on the device, and uses it to make direct calls to api.anthropic.com. There's no over-the-air update path and nothing phones home – the only network traffic is that direct call, on a schedule you set. Nothing about the token or your usage data passes through a third party or gets logged anywhere else. It doesn't run ads, sell data, or share data with third parties, and it isn't directed at children or intended for anyone under 13.
+Usage-Chan doesn't have an app or a server of its own. It holds a Claude Code OAuth token, AES-256-GCM encrypted at rest with a key derived from a PIN you set on the device, and uses it to make direct calls to api.anthropic.com. There's no over-the-air update path and nothing phones home. The only network traffic is that direct call, on a schedule you set, and a request to public time servers to set the clock. Nothing about the token or your usage data passes through a third party or gets logged anywhere else. It doesn't run ads, sell data, or share data with third parties, and it isn't directed at children or intended for anyone under 13.
 
 This is a personal project, offered as-is, without warranty of any kind, and with no guarantee of error-free or continuous operation. I maintain it when I have time to, and may update or discontinue it at any time, though I'll try to give notice. Source is on GitHub under the [MIT License](https://github.com/jplummer/usage-chan/blob/main/LICENSE) – both my own copyright and claude-usage-stick's, since this builds directly on it. `docs/attribution.md` maps which file came from where.
