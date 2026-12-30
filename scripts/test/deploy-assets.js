@@ -3,6 +3,8 @@
 /**
  * Verifies deploy-critical static assets exist in _site/ after build.
  * Fonts, CSS, and head links must be present for production typography and CSP.
+ * Every file and folder must also be world-readable: Eleventy's copy and rsync
+ * both keep the source file's mode, and the web server answers 403 for the rest.
  */
 
 const fs = require('fs');
@@ -17,6 +19,17 @@ const REQUIRED_FILES = [
   'assets/fonts/lab/libre-franklin-latin-wght-normal.woff2',
   'assets/fonts/lab/big-shoulders-latin-wght-normal.woff2'
 ];
+
+// _site-relative paths the web server couldn't serve: files need r--, folders r-x
+function findUnreadable(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (entry.isSymbolicLink()) return [];
+    const full = path.join(dir, entry.name);
+    const needed = entry.isDirectory() ? 0o055 : 0o044;
+    const unreadable = (fs.statSync(full).mode & needed) !== needed ? [path.relative(SITE_DIR, full)] : [];
+    return entry.isDirectory() ? unreadable.concat(findUnreadable(full)) : unreadable;
+  });
+}
 
 async function validate(result) {
   const fileObj = addFile(result, '_site/ (deploy assets)');
@@ -45,6 +58,17 @@ async function validate(result) {
         message: `Empty deploy asset: ${rel}`
       });
     }
+  }
+
+  for (const rel of findUnreadable(SITE_DIR)) {
+    const source = path.join('src', rel);
+    const target = fs.existsSync(source) ? source : path.join('_site', rel);
+    const mode = fs.statSync(path.join(SITE_DIR, rel)).isDirectory() ? '755' : '644';
+    addIssue(fileObj, {
+      severity: 'error',
+      type: 'deploy-assets',
+      message: `Not world-readable, so it would 403 when live: ${rel} (fix: chmod ${mode} "${target}", then rebuild)`
+    });
   }
 
   const jonplummerCss = path.join(SITE_DIR, 'assets/css/jonplummer.css');

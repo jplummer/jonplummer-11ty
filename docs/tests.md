@@ -124,7 +124,7 @@ Tests that validate built HTML files in `_site/` directory. **Requires:** `pnpm 
 
 ### deploy-assets.js
 
-After `pnpm run build`, verifies `_site/` contains self-hosted fonts (WOFF2 under `assets/fonts/lab/`, `@font-face` in `jonplummer.css`), font preloads, and inline critical shell in `<head>`. Runs automatically as part of `build.js`'s post-build phase. (Whether `scripts/deploy/deploy.js` itself excludes `assets/fonts/` from rsync is checked separately by `deploy-guards.js` — see [Unit Tests](#unit-tests).)
+After `pnpm run build`, verifies `_site/` contains self-hosted fonts (WOFF2 under `assets/fonts/lab/`, `@font-face` in `jonplummer.css`), font preloads, and inline critical shell in `<head>`. It also fails on any file or folder in `_site/` that isn't world-readable, and prints the `chmod` that fixes it. Copies keep the source file's mode, so an image saved as `600` answers 403 on the live site; eight had by 2026-12-30. Runs automatically as part of `build.js`'s post-build phase. (Whether `scripts/deploy/deploy.js` itself excludes `assets/fonts/` from rsync is checked separately by `deploy-guards.js` — see [Unit Tests](#unit-tests).)
 
 ### html.js
 
