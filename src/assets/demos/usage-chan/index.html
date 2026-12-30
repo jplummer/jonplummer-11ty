@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage-Chan simulator</title>
+<style>
+/* Colors match jonplummer.com's tokens. */
+:root {
+  color-scheme: light dark;
+  --text: light-dark(oklch(29.6% 0.01 260.71deg), oklch(93% 0.01 260.71deg));
+  --quiet: light-dark(oklch(49.1% 0.0142 259.82deg), oklch(78% 0.0142 259.82deg));
+  --rule: light-dark(oklch(89.3% 0.0105 261.79deg), oklch(38% 0.0105 261.79deg));
+  --ground: light-dark(oklch(98% 0 0deg), oklch(22% 0 0deg));
+  --accent: light-dark(oklch(58.6% 0.1911 27.41deg), oklch(75.9% 0.1444 18deg));
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: var(--ground); color: var(--text); font: 0.875rem/1.4 "Libre Franklin", system-ui, sans-serif; }
+main { max-width: 40rem; margin: 0 auto; display: grid; gap: 0.75rem; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+canvas { display: block; width: 100%; max-width: 32rem; height: auto; aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+canvas.hold { touch-action: none; }
+#say { margin: 0; min-height: 2.8em; color: var(--quiet); text-align: center; text-wrap: balance; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.25rem; }
+label { display: block; }
+output { float: right; font-variant-numeric: tabular-nums; }
+input[type="range"] { display: block; width: 100%; margin: 0.25rem 0 0; accent-color: var(--accent); }
+input[type="checkbox"] { accent-color: var(--accent); margin: 0 0.4em 0 0; }
+select, button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--quiet); border-radius: 4px; padding: 0.35rem 0.6rem; }
+select { width: 100%; background: var(--ground); }
+button { cursor: pointer; justify-self: start; }
+.check { align-self: center; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Usage-Chan simulator</h1>
+  <canvas id="screen" tabindex="0" role="application" aria-label="Usage-Chan's touchscreen" aria-describedby="say"></canvas>
+  <p id="say" role="status"></p>
+  <form id="controls">
+    <label>Five-hour limit used <output id="h5o"></output><input type="range" id="h5" min="0" max="100" value="34"></label>
+    <label>Five-hour window gone by <output id="e5o"></output><input type="range" id="e5" min="0" max="99" value="52"></label>
+    <label>Seven-day limit used <output id="d7o"></output><input type="range" id="d7" min="0" max="100" value="31"></label>
+    <label>Seven-day window gone by <output id="e7o"></output><input type="range" id="e7" min="0" max="99" value="46"></label>
+    <select id="what" aria-label="What's happening">
+      <option value="">Everything's working</option>
+      <option value="fail">Fetches start failing</option>
+      <option value="wifi">The WiFi goes out</option>
+      <option value="api">Claude stops answering</option>
+      <option value="allowed">Paying for extra usage</option>
+      <option value="rejected">Blocked, out of credits</option>
+    </select>
+    <label class="check"><input type="checkbox" id="binds">The seven-day limit comes first</label>
+    <button type="button" id="restart">Restart it and enter the PIN</button>
+  </form>
+</main>
+<script src="fonts.js"></script>
+<script src="lgfx.js"></script>
+<script src="icons.js"></script>
+<script src="screens.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>
