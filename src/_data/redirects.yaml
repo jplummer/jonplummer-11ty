@@ -190,3 +190,6 @@ redirects:
     to: /portfolio/data-dictionary-prototype/
   - from: /2026/04/20/data-dictionary-prototype
     to: /portfolio/data-dictionary-prototype/
+  # Demo folder renamed with its repo (2026-12-29). Prefix match, so index.html follows.
+  - from: /assets/demos/erindouglass-bookmap/
+    to: /assets/demos/bookmap/

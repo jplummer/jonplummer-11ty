@@ -8,7 +8,7 @@ permalink: /sides/book-map/
 status: Ready to deploy
 coverImage: 2026/09/book-map.jpg
 coverPosition: center 40%
-githubUrl: https://github.com/jplummer/erindouglass-bookmap
+githubUrl: https://github.com/jplummer/bookmap
 ogImage: /assets/images/og/v2/sides-book-map.png
 ---
 My wife, [Erin Douglass](https://erindouglass.com), reviews books. At some point she started marking where they were set on a world map, for her own curiosity – Antarctica, Réunion Island, a Louisiana bayou, wartime Germany.
@@ -23,12 +23,12 @@ From there it's a matter of style, and the styles are offered by Stadia Maps. We
 
 ## Try it
 
-<p class="post-demo-popout"><a href="/assets/demos/erindouglass-bookmap/index.html" target="_blank" rel="noopener">open the map in a new tab</a></p>
+<p class="post-demo-popout"><a href="/assets/demos/bookmap/index.html" target="_blank" rel="noopener">open the map in a new tab</a></p>
 
 <div class="post-demo-embed">
   <iframe
     class="post-demo-embed-frame"
-    src="/assets/demos/erindouglass-bookmap/index.html"
+    src="/assets/demos/bookmap/index.html"
     title="Book Map – 44 reviewed books pinned to where they are set, with a panel for trying map and pin styles"
     loading="lazy"
   ></iframe>
@@ -99,4 +99,4 @@ Then open `http://localhost:8000/preview.html` and pick a look. Serving the fold
 
 Book Map is a build script and a static map. There's no server, no account, and no analytics of any kind. The generated page loads map tiles from Stadia Maps, book covers from Open Library and Google Books, and the Leaflet library from a CDN, so those services see the ordinary request data any web page's assets would give them. Nothing else is collected. It doesn't run ads, sell data, or share data with third parties, and it isn't directed at children or intended for anyone under 13.
 
-This is a personal project, offered as-is, without warranty of any kind, and with no guarantee of error-free or continuous operation. I maintain it when I have time to, and may update or discontinue it at any time. Source is on GitHub under the [PolyForm Noncommercial License 1.0.0](https://github.com/jplummer/erindouglass-bookmap/blob/main/LICENSE).
+This is a personal project, offered as-is, without warranty of any kind, and with no guarantee of error-free or continuous operation. I maintain it when I have time to, and may update or discontinue it at any time. Source is on GitHub under the [PolyForm Noncommercial License 1.0.0](https://github.com/jplummer/bookmap/blob/main/LICENSE).
