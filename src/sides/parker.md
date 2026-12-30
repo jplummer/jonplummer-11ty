@@ -1,7 +1,7 @@
 ---
 title: Parker
 description: A DIY garage parking sensor built around an infrared time-of-flight sensor, lighting up when the car is pulled in just far enough.
-date: "2026-08-19"
+date: "2026-12-29"
 layout: layouts/side_detail.njk
 tags: sideproject
 permalink: /sides/parker/
@@ -21,13 +21,25 @@ I'm thinking this might eventually be a [MakerWorld](https://makerworld.com/) cr
 
 ## How it works
 
-Hold the button while the car is parked exactly where you want it, and it calibrates to that distance. After that, it stays low-power while the bay is empty or the car's correctly parked, wakes up as a car approaches, and gives feedback for three situations: approaching, correctly parked, and parked too far in.
+Park the car exactly where you want it, then hold the button until the light blinks. Green blinks mean Parker saved the distance. Red blinks mean it didn't, so try again.
 
-A future version may replace the single status LED with a row of LEDs that converge as the car gets closer, going solid green once it's in the right spot.
+After that, green means Parker sees you, yellow means you're getting close, and steady red means stop. Blinking red means you've gone too far. Once you're parked, the light goes out.
+
+My first version used green for "parked correctly." The second person I described it to objected on the spot: red means stop, and stop is what you want to do when you're in the right place.
+
+## The case
+
+Parker now has a 3D-printed case, about 60 × 22 × 10 mm, that snaps together around the two boards. It hangs on two screws or sticks to steel with magnets sealed inside the back. The LED shines through a single layer of plastic, so the front looks unbroken when the light is off.
+
+It took nine small iterations. Snap hooks printed upright broke after one use, so the parts that flex now lie flat in the print. One button cap held the button down all the time, because the switch on the board stands taller than it does in the manufacturer's model.
+
+## Logging and power cuts
+
+I took a new version out to the garage, plugged it in, and got a short green blink every few seconds and no response to the button. The end of the program had been erased, probably because I'd cut the power while Parker was writing to its log. Now it holds log entries in memory and saves them once things go quiet, and the updater stops Parker before I unplug it.
 
 ## Status
 
-I've confirmed every state and edge in the state machine, on real hardware, through desk testing and by taping the boards up in the garage. And my real-garage testing is helped now by logging – `code.py` writes distance measurements and states to an on-board file for later analysis.
+Parker works in my garage, with my car. I'm waiting on one board to build a second.
 
 See [garage-parking-indicator-design.md](https://github.com/jplummer/parker/blob/main/garage-parking-indicator-design.md) for the full design doc: state machine, distance parameters, power strategy trade-offs, and a running bring-up/troubleshooting log. That explains how and why this thing works the way it does.
 
@@ -42,20 +54,18 @@ Everything in phase 1 runs off what's already on the dev board and can be assemb
 
 ## What's next
 
-* Explore alternate Time-of-Flight and/or ultrasonic sensors so the device can see the garage door open and the car coming from farther away
-* Explore alternate display options
-* Refine parking and leaving behaviors
-* Design enclosure options, including one with a battery
-* Refine behavior further to handle a battery-dependent power budget
-* Write up a BOM and instructions
-* Publish
+* Build a second Parker from the [parts list](https://github.com/jplummer/parker/blob/main/hardware/BOM.md) and [case instructions](https://github.com/jplummer/parker/blob/main/hardware/enclosure/README.md), and fix what's confusing
+* See the car from farther away, so green comes on sooner
+* Try a row of LEDs that converge as the car gets closer
+* Work out whether it can run on a battery
+* Publish it, probably on MakerWorld
 
 ## License
 
-Licensed under PolyForm Noncommercial 1.0.0.
+Licensed under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/).
 
 <h2 id="privacy-and-terms">Privacy and terms</h2>
 
-Parker doesn't have an app. It's a garage sensor with its own onboard software, updated over the air. It isn't planned to send telemetry, though a future version might send anonymous usage counts if that turns out to be useful for reliability. It doesn't run ads, sell data, or share data with third parties, and it isn't directed at children or intended for anyone under 13.
+Parker doesn't have an app. It's a garage sensor with its own onboard software, updated over USB. It isn't planned to send telemetry, though a future version might send anonymous usage counts if that turns out to be useful for reliability. It doesn't run ads, sell data, or share data with third parties, and it isn't directed at children or intended for anyone under 13.
 
-This is a personal project, offered as-is, without warranty of any kind, and with no guarantee of error-free or continuous operation. I maintain it when I have time to, and may update or discontinue it at any time, though I'll try to give notice. Source is on [GitHub](https://github.com/jplummer/parker); license terms will be added there as the project matures.
+This is a personal project, offered as-is, without warranty of any kind, and with no guarantee of error-free or continuous operation. I maintain it when I have time to, and may update or discontinue it at any time, though I'll try to give notice. Source is on [GitHub](https://github.com/jplummer/parker) under the PolyForm Noncommercial License 1.0.0 – see the repository for current terms.

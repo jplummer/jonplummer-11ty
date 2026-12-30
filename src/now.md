@@ -31,7 +31,7 @@ Four of them have my attention right now:
 
 - [Pointer-AR](/sides/pointer-ar/), an iOS app that points at ISS, Hubble, Webb, celestial bodies, and the seven wonders of the world (which are all DOWN from most places on the earth, of course), coming to the App Store before long
 - the *physical* pointer that app is in service of: a stationary robot that points at the ISS all the time, no matter where it is. Parts for the first prototype are sitting on the bench, and it might become a printable kit where I supply the BOM, STL files, and instructions so a hobbyist can put their own together
-- [Parker](/sides/parker/), an IR time-of-flight sensor that lights up when I've pulled the car into the garage just far enough, and probably will become a printable kit as well
+- [Parker](/sides/parker/), an IR time-of-flight sensor that lights up when I've pulled the car into the garage just far enough. It has a 3D-printed case now, and probably will become a printable kit as well
 - [Usage-Chan](/sides/usage-chan/), a Claude usage monitor running on a Stack-Chan CoreS3 that had been sitting idle, inspired by [claude-usage-stick](https://github.com/oauramos/claude-usage-stick) and others
 
 Look at that list and a pattern appears – I keep building physical objects that use software and online data to display one fact, small devices that do one thing at a time.
