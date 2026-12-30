@@ -20,7 +20,7 @@ body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Avenir Next",Av
 .plane{--ring:max(44px,calc(var(--s) + 4px))}.plane b{position:absolute;bottom:calc(24px + var(--s)*.3);left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:500;font-size:15px;line-height:1.2}
 .plane b i{display:block;font-style:normal;font-weight:400;font-size:13px}
 /* A plane you can't see is grey. Its name stays clear. */
-.unseen .craft{fill:var(--mid)}
+.plane path{stroke:var(--ink);stroke-width:.7px;stroke-linejoin:round;vector-effect:non-scaling-stroke}.unseen .craft{fill:var(--mid)}.plane.unseen path{stroke:var(--mid)}
 /* The cloud base, seen from below. Grey is what you can't see through, as on the map. */
 #clouds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#clouds path{fill:none;stroke:var(--ground);stroke-width:2}#clouds .lid{fill:var(--ground)}#sky .rule,.ceil{color:var(--ink)}
 .plane.on b{font-weight:700;font-size:17px;bottom:calc(26px + var(--ring)/2)}.plane.on::after{content:"";position:absolute;inset:calc(22px - var(--ring)/2);border:2px solid var(--ink);border-radius:50%}
@@ -110,20 +110,69 @@ const TOPS={
  turboprop:'<path d="M24 7q2.500 2.500 2.500 7v4h4v-3H28v-1.500h8V15h-2.500v3H42v3.500l-15.500 1.700V34l6 2.200v3L24 38l-8.500 1.200v-3l6-2.200V23.200L6 21.500V18h8.500v-3H12v-1.500h8V15h-2.500v3h4v-4q0-4.500 2.500-7z"/>',
  light:'<path d="M18.500 10h11v1.500h-4.300l.8 6H40v4H25.800L25 33.500h5v2.700H18v-2.700h5L22.200 21.500H8v-4h14l.8-6h-4.300z"/>',
  heli:'<path d="M24 13q4.500 0 4.500 7 0 5-3.200 7v10.500H29V40h-9v-2.500h2.700V27q-3.200-2-3.200-7 0-7 4.500-7z"/><path d="M10 7l29 26-1.300 1.500L8.700 8.500zM38 7l1.300 1.500L10.300 34.500 9 33z"/>'};
-// Side views, nose to the left.
-const ICONS={
- quad:'<path d="M1 26q0-3.500 4-6l3-3q2-1.500 5-1.500h5q3 0 5 2.500h13L41.500 7H47L45.500 22.500q-.5 4.500-7 6L31 30.500H9q-8 0-8-4.500z"/><path d="M18 27h12l12 8.500h-5z"/><path d="M12 28h8v6h-7q-1 0-1-1zM23 29.500h7.500V36H24q-1 0-1-1z"/>',
- wide:'<path d="M1.500 25.500q0-3 4-4.800 2-1.200 6-1.200h24.500L41.500 8H46.500L45 22.500q-.5 4.500-7 6L30 30H9q-7.500 0-7.500-4.500z"/><path d="M19 27h10l12 8.500h-4.500z"/><path d="M14 28h9v7h-8q-1 0-1-1z"/>',
- jet:'<path d="M3 26q0-2.500 4-3.500 2-.5 5-.5h24.500L41.500 12H46l-1.500 11q-.5 3.500-6 4.500L31 29H9q-6 0-6-3z"/><path d="M20 26h8l10 8h-3.800z"/><path d="M15 27.500h7.500V33H16q-1 0-1-1z"/>',
- rearjet:'<path d="M4 26.500q2-2.700 9-2.700h24.500L41 15h3.500l-1.500 9q-.5 2.800-6 3.500l-7 1H12q-7 0-8-2z"/><path d="M37.500 13.500H46.500v2H37.500z"/><path d="M29 19.800h8V24.500h-8z"/><path d="M20 27h6.500l7 5h-3.200z"/>',
- turboprop:'<path d="M5 26.500q0-2.600 6-3.500l3-.5h23.500L41 14h3.500l-1 10q-.5 2.800-6 3.500L31 29H11q-6 0-6-2.500z"/><path d="M37.500 12.500h8.500v2h-8.500z"/><path d="M15 18.500h14v2.500H26v3h-9v-3h-2z"/><path d="M11 21h7v3.500h-7z"/><path d="M10.200 13.500h1.500v17h-1.500z"/>',
- light:'<path d="M9 25.500q0-2 4.500-2.300l2.500-4h7.500l3 4 11.500.3 1.800-5h2.700v7L25 28.500H13q-4 0-4-3z"/><path d="M14 17.700h13v1.700H14z"/><path d="M7.700 19h1.300v13H7.700zM9 25h2v1.500H9z"/><path d="M14 28l-1.500 4 1 .4L15.200 28zM21 28l1 4 1-.3L22.300 28z"/><circle cx="13" cy="32.500" r="1.700"/><circle cx="22.500" cy="32.500" r="1.700"/>',
- heli:'<path d="M8 25.500q0-7 8-7h5q4 0 5.500 3.700L40 21.800V17h2v7.500l-14.500 1.300q-1.500 3.700-6.500 3.700h-5q-8 0-8-4z"/><path d="M4 14h29v1.500H4z"/><path d="M17.700 15h1.800v4h-1.800z"/><path d="M10 34h18v1.500H10zM13.500 29h1.300v5.500h-1.300zM21.500 29h1.300v5.500h-1.300z"/><path d="M38 16.500h6V18h-6z"/>'};
+const {outline,headingStep}=(()=>{// The aircraft in the window view. Each is a simple 3D shape, and its outline is worked out for the way it's flying.
+// The page runs this too, so keep it free of anything a browser lacks.
+// Each aircraft is a handful of convex solids, in fuselage lengths: x forward, y to its right, z up.
+const ring=([x,w,h=w,z=0],y=0)=>Array.from({length:16},(_,i)=>[x,y+w*Math.cos(i*Math.PI/8),z+h*Math.sin(i*Math.PI/8)]);
+const tube=(rings,y)=>rings.slice(1).map((r,i)=>[...ring(rings[i],y),...ring(r,y)]);
+const both=f=>[1,-1].flatMap(f);
+// A body with a rounded nose of length n, tapering up to the tail from x = t.
+const body=(w,h,n,t,end=.014)=>tube([...[0,.04,.15,.35,.65,1].map(d=>{const q=Math.sqrt(1-(1-d)**2);return[.5-d*n,w*q,h*q,-.012*(1-d)]}),[t,w,h],[(t-.5)/2,w*.68,h*.68,h*.3],[-.5,end,end,h*.68]]);
+const wing=(rf,rb,tf,tb,span,z0,z1,t=.015)=>both(s=>[[[rf,0,z0+t],[rb,0,z0+t],[rf,0,z0-t],[rb,0,z0-t],[tf,s*span,z1+t*.5],[tb,s*span,z1+t*.5],[tf,s*span,z1-t*.5],[tb,s*span,z1-t*.5]]]);
+const fin=(rf,rb,tf,tb,z0,z1,t=.013)=>[[[rf,t,z0],[rf,-t,z0],[rb,t,z0],[rb,-t,z0],[tf,t,z1],[tf,-t,z1],[tb,t,z1],[tb,-t,z1]]];
+const pod=(x0,x1,y,z,r)=>both(s=>tube([[x0,r*.85,r*.85,z],[x0-.02,r,r,z],[x1,r*.6,r*.6,z]],s*y));
+const strut=(x0,x1,y,z0,z1,t=.01)=>both(s=>[[x0,x1].flatMap(x=>[z0,z1].flatMap(z=>[[x,s*y+t,z],[x,s*y-t,z]]))]);
+// Spinning propellers can't be seen, so they're a thin line from the side and left out otherwise.
+const side=P=>Object.assign(P,{side:1}),prop=(x,z,r)=>side([[-1,1].flatMap(e=>[-.009,.009].flatMap(d=>[-.01,.01].map(y=>[x+d,y,z+e*r])))][0]);
+const SHAPES={
+ quad:[...body(.086,.092,.17,-.16),...tube([[.41,.03,.03,.06],[.35,.055,.055,.074],[.17,.055,.055,.074],[.06,.04,.03,.06]]),
+  ...wing(.2,-.1,-.19,-.27,.48,-.045,.03,.019),...wing(-.35,-.47,-.47,-.525,.18,.05,.07),...fin(-.27,-.46,-.45,-.54,.05,.3,.015),
+  ...pod(.17,.03,.17,-.09,.042),...strut(.12,.02,.17,-.08,-.02),...pod(.02,-.11,.31,-.065,.04),...strut(-.02,-.1,.31,-.055,0)],
+ wide:[...body(.082,.086,.15,-.16),
+  ...wing(.17,-.1,-.17,-.235,.49,-.045,.04,.018),...wing(-.34,-.46,-.46,-.515,.18,.05,.07),...fin(-.28,-.45,-.45,-.53,.05,.3,.015),
+  ...pod(.17,0,.17,-.1,.052),...strut(.1,-.02,.17,-.08,-.02)],
+ jet:[...body(.07,.074,.13,-.16),
+  ...wing(.13,-.1,-.13,-.185,.46,-.04,.035,.015),...wing(-.35,-.46,-.45,-.5,.17,.045,.06),...fin(-.27,-.45,-.45,-.525,.04,.28,.013),
+  ...pod(.13,-.01,.155,-.09,.045),...strut(.07,-.03,.155,-.08,-.02)],
+ rearjet:[...body(.06,.064,.16,-.12),
+  ...wing(.05,-.13,-.13,-.185,.46,-.04,.015,.014),...wing(-.4,-.51,-.47,-.535,.17,.26,.262,.013),...fin(-.28,-.46,-.42,-.515,.02,.265,.013),
+  ...pod(-.12,-.31,.1,.065,.043),...both(s=>[[-.17,-.28].flatMap(x=>[.03,.07].flatMap(z=>[[x,0,z],[x,s*.095,z]]))])],
+ turboprop:[...body(.064,.068,.16,-.12),
+  ...wing(.13,-.05,.07,-.02,.56,.065,.08,.016),...wing(-.4,-.51,-.44,-.52,.15,.26,.262,.013),...fin(-.28,-.46,-.42,-.515,.02,.265,.014),
+  ...pod(.21,-.1,.19,.055,.04),prop(.225,.055,.125)],
+ light:[...tube([[.44,.02,.026,-.012],[.42,.045,.05,-.012],[.36,.056,.06,-.01],[.2,.06,.066,-.006],[-.06,.056,.066,0],[-.46,.018,.022,.03]]),
+  [[.25,.04],[-.13,.04],[.15,.13],[0,.13]].flatMap(([x,z])=>[[x,.042,z],[x,-.042,z]]),
+  ...wing(.2,-.06,.17,-.03,.62,.14,.15,.017),...wing(-.35,-.47,-.38,-.47,.16,.03,.03,.013),...fin(-.3,-.46,-.42,-.5,.02,.21,.015),prop(.45,-.012,.13)],
+ heli:[...tube([[.4,.03,.035,-.03],[.385,.055,.06,-.025],[.35,.08,.085,-.02],[.24,.105,.115,0],[.07,.1,.115,0],[-.03,.065,.075,.02],[-.1,.035,.04,.035],[-.5,.018,.02,.06]]),
+  ...fin(-.41,-.5,-.5,-.56,.03,.19,.015),[[.12,.018,.08],[.05,-.018,.08],[.12,-.018,.2],[.05,.018,.2]],
+  Object.assign([[.085,0,.206]],{rotor:1}),
+  ...[...both(s=>tube([[.3,.012,.012,-.18],[-.12,.012,.012,-.18]],s*.085)),...both(s=>[.18,0].map(x=>[[x+.013,s*.05,-.08],[x-.013,s*.05,-.08],[x+.013,s*.085,-.18],[x-.013,s*.085,-.18]]))].map(P=>Object.assign(P,{skid:1}))]};
+const hull=P=>{P=P.map(p=>[...p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=Q=>{const h=[];for(const p of Q){while(h.length>1&&(h.at(-1)[0]-h.at(-2)[0])*(p[1]-h.at(-2)[1])-(h.at(-1)[1]-h.at(-2)[1])*(p[0]-h.at(-2)[0])<=0)h.pop();h.push(p)}h.pop();return h};return[...half(P),...half([...P].reverse())]};
+// How much of the lift each kind gets on a diagonal. Long straight wings look banked with more.
+const LEAN={light:.6,turboprop:.35,heli:0};
+// turn: 0 flying straight toward you, 90 to your right, 180 away, -90 to your left. climb: nose up, in degrees.
+// lift: how far near wings are raised, as if seen from below (or lowered, from above). The body itself stays level.
+function outline(kind,turn,climb,lift,size=42){const r=Math.PI/180,s=Math.sin(turn*r),c=Math.cos(turn*r),across=Math.abs(s)>.9,end=Math.abs(s)<.1;
+ if(kind==='turboprop'&&!across&&!end)climb/=2;      // more, and its wing tangles with its tail
+ if(kind==='heli'&&end)climb=0;      // end-on, a helicopter's climb doesn't read
+ const u=Math.sin(climb*r),v=Math.cos(climb*r),k=kind in LEAN?(across?0:lift*LEAN[kind]):across?lift*.65:lift;
+ return SHAPES[kind].filter(P=>across||!P.side).map(P=>{const flat=(across||kind in LEAN)&&P.every(p=>p[0]<-.33);      // tailplanes stay flat from the side, and never run parallel to a long straight wing
+  // From anywhere but end-on, the two skids are drawn as one.
+  let Q=P.map(([x,y,z])=>{if(P.skid&&!end)y=0;return[24+size*(x*v*s-z*u*s-y*c),24-size*(x*u+z*v+(flat?0:k)*y*s)]});
+  // A spinning rotor is a thin line, tilted with the climb.
+  if(P.rotor){const[[X,Y]]=Q,t=Math.atan2(u*s,v),a=Math.cos(t),b=Math.sin(t);Q=[-1,1].flatMap(e=>[-.011,.011].map(w=>[X+size*(e*.5*a-w*b),Y-size*(e*.5*b+w*a)]))}
+  return hull(Q).map((p,i)=>(i?'L':'M')+p.map(n=>n.toFixed(1)).join(' ')).join('')+'z'}).join('')}
+
+// Which of the eight headings to draw, or four when it's too small for a diagonal to show.
+// It holds the last one until the plane is well past halfway to the next, so a wobbling track doesn't flicker.
+function headingStep(turn,px,was){const step=px<20?90:45,off=was==null||was%step?Infinity:Math.abs((turn-was+540)%360-180);
+ return off<step*.6?was:(Math.round(turn/step)*step%360+360)%360}
+return{outline,headingStep}})();
 const drawnSize=function drawnSize(length, slant) {
   return Math.round(Math.min(68, Math.max(15, 8.5 * Math.sqrt(length / Math.max(slant, 0.1)))));
 };
 const KIND={quad:'Four-engine jet',wide:'Wide-body jet',jet:'Jet',rearjet:'Small jet',turboprop:'Turboprop',light:'Small plane',heli:'Helicopter'};
-const icon=p=>'<svg class="craft" viewBox="0 0 48 48" aria-hidden="true"><g>'+ICONS[p.kind]+'</g></svg>';
+const icon='<svg class="craft" viewBox="0 0 48 48" aria-hidden="true"><path/></svg>';
 let hills=null,hillsAsked=0;
 async function getHills(){if(hills||!S.hasHills||hillsAsked)return;hillsAsked=1;try{hills=await ask('/api/hills');draw()}finally{hillsAsked=0}}
 // Far ridges first, then nearer ones painted over them.
@@ -183,12 +232,13 @@ function draw(){
  const shown=S.planes.filter(p=>p.inWindow).sort((a,b)=>(b.hex===f?.hex)-(a.hex===f?.hex)||b.visible-a.visible);
  const depth=[...shown].sort((a,b)=>b.slant-a.slant);
  for(const p of shown){keep[p.hex]=1;let e=els[p.hex];
-  if(!e){e=els[p.hex]=el('button',null,'plane new');e.innerHTML=icon(p);e.append(el('b'));e.onclick=()=>toggle(p.hex);sky.append(e);setTimeout(()=>e.classList.remove('new'),60)}
+  if(!e){e=els[p.hex]=el('button',null,'plane new');e.innerHTML=icon;e.append(el('b'));e.onclick=()=>toggle(p.hex);sky.append(e);setTimeout(()=>e.classList.remove('new'),60)}
   e.style.zIndex=depth.indexOf(p)+1;   // nearer planes in front
   const x=xOf(p.off),y=yOf(p.el);e.style.transform='translate('+x+'px,'+y+'px)';
-  // The drawing points left; flip it for planes moving right, tilt it for climb and descent.
-  const right=p.across>=0,tilt=p.vr>400?10:p.vr<-400?-5:0;
-  e.querySelector('g').setAttribute('transform',(right?'translate(48 0) scale(-1 1) ':'')+'rotate('+tilt+' 24 24)');e.style.setProperty('--s',drawnSize(p.length,p.slant)+'px');
+  // Its heading as seen from here: 0 is straight toward you, 90 to your right.
+  const size=drawnSize(p.length,p.slant),climb=p.vr>400?12:p.vr<-400?-8:0,turn=e.turn=headingStep(180-(p.track-S.settings.facing-p.off),size,e.turn),look=[p.kind,turn,climb].join();
+  if(e.look!==look){e.look=look;e.querySelector('path').setAttribute('d',outline(p.kind,turn,climb,.34))}
+  e.style.setProperty('--s',size+'px');
   e.classList.toggle('unseen',!p.visible);
   e.classList.toggle('on',p.hex===f?.hex);
   const cap=caption(p),wide=Math.max(p.name.length*9,cap.length*7)+16,edge=x<wide/2?'L':x>sky.clientWidth-wide/2?'R':'';
