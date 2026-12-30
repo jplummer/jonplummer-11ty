@@ -1,4 +1,0 @@
-# Ignore large non-code directories that aren't needed for context
-_site/
-node_modules/
-pnpm-lock.yaml

@@ -1,7 +1,5 @@
 ---
 description: Web front-end coding standards and best practices
-globs: ['src/**/*.njk', 'src/assets/css/**', 'src/**/*.html', 'src/_includes/**']
-alwaysApply: true
 ---
 
 ## When writing web front-end code

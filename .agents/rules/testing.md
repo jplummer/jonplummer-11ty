@@ -1,7 +1,5 @@
 ---
 description: Testing requirements and guidelines for all changes
-globs: ['scripts/test/**/*.js', 'scripts/**/*.js']
-alwaysApply: true
 ---
 
 ## Testing Requirements

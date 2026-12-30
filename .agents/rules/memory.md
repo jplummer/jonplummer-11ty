@@ -1,7 +1,5 @@
 ---
 description: Where agent memory lives and when to read it
-globs: []
-alwaysApply: true
 ---
 
 ## Agent Memory

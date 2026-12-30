@@ -1,7 +1,5 @@
 ---
 description: Eleventy-specific project rules and conventions
-globs: ['**/*.njk', '**/*.11tydata.js', '**/.eleventy.js', 'eleventy/**']
-alwaysApply: true
 ---
 
 ## 11ty-specific

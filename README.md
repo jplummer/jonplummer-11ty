@@ -66,14 +66,11 @@ If you want to see how the code works:
 
 ### Instructions and memory
 
-Project rules live in `.agents/rules/*.md`, plain markdown after a short YAML front matter block. That folder holds the only copy; each tool reaches it through links in its own folder, because each reads only its own extension:
-
-- **Claude Code** reads `.claude/rules/*.md`, links to the files in `.agents/rules/`. It checks the extension of the file a link points to, so a link to a `.mdc` file is skipped.
-- **Cursor** reads `.cursor/rules/*.mdc`, links with Cursor's extension that point to the same `.md` files. It checks the link's own name. `voice.mdc` is Cursor-only, generated from `~/.agents/writing-rules.md`.
+Project rules live in `.agents/rules/*.md`, plain markdown after a short YAML front matter block. That folder holds the only copy. Claude Code reads it through the links in `.claude/rules/`, and skips any file that doesn't end in `.md`.
 
 `CLAUDE.md` (Rules section) says how to add a rule. Slash commands come from `.claude/commands/`, a symlink to `.agents/commands/`.
 
-**Shared memory**: learnings from past sessions live in `docs/agent-memory.md`. Both agents are instructed to read the relevant section before working in an unfamiliar area and to append what they learn. `.agents/rules/memory.md` is a short pointer to that file, so the memory itself isn't loaded into every session.
+**Shared memory**: learnings from past sessions live in `docs/agent-memory.md`. Agents are instructed to read the relevant section before working in an unfamiliar area and to append what they learn. `.agents/rules/memory.md` is a short pointer to that file, so the memory itself isn't loaded into every session.
 
 What to work on next, ideas for later, and what's been decided are in `docs/ideas.md`.
 

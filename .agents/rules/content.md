@@ -1,7 +1,5 @@
 ---
 description: Content authoring guidelines and standards
-globs: ['src/posts/**/*.md', 'src/**/*.md']
-alwaysApply: true
 ---
 
 ## Content Guidelines
@@ -13,7 +11,7 @@ alwaysApply: true
 
 ## Prose
 
-- Voice, tone, and word choice follow `.agents/rules/voice.mdc` (Cursor loads it; Claude Code gets the same rules from `~/.claude/CLAUDE.md`). It is generated from `~/.agents/writing-rules.md` – edit the source, not the copy.
+- Voice, tone, and word choice follow `~/.agents/writing-rules.md`.
 - Don't shorten, flatten, or restructure prose to make it "scannable." Paragraph length, sentence length, asides, and hedges are the author's choices. Leave them.
 
 ## /sides/ pages

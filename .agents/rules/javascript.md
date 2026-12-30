@@ -1,7 +1,5 @@
 ---
 description: JavaScript and Node.js coding standards for scripts
-globs: ['scripts/**/*.js', 'eleventy/**/*.js']
-alwaysApply: true
 ---
 
 ## JavaScript/Node.js

@@ -1,7 +1,5 @@
 ---
 description: Eleventy Debugging Workflow - Assume Eleventy works correctly and follow systematic debugging process
-globs: []
-alwaysApply: true
 ---
 
 # Eleventy Debugging Workflow for AI Agents

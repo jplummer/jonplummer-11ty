@@ -22,11 +22,6 @@ Thumbs.db
 .claude/settings.local.json
 *.swp
 *.swo
-.cursor-workspace
-.cursor/*
-!.cursor/
-!.cursor/rules/
-!.cursor/rules/**
 
 # Color exploration (generated; see docs/designs/color-theme-exploration.md)
 scripts/color-explore/output/

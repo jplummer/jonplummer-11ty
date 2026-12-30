@@ -5,7 +5,7 @@
  * docs/superpowers/ for plans and specs, and both defer to user preference for
  * the location. This project's preference is docs/designs/, stated in CLAUDE.md
  * and docs/agent-memory.md — not in the skills, whose SKILL.md files ship
- * from a plugin cache keyed by commit SHA (Cursor) and version (Claude) where
+ * from a plugin cache keyed by version, where
  * edits are discarded on the next update.
  *
  * A stated preference is persuasion, not enforcement, so this test is the
