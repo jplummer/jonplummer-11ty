@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plane window, replaying a recording</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#dfe2e0}
+iframe{position:absolute;left:50%;top:50%;width:1180px;height:820px;border:0;transform:translate(-50%,-50%) scale(var(--fit,1))}
+</style></head><body><iframe title="Planes over Salt Lake City, replayed from a recording"></iframe>
+<script>const fit=()=>document.body.style.setProperty('--fit',Math.min(innerWidth/1180,innerHeight/820));new ResizeObserver(fit).observe(document.documentElement);      // a frame can still be changing size as this loads
+// The margins take the page's own color, which changes at night.
+const f=document.querySelector('iframe'),match=()=>document.body.style.background=f.contentWindow.getComputedStyle(f.contentDocument.body).backgroundColor;
+f.onload=()=>{new MutationObserver(match).observe(f.contentDocument.documentElement,{attributes:true,attributeFilter:['class']});match()};
+f.src='page.html'</script></body></html>

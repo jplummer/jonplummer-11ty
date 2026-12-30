@@ -430,6 +430,12 @@ article figure figcaption {
   border: 0;
 }
 
+/* A demo made for one screen shape keeps it at any width */
+.post-demo-embed-frame.is-landscape {
+  height: auto;
+  aspect-ratio: 1180 / 820;
+}
+
 /* Wisdom list: meta (tags) + body only — no full-width title row like blog posts */
 article.wisdom-entry {
   grid-template-areas:
