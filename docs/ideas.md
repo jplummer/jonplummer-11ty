@@ -2,7 +2,7 @@
 
 **Next** is what to work on now; **Later** is grouped by area. **Decided** records ideas dropped or kept as they are, with the reason, so they don't come back around. **Done** is one line each, and commit messages and the linked docs hold the detail. An entry that outgrows a short paragraph moves to its own doc under `docs/designs/`, linked from here.
 
-## ☑️ Next
+## ⏰ Next
 
 The site now leads with Jon's position: leadership, discovery, design, and prototyping where hardware and software meet (2026-11-08). What that implies for each page: [position doc](designs/specs/2026-11-08-hardware-software-position-design.md).
 
@@ -40,7 +40,7 @@ Applications for SaaS and connected-devices roles go out continually (Jon, 2026-
    - **Whether and how OG cards use the lead figure** (low priority). One candidate keeps the dark card's title-first layout and lays the figure's silhouette along the bottom in low contrast. A mock on 2026-10-29 read fine at LinkedIn's ~128×72, but a landscape is the easy case; check it against diagrams that aren't.
    - **Lead figure for [Quality moves from specification to iteration](../src/posts/2026/2026-06-19-quality-moves.md)** (parked 2026-11-08). Six rounds of drafts (B–F) haven't produced a direction Jon likes, so it's set aside while other essays get figures. Pick it back up with a fresh approach rather than another variation on F1–F4. Jon's requirements, the history of each round, and where the drafts page lives are in the [lead figures plan](designs/plans/2026-10-29-lead-figures.md).
 
-## 🔮 Later
+## ⏩ Later
 
 - **Homepage excerpts** (low priority). Revisit excerpts, or fewer posts per page, now that essays carry figures.
 
@@ -125,7 +125,7 @@ The November 2026 CSS audit is worked through; findings and decisions are in the
 
 ---
 
-## Decided
+## 🗳 Decided
 
 ### Keeping as is
 
@@ -155,7 +155,7 @@ The November 2026 CSS audit is worked through; findings and decisions are in the
 
 ---
 
-## Done
+## ☑️ Done
 
 - Dates that are easy to author and hard to get wrong (2026-11-11 to 2026-11-15) – `pnpm run new-post` starts a dated draft, a post dated ahead is held until its day, and every build names what it left out. The home page merge, `/page/N/` titles, the changelog's deploy line, and the feeds all use the Pacific day, and `pnpm run test post-urls` pins every post's URL to its filename. [Plan](designs/plans/2026-11-11-dates-for-authoring.md).
 - Front matter read with gray-matter everywhere (2026-11-08) – one parser, the one Eleventy uses, for the OG generator, the gallery sort, and the tests. All 293 files parsed the same, and OG write-backs no longer drop blank lines after the front matter.

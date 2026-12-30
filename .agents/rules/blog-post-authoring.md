@@ -15,6 +15,7 @@ paths:
 - `layout: layouts/single_post.njk`
 - `title`
 - `date` — date-only `YYYY-MM-DD` (Los Angeles–aligned semantics per project docs) or full ISO with offset; must agree with the filename date
+- For a new post with no date given, default to tomorrow in `America/Los_Angeles`.
 - `tags` — must include `post` (scalar `tags: post` or a YAML list)
 
 ## Drafts
