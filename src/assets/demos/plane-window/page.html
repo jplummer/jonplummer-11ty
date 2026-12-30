@@ -10,8 +10,8 @@ body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Avenir Next",Av
 .rule{position:absolute;left:0;right:0;background:repeating-linear-gradient(90deg,var(--mid) 0 1px,#0000 1px 9px) 0 0/100% 1px no-repeat;font-size:13px;color:var(--mid);padding-left:12px}
 .ceil{position:absolute;right:12px;top:10px;font-size:14px;color:var(--mid)}
 #hills{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#hills path{fill:var(--paper);stroke:var(--mid);stroke-width:1.25;vector-effect:non-scaling-stroke;stroke-linejoin:round}#hills path:last-child{stroke:var(--ink);stroke-width:1.75}
-#marks{position:absolute;inset:0 0 auto;height:30px;font-size:14px;color:var(--mid);overflow:hidden}
-#marks span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap}
+/* Compass letters share the airport label's baseline. */
+#sky .letter{position:absolute;bottom:0;transform:translateX(-50%);color:var(--mid);font-size:14px;line-height:20px;pointer-events:none}
 /* The triangle's point marks the airport. It shares a baseline with the label, just above the line. */
 #sky .field{position:absolute;bottom:0;color:var(--ink);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;pointer-events:none}
 #sky .field::before{content:"";display:inline-block;margin:0 4px 0 -6px;border:solid transparent;border-width:0 6px 10px;border-bottom-color:var(--ink)}
@@ -30,6 +30,7 @@ body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Avenir Next",Av
 #ground{position:absolute;inset:0;width:100%;height:100%;font-size:13px;fill:var(--mid)}
 #ground .view{fill:var(--paper)}#ground .ring{fill:none;stroke:var(--mid);stroke-dasharray:1 5}
 #ground .runway{stroke:var(--ink);stroke-width:2.5}#ground .airport{fill:var(--ink);font-weight:600;font-size:14px}
+#ground .north{fill:var(--ink);font-weight:600;font-size:14px;text-anchor:middle}
 #ground .minor .runway{stroke:var(--mid)}#ground .minor .airport{fill:var(--mid);font-weight:400;font-size:12px}
 .blip{position:absolute;left:0;top:0;border:0;background:none;color:var(--ink);font:inherit;padding:0;width:44px;height:44px;margin:-22px 0 0 -22px;transition:transform var(--glide,5s) linear;cursor:pointer}
 .blip.new{transition:none}.blip svg{overflow:visible;position:absolute;inset:9px;width:26px;height:26px;fill:currentColor}
@@ -56,7 +57,7 @@ input{font:inherit;width:80px;min-height:44px;padding:4px 8px;background:none;co
 @media(prefers-reduced-motion:reduce){.plane,.blip{transition:none}}
 </style></head><body>
 <section id="sky" aria-label="The sky as seen from the window"></section>
-<main id="map" aria-label="Map from above, turned so the way the window looks is up"><div id="marks" aria-hidden="true"></div><section id="info" aria-live="polite"><p id="when" hidden></p><h1 id="name">Looking for planes</h1><p id="what"></p><p id="how"></p></section></main>
+<main id="map" aria-label="Map from above, turned so the way the window looks is up"><section id="info" aria-live="polite"><p id="when" hidden></p><h1 id="name">Looking for planes</h1><p id="what"></p><p id="how"></p></section></main>
 <footer><details><summary>Adjust the view</summary><div id="set"><label id="split">Map<input name="split" type="range" min="20" max="60" aria-label="Height of the window view, as a percentage of the screen">Window</label><span>Drag toward the one you want bigger.</span><label id="lined"><input name="lined" type="checkbox">Put each plane straight above its spot on the map</label><span>Squeezes the middle of the window view and stretches the sides. Works up to 150 degrees wide. Each device keeps its own size and spacing.</span></div></details>
 <span id="warn" hidden></span><div id="facts"><span id="count"></span><span>Planes: <span id="fi"><a href="https://adsb.fi">adsb.fi</a> or </span><a href="https://adsb.lol">adsb.lol</a>. Routes: <a href="https://github.com/vradarserver/standing-data">VRS</a>, <a href="https://www.adsbdb.com">adsbdb</a></span></div></footer>
 <script src="replay.js"></script><script>
@@ -106,7 +107,7 @@ const TOPS={
  quad:'<path d="M24 0q4 3 4 10v5l5 3.500V14.500h3.500v6.300l3.500 2.400V20h3.500v5.700L48 29v4.500L28 27.500v9.500l7.500 5.500V46.500L24 44 12.500 46.500v-4L20 37V27.500L0 33.500V29l4.500-3.300V20H8v3.200l3.500-2.400v-6.300H15v4l5-3.500v-5Q20 3 24 0z"/>',
  wide:'<path d="M24 1q3.700 3 3.700 10v5l5.300 4V15.500h4.500V23.200L46.500 30v4l-18.800-6v9.500l7 5V46L24 43.500 13.300 46v-3.500l7-5V28L1.500 34v-4L10.500 23.200V15.500H15V20l5.300-4v-5Q20.300 4 24 1z"/>',
  jet:'<path d="M24 4q2.600 3 2.600 9v5.500l4.200 3V17.500H34v6.200L42.500 29v3.300L26.600 27.500V37l5.700 4.300v2.900L24 42.300 15.700 44.200v-2.900L21.400 37V27.500L5.500 32.300V29L14 23.700V17.500h3.200v4l4.200-3V13q0-6 2.600-9z"/>',
- rearjet:'<path d="M24 6q2.200 3 2.200 8v8L39 28v3L26.200 28.500V31h3.600v6h-3.600v1.500L31 41.500V44L24 42.700 17 44v-2.500l4.800-3V37h-3.600v-6h3.600v-2.500L9 31v-3L21.800 22v-8q0-5 2.200-8z"/>',
+ rearjet:'<path d="M24 6q2.200 3 2.200 8v7.500L41.500 29v3L26.200 28.500v10L31 41.500V44L24 42.700 17 44v-2.500l4.800-3v-10L6.500 32v-3L21.800 21.500V14q0-5 2.200-8z"/><path d="M18 33h12v2.500H18z"/><path d="M27.700 32q0-1.500 1.800-1.500t1.800 1.500l-.4 6h-2.800zM16.700 32q0-1.500 1.800-1.500t1.800 1.500l-.4 6h-2.800z"/>',
  turboprop:'<path d="M24 7q2.500 2.500 2.500 7v4h4v-3H28v-1.500h8V15h-2.500v3H42v3.500l-15.500 1.700V34l6 2.200v3L24 38l-8.500 1.200v-3l6-2.200V23.200L6 21.500V18h8.500v-3H12v-1.500h8V15h-2.500v3h4v-4q0-4.500 2.500-7z"/>',
  light:'<path d="M18.500 10h11v1.500h-4.300l.8 6H40v4H25.800L25 33.500h5v2.700H18v-2.700h5L22.200 21.500H8v-4h14l.8-6h-4.300z"/>',
  heli:'<path d="M24 13q4.500 0 4.500 7 0 5-3.200 7v10.500H29V40h-9v-2.500h2.700V27q-3.200-2-3.200-7 0-7 4.500-7z"/><path d="M10 7l29 26-1.300 1.500L8.700 8.500zM38 7l1.300 1.500L10.300 34.500 9 33z"/>'};
@@ -169,7 +170,7 @@ function headingStep(turn,px,was){const step=px<20?90:45,off=was==null||was%step
  return off<step*.6?was:(Math.round(turn/step)*step%360+360)%360}
 return{outline,headingStep}})();
 const drawnSize=function drawnSize(length, slant) {
-  return Math.round(Math.min(68, Math.max(15, 8.5 * Math.sqrt(length / Math.max(slant, 0.1)))));
+  return Math.round(Math.min(60, Math.max(15, 5.1 * Math.sqrt(length) / Math.cbrt(Math.max(slant, 0.1)))));
 };
 const KIND={quad:'Four-engine jet',wide:'Wide-body jet',jet:'Jet',rearjet:'Small jet',turboprop:'Turboprop',light:'Small plane',heli:'Helicopter'};
 const icon='<svg class="craft" viewBox="0 0 48 48" aria-hidden="true"><path/></svg>';
@@ -191,6 +192,8 @@ function drawClouds(){sky.querySelector('#clouds')?.remove();const lid=S.weather
   for(let i=0,x=-9;i<n;i++){const l=step*(.75+.5*Math.abs(Math.sin(i*2.3+mi)));x+=l;d+='a'+l/2+' '+l*.13+' 0 0 0 '+l+' 0';if(x>w+9)break}
   g+=mi===5?'<path class="lid" d="'+d+'V-9Z"/>':'<path d="'+d+'"/>'}
  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id='clouds';s.setAttribute('aria-hidden','true');s.innerHTML=g;sky.prepend(s)}
+// Turns a direction, in degrees from the way the window looks, into its angle on the map, which may be flattened.
+const onMap=(off,flat)=>{const a=off*Math.PI/180;return Math.atan2(Math.sin(a),Math.cos(a)*flat)*180/Math.PI};
 // The map. The house sits where lines from it, along the edges of the view, meet the bottom corners of the window above.
 function drawMap(f){
  const m=$('map'),w=m.clientWidth,h=m.clientHeight,rad=Math.PI/180,half=S.settings.width/2*rad;
@@ -208,6 +211,9 @@ function drawMap(f){
   const [x0,x1,y0,y1]=[Math.min(...X),Math.max(...X),Math.min(...Y),Math.max(...Y)],k=(a.served?22:14)/Math.max(x1-x0,y1-y0),mx=(x0+x1)/2,my=(y0+y1)/2;
   g+='<g class="field'+(a.served?'':' minor')+'"><path class="runway" transform="translate('+x+' '+y+') scale(1 '+flat+') rotate('+-S.settings.facing+')" d="'+a.runways.map(r=>'M'+(r[0]-mx)*k+' '+(my-r[1])*k+'L'+(r[2]-mx)*k+' '+(my-r[3])*k).join('')+'"/><text class="airport" x="'+(x+15)+'" y="'+(y+5)+'">'+a.iata+'</text></g>'}
  g+='<circle cx="'+cx+'" cy="'+cy+'" r="5" style="fill:var(--ink)"/>';
+ // North, in the corner. The arrow turns and the letter stays upright, just past its point.
+ const north=onMap(-S.settings.facing,flat),nx=w-44,ny=46;
+ g+='<g class="north"><path transform="translate('+nx+' '+ny+') rotate('+north+')" d="M0 -11L5.5 10L0 6L-5.5 10Z"/><text x="'+(nx+21*Math.sin(north*rad))+'" y="'+(ny+5-21*Math.cos(north*rad))+'">N</text></g>';
  let svg=$('ground');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='ground';svg.setAttribute('aria-hidden','true');m.prepend(svg)}
  svg.innerHTML=g;
  const keep={};
@@ -215,16 +221,17 @@ function drawMap(f){
   keep[p.hex]=1;let e=blips[p.hex];
   if(!e){e=blips[p.hex]=el('button',null,'blip new');e.innerHTML='<svg class="craft" viewBox="0 0 48 48" aria-hidden="true"><g>'+TOPS[p.kind]+'</g></svg>';e.append(el('b'));e.onclick=()=>toggle(p.hex);m.append(e);setTimeout(()=>e.classList.remove('new'),60)}
   e.style.transform='translate('+x+'px,'+y+'px)';
-  const turn=(p.track-S.settings.facing)*rad;
-  e.querySelector('g').setAttribute('transform','rotate('+Math.atan2(Math.sin(turn),Math.cos(turn)*flat)/rad+' 24 24)');
+  e.querySelector('g').setAttribute('transform','rotate('+onMap(p.track-S.settings.facing,flat)+' 24 24)');
   e.classList.toggle('unseen',!p.visible);e.classList.toggle('on',p.hex===f?.hex);e.classList.toggle('flip',x>w-170);
   const b=e.querySelector('b'),say=labeled(p,f);b.textContent=say?p.name:'';
   if(say)for(const line of [caption(p),num(ft(p.agl))+' ft'+(p.vr>300?' \u2191':p.vr<-300?' \u2193':'')])if(line)b.append(el('i',line));
   e.setAttribute('aria-label',p.name+', '+KIND[p.kind].toLowerCase()+', '+doing(p)+', '+(p.inWindow?'in the window\u2019s view':side(p)))}
  for(const h in blips)if(!keep[h]){blips[h].remove();delete blips[h]}}
+// Whether a compass letter has room beside the airport labels, which start at their triangle and run to the right.
+const fits=(x,airports)=>!airports.some(a=>x>a-20&&x<a+58);
 function draw(){
  document.documentElement.classList.toggle('night',S.night);
- sky.querySelectorAll('.rule,.ceil,.field').forEach(e=>e.remove());
+ sky.querySelectorAll('.rule,.ceil,.field,.letter').forEach(e=>e.remove());
  for(const d of [5,15,30]){const r=el('div',d+'\u00b0 up','rule');r.style.top=yOf(d)+'px';sky.prepend(r)}
  if(S.weather)sky.prepend(el('div',S.weather.ceiling!=null?'Cloud base '+num(S.weather.ceiling)+' ft':'No cloud ceiling','ceil'));
  getHills();drawHills();drawClouds();
@@ -246,12 +253,12 @@ function draw(){
   const b=e.querySelector('b'),say=labeled(p,f);b.textContent=say?p.name:'';if(say&&cap)b.append(el('i',cap));
   e.setAttribute('aria-label',p.name+', '+doing(p)+(p.visible?'':p.hill?', behind the hills':p.low?', too low to see':p.cloud?', above the clouds':', probably too far to see'))}
  for(const h in els)if(!keep[h]){els[h].remove();delete els[h]}
- const marks=$('marks');marks.textContent='';
- for(const [d,n] of [[0,'N'],[45,'NE'],[90,'E'],[135,'SE'],[180,'S'],[225,'SW'],[270,'W'],[315,'NW']]){const o=((d-S.settings.facing+540)%360)-180;if(Math.abs(o)<S.settings.width/2-2){const s=el('span',n);s.style.left=xOf(o)+'px';marks.append(s)}}
  // Airports in the window, nearest first. Small ones only when there's nothing bigger, and none on top of another.
  const seen=S.airports.filter(a=>Math.abs(a.off)<S.settings.width/2),taken=[];
  for(const a of seen.some(a=>a.served)?seen.filter(a=>a.served):seen){const x=xOf(a.off);if(taken.some(t=>Math.abs(t-x)<60))continue;
   taken.push(x);const s=el('span',a.iata,'field');s.style.left=x+'px';s.setAttribute('aria-hidden','true');sky.append(s)}
+ for(const [d,n] of [[0,'N'],[45,'NE'],[90,'E'],[135,'SE'],[180,'S'],[225,'SW'],[270,'W'],[315,'NW']]){const o=((d-S.settings.facing+540)%360)-180,x=xOf(o);if(Math.abs(o)>=S.settings.width/2-2||!fits(x,taken))continue;
+  const s=el('span',n,'letter');s.style.left=x+'px';s.setAttribute('aria-hidden','true');sky.append(s)}
  const over=f&&(f.flewOver?(f.flewOver.el>40?'Flew over ':'Flew past ')+ago(f.flewOver.at):f.overhead?(f.el>40?'Right overhead':'Close by'):'');$('when').hidden=!over;$('when').textContent=over||'';
  if(f){const at=f.flewOver||f;$('name').textContent=f.name;$('what').textContent=f.gone?doing(f).replace(/ in about .*/,''):doing(f);
   $('how').textContent=[f.name===f.type?f.reg:f.type,num(ft(at.agl))+' ft up'+(f.flewOver?' as it passed':''),f.flewOver||f.overhead?'':mi(f.miles)<1?'under a mile away':mi(f.miles)+(mi(f.miles)===1?' mile':' miles')+' away'].filter(Boolean).join(', ')+'. '+(f.flewOver||f.overhead||f.visible||!f.inWindow?'':f.hill?'Behind the hills.':f.low?'Too low to see from here.':f.cloud?'Above the clouds.':'Probably too far to see.');}
