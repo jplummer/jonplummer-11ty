@@ -44,14 +44,14 @@ When the sky is crowded I take away the labels of the greyed-out small planes, b
 
 ## Which way is that plane going?
 
-At first I drew every plane in the window from the side. Then a NetJets flight came toward me on the map while it seemed to fly away in the window. It was headed almost straight for us, and a side view can only point left or right. In the recorded hour over Salt Lake City, about three quarters of the planes in the window weren't close to side-on, so most of the planes were at least a little wrong.
+At first I drew every plane in the window from the side. Then a NetJets flight came toward me on the map while it seemed to fly away in the window. It was headed almost straight for us, and a side view can only point left or right. In the recorded hour over Salt Lake City, about three quarters of the planes in the window weren't close to side-on, so most of the drawings were at least a little wrong.
 
 I thought about making 24 drawings of each kind of aircraft, to cover every 45° of heading while climbing, level, and descending. Instead each kind is now a rough 3D shape, and the page works out its outline for the way the plane is flying. There are seven equipment types: four-engine, wide-body, regular, and small jets, turboprops, small planes, and helicopters.
 
 ![Outlines of a jet and a helicopter at eight headings, each climbing, level, and descending. From the side and on the diagonals you can see which way each one points. Straight on, coming and going match.](/assets/images/2026/12/plane-window-aircraft-headings.png)
 *Two of the seven kinds, at every heading the window can show.*
 
-In silhouette, a plane coming straight at you looks the same as one going directly away, so the map has to explain which it is. I left off the small planes' landing gear, and propellers are not visible except from the side since they're in flight. When a plane is too small on the screen to read well at 45° coming or going, the page draws it from the side or straight on, whichever is closer. Over Salt Lake City that was most of the small or faraway ones.
+In silhouette, a plane coming straight at you looks the same as one going directly away, so the map has to explain which it is. I left off the small planes' landing gear. Spinning propellers all but vanish, so they show only as a thin line from the side. When a plane is too small on the screen to read well at 45° coming or going, the page draws it from the side or straight on, whichever is closer. Over Salt Lake City that was about 70% of the planes.
 
 ## Destination and origin
 
@@ -67,11 +67,12 @@ From there it works out the airports in view and nearby, the hills, the nearest 
 
 ## What I don't know yet
 
+- I'm still experimenting with the cloud ceiling and what happens above it, and haven't yet touched the vertical angle of the view through the window.
+- Salt Lake City is nice and all, but I should test the view with an even more crowded area like Chicago O'Hare. Atlanta handles more passengers, but Chicago handles more planes.
 - Trees and roofs often hide more of the sky than hills do, and I have no data on them. Maybe the camera for setup could help with that one day.
 - The page guesses that you can spot a small plane from about six miles, but I need to test this somehow.
-- E-ink is slow and may have only two, four, or sixteen shades of grey. I've cut the design to four shades already, but I haven't tried it on an e-ink screen yet. Often the more shades the slower the update, so there are tradeoffs to be made. Color is even trickier, but the design doesn't need it.
+- E-ink is slow and may have only two, four, or 16 shades of grey. I've cut the design to four shades already, but I haven't tried it on an e-ink screen yet. Often the more shades the slower the update, so there are tradeoffs to be made. Color is even trickier, but the design doesn't need it.
 - E-ink displays degrade over time, so some way of slowing down or pausing updates when no one is likely to be looking might be important.
-- I'm still experimenting with the cloud ceiling and what happens above it, and haven't yet touched the vertical angle of the view through the window.
 
 Next up is mounting an iPad by the window to trial this for a week. Then comes finding the price/size sweet spot for e-ink displays, choosing a just-capable enough single-board computer to drive the display, and designing an enclosure.
 
