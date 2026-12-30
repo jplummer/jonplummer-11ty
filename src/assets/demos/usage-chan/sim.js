@@ -174,7 +174,6 @@
     dirty = true;
   }
   $('controls').addEventListener('input', labels);
-  $('controls').addEventListener('submit', ev => ev.preventDefault());
   $('what').addEventListener('change', () => {
     streak = 0; failAt = 0; fetchAt = 0;
     lastTry = lastGood = performance.now();

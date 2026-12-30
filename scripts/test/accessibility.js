@@ -12,8 +12,12 @@ const { outputAndExit } = require('../utils/test-runner-helper');
 // docs/tests.md. A path ending in / skips everything under that folder.
 const EXCLUDED_PATHS = [
   {
-    path: 'assets/demos/',
-    reason: 'Demos are artifacts of the work the posts discuss (captured prototypes, embedded maps), not pages the site\'s templates produce.'
+    path: 'assets/demos/plane-window/',
+    reason: 'A replay of Plane Window\'s own display page. Accessibility work isn\'t planned for it.'
+  },
+  {
+    path: 'assets/demos/data-dictionary/',
+    reason: 'A captured prototype from Jon\'s work at Invoca. It won\'t be changed.'
   }
 ];
 

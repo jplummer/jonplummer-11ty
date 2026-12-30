@@ -170,10 +170,12 @@ Validates SEO metadata: title tags (10-200 chars), meta descriptions (20-300 cha
 
 Tests HTML files for accessibility violations using `axe-core` via Puppeteer. Tests each page in light mode (full WCAG compliance) and dark mode (color contrast only). Skips redirect pages.
 
-A short `EXCLUDED_PATHS` list at the top of the script names pages the sweep does not audit, each with its reason, and the run prints them back under **Not audited**, with every skipped page listed, so an exclusion stays a decision rather than a silence. A path ending in `/` skips the whole folder. Only one entry is on it today: `assets/demos/`. Demos are artifacts of the work the posts discuss, not pages the site's templates produce, so the sweep doesn't hold them to the site's own standard. Two cases put them there:
+A short `EXCLUDED_PATHS` list at the top of the script names pages the sweep does not audit, each with its reason, and the run prints them back under **Not audited**, with every skipped page listed, so an exclusion stays a decision rather than a silence. A path ending in `/` skips the whole folder. Demos are audited like any other page unless accessibility doesn't matter for them or won't be fixed. Two are skipped:
 
-- The captured React prototype at `assets/demos/data-dictionary/data-dictionary.html` pulls React, Babel, and Tailwind from CDNs and renders its whole UI after `DOMContentLoaded`. The script loads pages with `waitUntil: 'domcontentloaded'`, so axe measured a half-mounted DOM there and the two color-mode passes disagreed with each other run to run (558 orphaned nodes in one, 557 and an extra `landmark-one-main` in the other).
-- The Leaflet map at `assets/demos/bookmap/index.html` has no `<main>` or `<h1>` and draws its controls outside any landmark, so it failed `landmark-one-main`, `page-has-heading-one`, and `region` from the day it was added (2026-09-10) until the folder was skipped on 2026-11-08.
+- The captured Invoca prototype at `assets/demos/data-dictionary/data-dictionary.html` won't be changed. It pulls React, Babel, and Tailwind from CDNs and renders its whole UI after `DOMContentLoaded`. The script loads pages with `waitUntil: 'domcontentloaded'`, so axe measured a half-mounted DOM there and the two color-mode passes disagreed with each other run to run (558 orphaned nodes in one, 557 and an extra `landmark-one-main` in the other).
+- Plane Window, at `assets/demos/plane-window/`, replays the project's own display page. Accessibility work isn't planned for it.
+
+The whole `assets/demos/` folder was skipped from 2026-11-08 to 2026-12-30. That hid four unnamed sliders in the Usage-Chan simulator, which the `html` test caught instead.
 
 **Note:** Slow test (launches browser for each page).
 

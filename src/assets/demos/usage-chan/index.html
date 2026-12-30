@@ -21,8 +21,7 @@ h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: i
 canvas { display: block; width: 100%; max-width: 32rem; height: auto; aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 canvas.hold { touch-action: none; }
 #say { margin: 0; min-height: 2.8em; color: var(--quiet); text-align: center; text-wrap: balance; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.25rem; }
-label { display: block; }
+#controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.25rem; }
 output { float: right; font-variant-numeric: tabular-nums; }
 input[type="range"] { display: block; width: 100%; margin: 0.25rem 0 0; accent-color: var(--accent); }
 input[type="checkbox"] { accent-color: var(--accent); margin: 0 0.4em 0 0; }
@@ -38,11 +37,11 @@ button { cursor: pointer; justify-self: start; }
   <h1>Usage-Chan simulator</h1>
   <canvas id="screen" tabindex="0" role="application" aria-label="Usage-Chan's touchscreen" aria-describedby="say"></canvas>
   <p id="say" role="status"></p>
-  <form id="controls">
-    <label>Five-hour limit used <output id="h5o"></output><input type="range" id="h5" min="0" max="100" value="34"></label>
-    <label>Five-hour window gone by <output id="e5o"></output><input type="range" id="e5" min="0" max="99" value="52"></label>
-    <label>Seven-day limit used <output id="d7o"></output><input type="range" id="d7" min="0" max="100" value="31"></label>
-    <label>Seven-day window gone by <output id="e7o"></output><input type="range" id="e7" min="0" max="99" value="46"></label>
+  <div id="controls">
+    <div><label for="h5">Five-hour limit used</label> <output id="h5o" for="h5"></output><input type="range" id="h5" min="0" max="100" value="34"></div>
+    <div><label for="e5">Five-hour window gone by</label> <output id="e5o" for="e5"></output><input type="range" id="e5" min="0" max="99" value="52"></div>
+    <div><label for="d7">Seven-day limit used</label> <output id="d7o" for="d7"></output><input type="range" id="d7" min="0" max="100" value="31"></div>
+    <div><label for="e7">Seven-day window gone by</label> <output id="e7o" for="e7"></output><input type="range" id="e7" min="0" max="99" value="46"></div>
     <select id="what" aria-label="What's happening">
       <option value="">Everything's working</option>
       <option value="fail">Fetches start failing</option>
@@ -53,7 +52,7 @@ button { cursor: pointer; justify-self: start; }
     </select>
     <label class="check"><input type="checkbox" id="binds">The seven-day limit comes first</label>
     <button type="button" id="restart">Restart it and enter the PIN</button>
-  </form>
+  </div>
 </main>
 <script src="fonts.js"></script>
 <script src="lgfx.js"></script>
