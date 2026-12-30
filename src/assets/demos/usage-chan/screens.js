@@ -1,6 +1,7 @@
-// The device's screens, ported from src/ui.cpp line for line so the sim shows
+// The device's screens, ported from src/ui.cpp so the sim shows
 // what the panel shows. Geometry constants match ui.cpp; when they diverge,
-// ui.cpp is wrong or this is, and the diff is the finding.
+// ui.cpp is wrong or this is, and the diff is the finding. The setup screens
+// are the exception: they are drawn first in storyboard-screens.js.
 //
 // Everything takes a `T` (theme) object so the look-and-feel page can swap
 // faces and colours without forking the layout code. The default theme is
