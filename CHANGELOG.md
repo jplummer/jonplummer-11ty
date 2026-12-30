@@ -1,5 +1,33 @@
 This file shows all notable changes, formatted per [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), newest first.
 
+## 2026-12-30
+
+- Usage-Chan: add a working simulator, two-step setup, and new pictures
+- Plane Window: correct the propeller and small-plane details, and add to the open questions
+- Fix accessibility in the Usage-Chan and Book Map demos, and audit demos by default
+- Usage-Chan: say plainly how the simulator's screens relate to the device's code
+- Fail the build when a deployed file isn't world-readable
+
+## 2026-12-29
+
+- Update Usage-Chan screens to the full-height layout
+- Usage-Chan: cover the PIN reset, and correct the network and color claims
+- Add Plane Window to /sides/, with a replayed demo
+- Book map: rename the demo folder to bookmap, and redirect the old address
+- Cover the printed case, the new light signals, and the log fix
+- Remove Cursor support, and the Markdown code-indent rule
+- New posts default to tomorrow's date; new heading emoji in `ideas.md`
+- Add photos of the cased device and the case's iterations
+- Plane Window: draw planes for the way they're flying, and say why
+- Take the built plane display off the ideas list, and small copy edits
+- Plane Window: update the demo with a north arrow and smaller near planes
+- Plane Window: correct and tidy the page, and regroup the demo's view settings
+
+## 2026-12-28
+
+- Agent-memory: Ahrefs crawl skips cdn-cgi and demo pages too
+- Correct the router setup case study
+
 ## 2026-12-27
 
 - Stop with one line when _site/ is dev-server output
@@ -1157,4 +1185,4 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 
 
-Last deployed on 2026-12-27
+Last deployed on 2026-12-30
