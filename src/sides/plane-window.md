@@ -42,9 +42,9 @@ A solid plane is one you should be able to see. A grey one is there, but it's be
 
 When the sky gets crowded, the small planes you can't see lose their labels, but are still touchable. Over Salt Lake City that took the map from about 28 labels at a time to eight. In Eugene this is much less of a problem.
 
-## Which way a plane is pointing
+## Which way is that plane going?
 
-At first I drew every plane in the window from the side. Then a NetJets flight came toward me on the map while it seemed to fly away in the window. It was headed almost straight for us, and a side view can only point left or right. In the recorded hour over Salt Lake City, about a three quarters of the planes in the window were flying close to dead ahead or away, so most of the drawings were at least a little wrong.
+At first I drew every plane in the window from the side. Then a NetJets flight came toward me on the map while it seemed to fly away in the window. It was headed almost straight for us, and a side view can only point left or right. In the recorded hour over Salt Lake City, about three quarters of the planes in the window were flying close to dead ahead or away, so most of the drawings were at least a little wrong.
 
 I thought about making 32 drawings of each kind of aircraft, to cover every rough heading while climbing, level, and descending. Instead each kind is now a rough 3D shape, and the page works out its outline for the way the plane is flying. There are seven: four-engine, wide-body, regular, and small jets, turboprops, small planes, and helicopters.
 
