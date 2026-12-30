@@ -48,7 +48,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 footer{position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none;padding:4px 24px 14px;font-size:14px;color:var(--mid);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
 footer a,footer details{pointer-events:auto}footer a{color:inherit}#facts{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:flex-end;text-align:right}summary{cursor:pointer;padding:6px 0}
 /* Opens over the map, so the view being adjusted keeps its size. */
-details>div a{color:inherit}details>div{position:absolute;z-index:3;left:12px;bottom:100%;max-width:min(560px,calc(100vw - 24px));background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;font-size:16px;color:var(--ink)}
+details>div a{color:inherit}details>div{position:absolute;z-index:3;left:12px;bottom:100%;max-width:min(560px,calc(100vw - 24px));background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding:14px 16px;font-size:16px;color:var(--ink)}
+/* Each explanation sits right under its control, with a wider gap before the next one. The control's touch area leaves space below it, which the negative margin takes back. */
+#set p{margin:-8px 0 0;font-size:14px;color:var(--mid)}#lined+p{margin-left:32px}
 input{font:inherit;width:80px;min-height:44px;padding:4px 8px;background:none;color:inherit;border:1.5px solid var(--ink);border-radius:4px;margin-left:6px}
 #split{display:flex;align-items:center;gap:10px}#split input{width:220px;border:0;padding:0;margin:0;accent-color:var(--ink)}
 #lined{display:flex;align-items:center;gap:10px;min-height:44px}#lined input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--ink)}
@@ -58,7 +60,7 @@ input{font:inherit;width:80px;min-height:44px;padding:4px 8px;background:none;co
 </style></head><body>
 <section id="sky" aria-label="The sky as seen from the window"></section>
 <main id="map" aria-label="Map from above, turned so the way the window looks is up"><section id="info" aria-live="polite"><p id="when" hidden></p><h1 id="name">Looking for planes</h1><p id="what"></p><p id="how"></p></section></main>
-<footer><details><summary>Adjust the view</summary><div id="set"><label id="split">Map<input name="split" type="range" min="20" max="60" aria-label="Height of the window view, as a percentage of the screen">Window</label><span>Drag toward the one you want bigger.</span><label id="lined"><input name="lined" type="checkbox">Put each plane straight above its spot on the map</label><span>Squeezes the middle of the window view and stretches the sides. Works up to 150 degrees wide. Each device keeps its own size and spacing.</span></div></details>
+<footer><details><summary>Adjust the view</summary><div id="set"><div><label id="split">Map<input name="split" type="range" min="20" max="60" aria-label="Height of the window view, as a percentage of the screen">Window</label><p>Drag toward the one you want bigger.</p></div><div><label id="lined"><input name="lined" type="checkbox">Put each plane straight above its spot on the map</label><p>Squeezes the middle of the window view and stretches the sides. Works up to 150 degrees wide.</p></div></div></details>
 <span id="warn" hidden></span><div id="facts"><span id="count"></span><span>Planes: <span id="fi"><a href="https://adsb.fi">adsb.fi</a> or </span><a href="https://adsb.lol">adsb.lol</a>. Routes: <a href="https://github.com/vradarserver/standing-data">VRS</a>, <a href="https://www.adsbdb.com">adsbdb</a></span></div></footer>
 <script src="replay.js"></script><script>
 const $=i=>document.getElementById(i),sky=$('sky');// A replay brings its own answers, in place of the server's.
