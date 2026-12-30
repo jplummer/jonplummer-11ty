@@ -5,15 +5,15 @@ date: "2026-12-29"
 layout: layouts/side_detail.njk
 tags: sideproject
 permalink: /sides/parker/
-coverImage: 2026/08/parker-prototype.jpg
-coverPosition: 55% 47%
-coverZoom: 2
+coverImage: 2026/12/parker-garage.jpg
+coverPosition: 49% 43%
+coverZoom: 1.5
 status: In development
 githubUrl: https://github.com/jplummer/parker
 ogImage: /assets/images/og/v2/sides-parker.png
 ---
-![A couple small circuit boards taped to the garage shelving.](/assets/images/2026/08/parker-prototype.jpg)
-*A couple boards taped to the garage shelving. It works!*
+![A translucent teal case, about the size of a pack of gum, stuck upright to a black steel shelf. It has a small sensor window near the top, a white button near the bottom, and a USB cable plugged into its lower end.](/assets/images/2026/12/parker-garage.jpg)
+*Parker in the garage, held on by its magnets.*
 
 An infrared Time-of-Flight sensor, an indicator light, and a button tell you when your car is in the right spot in the garage. No more tennis ball on a string.
 
@@ -29,7 +29,13 @@ My first version used green for "parked correctly." The second person I describe
 
 ## The case
 
+![A couple small circuit boards taped to the garage shelving.](/assets/images/2026/08/parker-prototype.jpg)
+*A couple boards taped to the garage shelving. It works!*
+
 Parker now has a 3D-printed case, about 60 × 22 × 10 mm, that snaps together around the two boards. It hangs on two screws or sticks to steel with magnets sealed inside the back. The LED shines through a single layer of plastic, so the front looks unbroken when the light is off.
+
+![Five 3D-printed parts in a row on a desk mat: a flat purple plate with ribs to hold the boards, then four pale case fronts, each with a sensor window near the top and a button near the bottom. The first front has a ledge over its window, and the last is the narrowest.](/assets/images/2026/12/parker-case-iterations.jpg)
+*From the first backing plate to a snap-together case, oldest on the left.*
 
 It took nine small iterations. Snap hooks printed upright broke after one use, so the parts that flex now lie flat in the print. One button cap held the button down all the time, because the switch on the board stands taller than it does in the manufacturer's model.
 
