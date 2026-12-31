@@ -115,6 +115,8 @@ The deploy script performs these steps in order:
 6. **Commits changelog** if it was updated, then **always pushes to remote** - skipped with `--dry-run`
 7. **Prints a closing timestamp** - `🕒 Deploy finished Thu, Aug 13, 9:33 PM (1m 47s)`, so a scrolled-back terminal still says when the site went out; failures print `Deploy failed` with the same clock and elapsed. `pnpm run build` prints its own line the same way, which appears mid-deploy as a sub-total. Formatting lives in `scripts/utils/run-timing.js`.
 
+**When a picture is replaced because the old one shouldn't be public,** run `pnpm run clean` before the deploy. A normal build keeps the old resized copies in `_site/img/`, and they stay on the server until a clean build replaces that folder.
+
 **Note:** Links from NotePlan should be imported *before* committing (`pnpm run import-links`), not during deployment. This lets you review and test links locally before they go live.
 
 #### Testing Deployment

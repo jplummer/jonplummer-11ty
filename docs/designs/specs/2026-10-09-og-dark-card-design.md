@@ -26,7 +26,7 @@ Across the 254 titles at launch: 43 fit at the full 168px, 97 at 140–166px, 32
 ## Scope changes
 
 - **Portfolio pieces and side projects get their own cards.** They used to borrow `portfolio.png` and `sides.png` ("individual portfolio pieces don't need OG images"). Jon reversed that 2026-10-09.
-- **Home card restored.** `/assets/images/og/index.png` – the fallback in `base.njk`, used by the home page, paginated indexes, wisdom tag pages, and the style exercise – was deleted in `6e07b6d0` and has 404'd since. The generator now renders it from site data: label `/`, title `site.tagline`.
+- **Home card restored.** `/assets/images/og/index.png` – the fallback in `base.njk`, used by the home page, paginated indexes, wisdom tag pages, and the style exercise – was deleted in `89c2940c` and has 404'd since. The generator now renders it from site data: label `/`, title `site.tagline`.
 - **Versioned image path.** Cards live in `/assets/images/og/v2/`. Platforms cache link-preview images by URL, so a new path is what gets the new design into fresh shares. Bump `OG_IMAGE_VERSION` in `scripts/utils/og-image-filename.js` when a redesign should refresh previews; ordinary regenerations keep the path.
 
 ## Where things live

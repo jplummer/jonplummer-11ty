@@ -163,7 +163,7 @@ There are more on [/about](/about/#recommendations).
 
 ### What leaves the page
 
-The price table, travel costs, the promise to finish work if Jon takes a job, the LinkedIn link, the Medtronic prototyping and AI tools examples, and the links to Wemo, Linksys, Velop, the product trio, and two posts. Travel costs and the promise belong in proposals. Jon is fine with all of it leaving for now and plans to come back to the page, so the list is also in ideas.md. The old text is in git: `git show 73df2919:src/hire.md`.
+The price table, travel costs, the promise to finish work if Jon takes a job, the LinkedIn link, the Medtronic prototyping and AI tools examples, and the links to Wemo, Linksys, Velop, the product trio, and two posts. Travel costs and the promise belong in proposals. Jon is fine with all of it leaving for now and plans to come back to the page, so the list is also in ideas.md. The old text is in git: `git show 36523ddd:src/hire.md`.
 
 The title, search title, and meta description still fit, so they and the social card stay as they are.
 

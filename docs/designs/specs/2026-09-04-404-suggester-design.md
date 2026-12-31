@@ -133,7 +133,7 @@ against it — the same rule `scripts/test/error-document-assets.js` exists to
 enforce.
 
 With JavaScript off, the div stays hidden and the page is exactly what shipped in
-`678dc472`. With it on, the script fills the div and unhides it.
+`b6745ba3`. With it on, the script fills the div and unhides it.
 
 ## Copy
 

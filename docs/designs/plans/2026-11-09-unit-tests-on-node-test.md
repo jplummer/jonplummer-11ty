@@ -38,7 +38,7 @@ These facts decide the reporter's design. Each was observed, not assumed.
 
 ## Review Focus
 
-1. **A unit test file that crashes on load.** It must print ❌ with the stack trace and exit 1. The old runner printed ✅ here until `a3fca4d6`.
+1. **A unit test file that crashes on load.** It must print ❌ with the stack trace and exit 1. The old runner printed ✅ here until `6577aa3b`.
 2. **A file in which no test ran,** because a conversion dropped them all or a typo left the file empty. It must fail, since Node calls it a pass.
 3. **A skipped or todo test.** It must show in the line and turn the icon to ⚠️, so `test.skip` can't quietly remove a check.
 4. **A `before` hook that fails,** such as the browser in `og-card.js` not starting. The line must show the failures, never `0 tests`.

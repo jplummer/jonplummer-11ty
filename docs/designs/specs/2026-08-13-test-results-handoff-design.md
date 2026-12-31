@@ -15,8 +15,8 @@ Hand results to the parent through a temp file instead of stdout markers. That r
 ## Done so far
 
 - 2026-08-13: removed the dead `printSummary` and `exitWithResults`.
-- 2026-11-08 (9d0e20d9): the runner's `buildSummaryString` and this file's `buildSummaryLine` share one `formatSummaryParts`. It leaves zero counts out (single runs had printed "✅ 0 passing" beside warnings) and keeps the security test's skipped-file count.
-- 2026-11-08 (3845694a): `test/color-contrast.js` and `test/accessibility.js` call `outputAndExit`, so running them by hand prints the formatted report instead of raw markers. The unused `options` parameter on `formatVerbose` and the unused `groupIssuesByType` export are gone.
+- 2026-11-08 (be86dd0b): the runner's `buildSummaryString` and this file's `buildSummaryLine` share one `formatSummaryParts`. It leaves zero counts out (single runs had printed "✅ 0 passing" beside warnings) and keeps the security test's skipped-file count.
+- 2026-11-08 (62c4dea9): `test/color-contrast.js` and `test/accessibility.js` call `outputAndExit`, so running them by hand prints the formatted report instead of raw markers. The unused `options` parameter on `formatVerbose` and the unused `groupIssuesByType` export are gone.
 
 ## Not doing
 

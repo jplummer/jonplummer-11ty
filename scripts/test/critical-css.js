@@ -5,11 +5,11 @@
  * values that live as tokens in jonplummer.css, because the stylesheet it is
  * covering for has not loaded yet. Nothing else compares the two.
  *
- * This is not hypothetical drift. On 2026-08-11 d3a2c0bc softened the light
+ * This is not hypothetical drift. On 2026-08-11 874ad1d3 softened the light
  * page field to oklch(98%) and propagated it to five files but not the shell,
  * so for two days every cold light-mode load flashed pure white before the
  * stylesheet darkened it — the exact flash the shell exists to prevent.
- * 43b968b4 found it by eye. A drifted shell is invisible in the built HTML,
+ * 0cdc0877 found it by eye. A drifted shell is invisible in the built HTML,
  * invisible on repeat visits (cached CSS), and only shows on a first paint.
  *
  * Each pair below is compared token-to-declaration, not "value appears

@@ -40,7 +40,7 @@ Tasks 0 to 5 shipped on 2026-11-09. The task text below is the plan as written; 
 - **Task 4, step 7:** the `blocked` group passes against `https://example.com`, because it asks only that four paths not return 200. The run fails 114 of 118, not every group.
 - **Task 4:** no list is retired today, so the `retired-lists` group has not run against the live site. Its unit test is its only cover.
 - **Task 4:** `pnpm run smoke` takes its flags with or without `--`.
-- **Not in the plan:** the runner showed a ✅ for a test file that crashed. Fixed in `a3fca4d6`.
+- **Not in the plan:** the runner showed a ✅ for a test file that crashed. Fixed in `6577aa3b`.
 - **Found along the way,** recorded in `docs/ideas.md`: six year directories the deploy can't delete from the server, and a dry run that keeps the next deploy from committing the changelog.
 
 Tasks 6 and 7 have not started.

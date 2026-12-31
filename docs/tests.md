@@ -108,7 +108,7 @@ Guards the scraper-facing rasters: `favicon.ico` and `apple-touch-icon.png` must
 
 Guards the inline first-paint shell in `src/_includes/head/critical.njk` against the `:root` tokens in `jonplummer.css`. The shell must hardcode those values (it covers for a stylesheet that has not loaded), so five pairs are compared token-to-declaration: body `background-color` vs `--content-background-color`, body `color` vs `--text-color`, body `font-family` vs `--font-family`, the heading rule's `font-family` vs `--font-family-display`, and `color-scheme`. Reuses `extractCssCustomProperties()` from `eleventy/utils/css-utils.js` (the same parser the OG pipeline uses). A pair whose declaration or token cannot be found **fails** rather than being skipped, so restructuring either file surfaces here instead of silently disabling the check. Included in `test fast` and in `scripts/build/build.js` pre-build; needs no `_site/`.
 
-**Why it exists:** on 2026-08-11, `d3a2c0bc` softened the light page field to `oklch(98%)` and updated five files but not the shell. For two days every cold light-mode load flashed pure white before the stylesheet darkened it — the exact flash the shell prevents — until `43b968b4` caught it by eye. Drift is invisible in built HTML, invisible on repeat visits (cached CSS), and shows only on a first paint.
+**Why it exists:** on 2026-08-11, `874ad1d3` softened the light page field to `oklch(98%)` and updated five files but not the shell. For two days every cold light-mode load flashed pure white before the stylesheet darkened it — the exact flash the shell prevents — until `0cdc0877` caught it by eye. Drift is invisible in built HTML, invisible on repeat visits (cached CSS), and shows only on a first paint.
 
 ### figure-tokens.js
 

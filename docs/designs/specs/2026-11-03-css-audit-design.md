@@ -10,11 +10,11 @@ The audit rated the stylesheet 88% modern: eight findings across 102 hits, all i
 
 The 21 `-webkit-mask-*` lines are gone, since the unprefixed `mask` sat beside each. Print rules use `break-after` and `break-inside`, and the unused `.page-break` class is deleted. The lightbox `max-height`s use `dvh`. Body `min-height` uses `svh`, so the sticky footer doesn't move while mobile browser toolbars show and hide.
 
-Stylelint's `property-no-vendor-prefix` and `property-no-deprecated` are back on, so `pnpm run test css` fails if either kind of property returns. Three prefixes are exempt because the site needs them: `-webkit-box-decoration-break` (Safari only reads the prefixed form), and `-webkit-text-size-adjust` and `-moz-text-size-adjust` (iOS Safari, Firefox Android). Commit 721f9e90.
+Stylelint's `property-no-vendor-prefix` and `property-no-deprecated` are back on, so `pnpm run test css` fails if either kind of property returns. Three prefixes are exempt because the site needs them: `-webkit-box-decoration-break` (Safari only reads the prefixed form), and `-webkit-text-size-adjust` and `-moz-text-size-adjust` (iOS Safari, Firefox Android). Commit 85e8802d.
 
 ### Selector rewrites – done 2026-11-07
 
-The figure subgrid's child list and the three print lists are `:is()`. Screen and print rules use logical properties (`inset-inline-*`, `padding-inline-start`, `border-inline-start`, `text-align: start`). `.sr-only` and the skip link hide with `clip-path: inset(50%)` in place instead of `left: -10000rem`, so a screen reader's cursor stays at the text's real position. A no-op `padding-left: 0` on portrait-grid captions is gone. Commit 756ca74c.
+The figure subgrid's child list and the three print lists are `:is()`. Screen and print rules use logical properties (`inset-inline-*`, `padding-inline-start`, `border-inline-start`, `text-align: start`). `.sr-only` and the skip link hide with `clip-path: inset(50%)` in place instead of `left: -10000rem`, so a screen reader's cursor stays at the text's real position. A no-op `padding-left: 0` on portrait-grid captions is gone. Commit 7a0fd3c2.
 
 ### Cascade architecture – done 2026-11-08, without `@layer`
 
@@ -29,7 +29,7 @@ Nobody prints the site, so a whole-cascade restructure wasn't worth the risk to 
 - Closed content warnings printed blank. `::details-content` now opens them, with the warning sentence kept as plain text.
 - The print color tokens were mostly unused.
 
-Two leftovers were fixed on 2026-11-08. Links to the site or the page itself (the logo mark and site title, `rel="home"`, and post titles, `rel="bookmark"`) no longer print a root-relative path after them. The `/color/` lab's badges print as dark text in an outline instead of pale green on nothing. Commits 5d8f2655 and 3845694a.
+Two leftovers were fixed on 2026-11-08. Links to the site or the page itself (the logo mark and site title, `rel="home"`, and post titles, `rel="bookmark"`) no longer print a root-relative path after them. The `/color/` lab's badges print as dark text in an outline instead of pale green on nothing. Commits 44265e15 and 62c4dea9.
 
 #### High-specificity selectors – done 2026-11-08
 
@@ -44,7 +44,7 @@ The comparison also showed that the real default link color was `inherit`, from 
 
 #### `body >` selectors – reviewed 2026-11-08 and kept
 
-`body > header` and `body > footer` keep the site's header and footer apart from article headers and footers (there are six headers on the homepage). `body > header nav` keeps the `/color/` and `/type/` mock pages' navs out of the site nav's rules (13 navs on `/color/`). `body > main` matches the same element as `main` on every page, but it stays so the shell rules read as a set, now written `body > :is(header, main)`. Commit 938d7abe.
+`body > header` and `body > footer` keep the site's header and footer apart from article headers and footers (there are six headers on the homepage). `body > header nav` keeps the `/color/` and `/type/` mock pages' navs out of the site nav's rules (13 navs on `/color/`). `body > main` matches the same element as `main` on every page, but it stays so the shell rules read as a set, now written `body > :is(header, main)`. Commit 0e3e3144.
 
 ### Already clean
 
@@ -64,7 +64,7 @@ The audit found 214 CSS features, 22 of them not yet Widely Available and none w
 
 The stylesheet has 58 custom properties. Color is well tokenized (87%), spacing less so (68%), and font sizes fall between (74%).
 
-### Screen spacing – done 2026-11-07 (commit f1169942)
+### Screen spacing – done 2026-11-07 (commit c0ca3fbe)
 
 The audit matched values, not meanings: it suggested `--font-size-base` for `1rem` and `--font-size-lg` for `1.5rem`, but nearly every use is a margin or padding. The lightbox and lab code-panel `0.5rem`s are now `--spacing-xs`. The lightbox's `100vw/100dvh - 1rem` sizes use `--spacing-sm`, and the lab disclosure's off-grid `0.75rem` gap snapped up to `--spacing-sm`. There's no new token: the other screen `0.75rem` is the pop-out icon's size, not spacing.
 
@@ -78,7 +78,7 @@ The two `light-dark()` color duplicates are the inline first-paint shell in `cri
 
 ## Typography from CSS-Tricks
 
-### Three small changes – done 2026-11-07 (commit 82997f3a)
+### Three small changes – done 2026-11-07 (commit 4e1e83bd)
 
 - `text-wrap: pretty` on `li` and `blockquote`
 - `text-underline-offset: 0.15em` on links, which only shows on hover and focus because reading links have no underline at rest (`skip-ink` already kept underlines off descenders)

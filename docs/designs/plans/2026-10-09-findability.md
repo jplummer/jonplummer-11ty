@@ -10,9 +10,9 @@
 
 ## Status
 
-- 2026-10-09: Tasks 1–7 built and tested. They went into commit 589ac52e along with the dark OG cards, so that commit's message covers more than OG.
+- 2026-10-09: Tasks 1–7 built and tested. They went into commit 3a76ccbc along with the dark OG cards, so that commit's message covers more than OG.
 - 2026-10-09 evening: Jon refreshed the resumes on misc. Decision 6 settled: the four Tablet Stage awards are stated as a group, "Belkin Tablet Stage, 2013 and 2014," matching the resume. About, the Person schema, `awards-canonical`, and `check_facts.py` were updated to match, and the build and tests pass.
-- 2026-10-09: Deployed and pushed (c8565196). Live checks passed: About shows the new paragraph and one Person block with valid JSON; `/resume/` and `/resume` both 301 to the PDF, which returns 200; robots.txt and the homepage description are live; the sketch image returns 200; `check_facts.py` reports facts consistent across 12 sources. The JSON was checked by parsing it, not in Google's Rich Results Test.
+- 2026-10-09: Deployed and pushed (9c95cd48). Live checks passed: About shows the new paragraph and one Person block with valid JSON; `/resume/` and `/resume` both 301 to the PDF, which returns 200; robots.txt and the homepage description are live; the sketch image returns 200; `check_facts.py` reports facts consistent across 12 sources. The JSON was checked by parsing it, not in Google's Rich Results Test.
 - **Left:** the LinkedIn items, now that the headline test is read (2026-11-06), and the site-analytics watch in Task 9. The four-week Search Console read is done (Task 9).
 
 ### What changed from the plan as written
