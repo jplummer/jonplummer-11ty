@@ -52,6 +52,7 @@ NOAA
 Nominatim
 Obie
 Parsedown
+Pendo
 Phyn
 prvt
 Qualtrics
@@ -74,6 +75,7 @@ Zigbee
 agentic
 apca
 ethernet
+HPPO
 oklch
 pageviews
 ratelimit
@@ -121,11 +123,16 @@ roadmapping
 SDLC
 Storyboarding
 storyboarding
+styleguide
 subrequest
+telco
 VPAT
 WCAG
 wcag
 Wifi
+WIFM
+WIFY
+WIIFM
 wireflows
 wireframes
 WORFS
@@ -160,6 +167,8 @@ ben
 Bermúdez
 Bondy
 Bouabdallah
+Braden
+Brahimi
 Bren
 Brummer
 Bryanne
@@ -174,6 +183,7 @@ Chenxin
 Choy
 Claxton
 Coenen
+Conary
 Cotterill
 Cottom
 Cris
@@ -193,6 +203,7 @@ Enns
 erindouglass
 Fabrizia
 Fior
+Fishburne
 Fister
 Flesch
 Fogg
@@ -210,6 +221,7 @@ Hamel
 Hanwen
 Hardik
 Hedden
+Heidenreich
 Herzog
 Hoang
 Hochstein
@@ -239,6 +251,7 @@ Kipnis
 Kohler
 Kolozsi
 Kottke
+Kowitz
 Kreuger
 Lallo
 Litt
@@ -314,8 +327,10 @@ Voss
 Wanczyk
 Wichary
 Willison
+Worf
 Wroblewski
 Xiao
+Zeratsky
 Zhou
 
 # Other Valid Terms and Variants
@@ -324,6 +339,7 @@ Adulting
 affordances
 allyship
 approvable
+argh
 automatable
 Babycakes
 blogroll
@@ -409,6 +425,8 @@ stillgotit
 strat
 subgoals
 superhost
+teaminess
+timeboxed
 timeframe
 tldr
 touchpoint

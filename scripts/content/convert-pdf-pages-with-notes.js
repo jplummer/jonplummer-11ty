@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { checkPopplerInstalled, getPageCount, convertPage, getDefaultDatePath } = require('../utils/pdf-utils');
 const { parseNotesFile } = require('../utils/portfolio-notes');
+const { altPlaceholder } = require('../utils/placeholder-alt');
 
 /**
  * Convert PDF pages to images and generate markdown template with speaker notes
@@ -114,6 +115,7 @@ try {
   console.log(markdownTemplate);
   console.log('='.repeat(60));
   console.log('\nCopy the template above into your portfolio item markdown file.');
+  console.log('Write alt text for each page: what the slide shows that its caption doesn\'t say.');
   if (notes.length < pageCount) {
     console.log(`\nNote: Only ${notes.length} note(s) found for ${pageCount} slide(s). Missing notes have placeholders.`);
   }
@@ -139,7 +141,7 @@ function generateMarkdownTemplate(imageFiles, datePath, slug, pdfPath, notes, pa
     const noteText = note.trim() || '[Add notes about this page]';
     
     template += `<figure>\n`;
-    template += `  <img src="/assets/images/${imageRelPath}" alt="${slug} page ${pageNum}">\n`;
+    template += `  <img src="/assets/images/${imageRelPath}" alt="${altPlaceholder(pageNum)}">\n`;
     template += `  <figcaption>Page ${pageNum}: ${noteText}</figcaption>\n`;
     template += `</figure>\n\n`;
   });

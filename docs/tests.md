@@ -36,7 +36,7 @@ _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see 
 
 **Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-cover-crop`
 
-**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
+**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `placeholder-alt`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
 **Slow Tests:** `a11y` (launches browser)
 
@@ -62,7 +62,7 @@ Post markdown is parsed with **gray-matter** (same stack as Eleventy), through `
 
 ### markdown.js
 
-Validates markdown syntax using `markdownlint-cli2` and custom checks for unclosed links and H1 headings. Excludes drafts and `docs/` directory.
+Validates markdown syntax using `markdownlint-cli2` and custom checks for unclosed links, H1 headings, and images whose alt text is a filename or an unreplaced placeholder. Excludes drafts and `docs/` directory.
 
 ### spell.js
 
@@ -294,6 +294,10 @@ It guards four faults fixed on 2026-11-10. `add` rewrote the whole file, which d
 ### site-directory.js
 
 Tests `checkSiteDirectory()` in `scripts/utils/test-helpers.js`, which the checks that read `_site/` run first. They stop with one line when `_site/` is missing, or when a page has an image pointing at `/.11ty/image/`, which only `pnpm run dev` writes. The dev server copies no assets either, so without this the checks list hundreds of broken links that a production build doesn't have. A page that only mentions the URL in its text or code doesn't count. Runs `internal-links.js` on scratch folders, never the real `_site/`, and also covers that check's links to anchors on other pages.
+
+### placeholder-alt.js
+
+Tests `scripts/utils/placeholder-alt.js`, which finds images whose alt text is a filename (`product-trio page 1`, `IMG_1234.jpg`) or the `[Describe page N]` the PDF converters leave. `test markdown` fails on either. Added 2026-12-31, after 278 slides turned out to have filenames for alt text.
 
 ### spell-scope.js
 

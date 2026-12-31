@@ -5,6 +5,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { findMarkdownFiles } = require('../utils/file-utils');
 const { getChangedFilesSinceHead } = require('../utils/test-helpers');
+const { findPlaceholderAlts } = require('../utils/placeholder-alt');
 const { parseFrontMatter } = require('../utils/frontmatter-utils');
 const { addFile, addIssue, addWarning } = require('../utils/test-results');
 const { runTest, checkChangedFlag } = require('../utils/test-runner-helper');
@@ -252,6 +253,15 @@ function validate(result, options) {
       });
     });
     
+    // Whole file, not markdownContent, so the line numbers are the file's own
+    findPlaceholderAlts(content).forEach(({ alt, line }) => {
+      addIssue(fileObj, {
+        type: 'placeholder-alt',
+        message: `Alt text is a filename or a placeholder: "${alt}". Write what the image shows.`,
+        line,
+      });
+    });
+
     // Check for H1 headings (warnings)
     const h1Warnings = checkH1Headings(markdownContent, file);
     h1Warnings.forEach(warning => {

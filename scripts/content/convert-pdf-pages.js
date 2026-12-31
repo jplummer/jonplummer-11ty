@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { checkPopplerInstalled, getPageCount, convertPage, getDefaultDatePath } = require('../utils/pdf-utils');
+const { altPlaceholder } = require('../utils/placeholder-alt');
 
 /**
  * Convert PDF pages to images and generate markdown template
@@ -97,6 +98,7 @@ try {
   console.log(markdownTemplate);
   console.log('='.repeat(60));
   console.log('\nCopy the template above into your portfolio item markdown file.');
+  console.log('Write alt text for each page: what the slide shows that its caption doesn\'t say.');
   console.log('Add notes for each page in the markdown content.');
 } catch (error) {
   console.error('\nError converting PDF:', error.message);
@@ -118,7 +120,7 @@ function generateMarkdownTemplate(imageFiles, datePath, slug, pdfPath) {
     const imageRelPath = `${imagePath}/${imageFile}`;
     
     template += `<figure>\n`;
-    template += `  <img src="/assets/images/${imageRelPath}" alt="${slug} page ${pageNum}">\n`;
+    template += `  <img src="/assets/images/${imageRelPath}" alt="${altPlaceholder(pageNum)}">\n`;
     template += `  <figcaption>Page ${pageNum}: [Add notes about this page]</figcaption>\n`;
     template += `</figure>\n\n`;
   });

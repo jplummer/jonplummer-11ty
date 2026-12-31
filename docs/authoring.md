@@ -261,12 +261,12 @@ The script generates markdown like this:
 
 ```markdown
 <figure>
-  <img src="/assets/images/2022/12/product-trio-page-1.png" alt="product-trio page 1">
+  <img src="/assets/images/2022/12/product-trio-page-1.png" alt="[Describe page 1]">
   <figcaption>Page 1: [Add notes about this page]</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/images/2022/12/product-trio-page-2.png" alt="product-trio page 2">
+  <img src="/assets/images/2022/12/product-trio-page-2.png" alt="[Describe page 2]">
   <figcaption>Page 2: [Add notes about this page]</figcaption>
 </figure>
 
@@ -274,6 +274,8 @@ The script generates markdown like this:
 ```
 
 Replace the placeholder notes with actual descriptions for each page.
+
+Replace each `[Describe page N]` with alt text: the slide's headline and whatever it shows that the caption doesn't say. Don't repeat the caption, and don't leave it empty, since each image is also a link to its larger version. `pnpm run test markdown` fails until they're all written.
 
 ### Notes
 
