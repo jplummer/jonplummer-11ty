@@ -70,7 +70,7 @@ A list id can't be a piece's slug, since both live under `/portfolio/`. The `por
 
 **Superseded in part, 2026-11-24 (Jon):** every piece opened from `/portfolio/saas/` returns to `/portfolio/saas/`, pieces on both lists included, by whatever cheap means, duplication at build included. Proposed: `saas` copies at `/portfolio/saas/<slug>/`, `noindex` with a canonical link to the original, with `saas`-scoped previous/next. The tracked task is in NotePlan, "Portfolio rework," Step 2. What follows is the 11/8 reasoning for the `main` side, which still holds.
 
-A static page can't know which list the visitor came from, so each piece should navigate within one list: if it's in `main`, previous/next follow the main order; otherwise there's no previous/next, only a link back to `/portfolio/`. Not built yet. Piece pages still follow date order across every piece, which matches `main` while `main` is newest first; switch them over when the curated order first departs from date order.
+A static page can't know which list the visitor came from, so each piece should navigate within one list: if it's in `main`, previous/next follow the main order; otherwise there's no previous/next, only a link back to `/portfolio/`. Built 2026-12-31 (`layouts/portfolio_detail.njk`), and checked by `test portfolio-paging`. The `saas` copies above aren't built, so a piece that's only on `/portfolio/saas/` links back to `/portfolio/` for now.
 
 So a visitor who opens a piece from `/portfolio/saas/` or an opportunity list and clicks "Next" moves through the main portfolio. That's acceptable, since the main portfolio is the public face. The alternatives were worse:
 - **A query string plus JavaScript** to rewrite the links is custom JS for a small gain (CLAUDE.md asks to check before adding any).
@@ -105,7 +105,7 @@ Pieces moved from `/YYYY/MM/DD/<slug>/` to `/portfolio/<slug>/`; see [move portf
 1. Done (2026-11-08): move piece URLs, with redirects.
 2. Done (2026-11-09): the list file, the shared include, `/portfolio/` from `main`, the hidden index at `/portfolio/all/`, and retired redirects. `saas` is a draft seeded from the software work. Production output is unchanged apart from `/portfolio/all/`.
 3. Jon curates `main` and `saas` at his own pace, and sets `saas` live when its intro is written. No shortlink: the resume prints the full URL (Jon, 2026-11-24).
-4. Switch piece previous/next to the `main` order once it departs from date order.
+4. Done (2026-12-31): piece previous/next follows the `main` order.
 5. Add `kind` and `org` to every piece and turn on the label line.
 
 ## Open questions

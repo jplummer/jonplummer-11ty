@@ -20,8 +20,16 @@ purpose: individual portfolio page
     </section>
 </article>
 
-{% set collection = collections.portfolio %}
+{# Pieces on /portfolio/ page in its order. Any other piece is in no order a
+   visitor has seen, so it links back to /portfolio/ instead. #}
+{% if page.url in portfolioLists.main.pieces %}
+{% set collection = collections.all | itemsByUrl(portfolioLists.main.pieces) %}
 {% set currentPage = page %}
 {% set itemLabel = "project" %}
 {% set navLabel = "Portfolio navigation" %}
 {% include "components/collection_navigation.njk" %}
+{% else %}
+<nav class="post-navigation" aria-label="Portfolio navigation">
+    <a href="/portfolio/" class="prev">Back to the portfolio</a>
+</nav>
+{% endif %}

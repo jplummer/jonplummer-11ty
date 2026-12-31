@@ -34,7 +34,7 @@ This project includes a suite of validation tests covering content structure, HT
 
 _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see [The test manifest](#the-test-manifest)._
 
-**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-cover-crop`
+**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-paging`, `portfolio-cover-crop`
 
 **Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `placeholder-alt`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
@@ -155,6 +155,10 @@ Checks that the built `404.html` **and** `500.html` reference the stylesheet, fo
 ### page-titles.js
 
 Checks that every built page tagged `page` shows its title exactly once. `base.njk` prints a title for those pages, and `layouts/page.njk`, or a page that writes its own articles and sets `ownArticles: true`, prints one inside an article. A missing flag shows the title twice, and a wrong condition in `base.njk` shows none. Added 2026-12-31, when it found that every portfolio list after the first had no title. Skips the home page and its older pages, which list posts and have no title. Needs `_site/`.
+
+### portfolio-paging.js
+
+Checks the previous and next links on every built portfolio piece. A piece in `main` pages through that list in card order, and the last one can lead to a side project. A piece that isn't in `main` has only a link back to `/portfolio/`. Added 2026-12-31, when the links had been following dates for three weeks after `main` stopped being in date order. Needs `_site/`.
 
 ### og-images.js
 

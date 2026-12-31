@@ -146,6 +146,8 @@ const TESTS = [
   // base.njk and layouts/page.njk can both print a page's title.
   { id: 'page-titles', script: 'page-titles.js', groups: ['fast', 'post'],
     name: 'Page titles', description: 'Every page shows its title exactly once', emoji: '🏷️' },
+  { id: 'portfolio-paging', script: 'portfolio-paging.js', groups: ['fast', 'post'],
+    name: 'Portfolio paging', description: 'Previous and next follow the order on /portfolio/', emoji: '↔️' },
   { id: 'portfolio-cover-crop', script: 'portfolio-cover-crop.js', groups: ['fast', 'post'],
     name: 'Portfolio cover crop', description: 'Grid coverPosition/coverZoom allowlist, CSS vars, Monotasker HTML', emoji: '📐' },
   { id: 'test-json-pipe', script: 'test-json-pipe.js', groups: ['unit'],
