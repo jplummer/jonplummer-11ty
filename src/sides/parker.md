@@ -1,6 +1,6 @@
 ---
 title: Parker
-description: A DIY garage parking sensor built around an infrared time-of-flight sensor, lighting up when the car is pulled in just far enough.
+description: A DIY garage parking sensor built around an infrared time-of-flight sensor. The light goes from green to yellow to red to tell you when to stop.
 date: "2026-12-29"
 layout: layouts/side_detail.njk
 tags: sideproject
@@ -17,7 +17,7 @@ ogImage: /assets/images/og/v2/sides-parker.png
 
 An infrared Time-of-Flight sensor, an indicator light, and a button tell you when your car is in the right spot in the garage. No more tennis ball on a string.
 
-I'm thinking this might eventually be a [MakerWorld](https://makerworld.com/) crowdsource project, and one markedly simpler than the [ISS pointer bot](/sides/pointer-ar/) idea.
+It'll probably become a printable kit on [MakerWorld](https://makerworld.com/), and it's markedly simpler than the [ISS pointer bot](/sides/pointer-ar/) idea.
 
 ## How it works
 
@@ -30,7 +30,7 @@ My first version used green for "parked correctly." The second person I describe
 ## The case
 
 ![A couple small circuit boards taped to the garage shelving.](/assets/images/2026/08/parker-prototype.jpg)
-*A couple boards taped to the garage shelving. It works!*
+*Before the case: a couple boards taped to the garage shelving. It worked!*
 
 Parker now has a 3D-printed case, about 60 × 22 × 10 mm, that snaps together around the two boards. It hangs on two screws or sticks to steel with magnets sealed inside the back. The LED shines through a single layer of plastic, so the front looks unbroken when the light is off.
 
@@ -55,6 +55,8 @@ See [garage-parking-indicator-design.md](https://github.com/jplummer/parker/blob
 * [Adafruit VL53L1X](https://learn.adafruit.com/adafruit-vl53l1x/overview) Time of Flight sensor, STEMMA QT breakout (product 3967)
 * STEMMA QT / Qwiic cable
 * USB-C cable
+* 3D-printed case in three parts: front, back, and button cap
+* Two screws, or two magnets for a steel shelf
 
 Everything in phase 1 runs off what's already on the dev board and can be assembled without soldering. That's ideal for a project like this that I hope others will be able to source and assemble easily.
 
