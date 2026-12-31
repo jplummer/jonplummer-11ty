@@ -3,7 +3,8 @@
 /**
  * Unit tests for what cspell.json checks. Text a reader sees or hears is
  * checked: prose, link text, front matter titles and descriptions, image alt text.
- * Text only a machine reads isn't: ids, classes, paths, and filenames.
+ * Text only a machine reads isn't: ids, classes, paths, filenames, and
+ * @owner/package names.
  */
 
 const { test } = require('node:test');
@@ -46,13 +47,18 @@ title: "A page"
 slug: aaqslug
 ogImage: "/assets/images/aaqcard.png"
 coverPosition: "aaqposition"
+portfolioPost: /portfolio/aaqpiece/
 ---
 <article id="aaqid" class="aaqclass" data-aaqname="aaqdata">
 <img src="/images/aaq_file.png" alt="" style="aaqstyle: 1">
 <a href='/aaqpath/'>link</a>
 </article>
 
-![A picture](/images/aaq_file.png) and [a link](/aaqpath/), in aaq_config.json
+**[@aaqowner/aaq-package](https://example.com)** ![A picture](/images/aaq_file.png) and [a link](/aaqpath/), in aaq_config.json
 `);
   assert.deepStrictEqual(words, []);
+});
+
+test('a name needs its capital', () => {
+  assert.deepStrictEqual(flagged('Roger Beaty, on beaty. In October, or october.\n'), ['beaty', 'october']);
 });

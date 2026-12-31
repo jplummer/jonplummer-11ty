@@ -8,6 +8,7 @@ ogImage: /assets/images/og/v2/2023-09-08-gov-uk-recommends-not-using-alt-text-it
 ---
 \[name redacted\] writes:
 
+<!-- cspell:ignore Linkedin -->
 > UK Gov websites dropping support for alt text fields and giving odd advice about what screen reader users want is making the rounds on Linkedin [https://insidegovuk.blog.gov.uk/2023/08/10/making-it-easier-to-add-images-on-gov-uk/](https://insidegovuk.blog.gov.uk/2023/08/10/making-it-easier-to-add-images-on-gov-uk/)
 
 Naturally this has been met with many hot takes, including

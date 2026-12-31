@@ -1,10 +1,14 @@
 # Custom dictionary for spell checking
 # Add project-specific terms, names, and technical terms here
 # One word per line
+# Capitals count: "Beaty" does not cover "beaty". A lowercase word covers its capitalized
+# and all-caps forms, so list a word in lowercase only if lowercase is right somewhere.
 
 # Company/Product Names
 adsbdb
+claude
 DLNA
+invoca
 Netcam
 Adafruit
 ADPList
@@ -60,6 +64,7 @@ TCEA
 Velop
 Webflow
 WeMo
+Wemo
 Wemos
 Whitespectre
 Yippy
@@ -67,6 +72,12 @@ Zigbee
 
 # Technical Terms & Acronyms
 agentic
+apca
+ethernet
+oklch
+pageviews
+ratelimit
+saas
 sideproject
 APCA
 CIRCUITPY
@@ -113,6 +124,8 @@ storyboarding
 subrequest
 VPAT
 WCAG
+wcag
+Wifi
 wireflows
 wireframes
 WORFS
@@ -141,6 +154,7 @@ Ausiello
 Bain
 Bakhshi
 Baliga
+Beaty
 Belião
 ben
 Bermúdez
@@ -172,6 +186,7 @@ Divaret
 Dolphia
 Drobinin
 Drucker
+Dubois
 Elfman
 Elizaveta
 Enns
@@ -317,6 +332,7 @@ centricity
 coachable
 cosplaying
 crowdsource
+Dawg
 dayenu
 deadlift
 deadlifts
@@ -334,6 +350,7 @@ fingerstick
 fingersticks
 gapless
 geotechnical
+grey
 greyscale
 hackathon
 handwaving
@@ -359,6 +376,7 @@ negging
 offsites
 Omakase
 Omiyage
+omni
 Oooh
 operationalization
 partialize
@@ -391,6 +409,8 @@ stillgotit
 strat
 subgoals
 superhost
+timeframe
+tldr
 touchpoint
 touchpoints
 threeish
@@ -417,3 +437,4 @@ Evren
 innovatively
 integrous
 Lagier
+xmas

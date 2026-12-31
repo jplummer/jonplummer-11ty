@@ -77,7 +77,7 @@ Make experiments experiments again by:
   - How do we know if this is doing what it should?
     - We know what result it should produce – measure that
       - It’s doing well – are we happy with the quality?
-        - Yes – yahtzee
+        - Yes – Yahtzee
         - No – remedial “prepare for general availability”
       - It’s doing OK – iterate on the experiment
       - It’s not doing well

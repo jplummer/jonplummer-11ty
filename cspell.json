@@ -1,6 +1,7 @@
 {
   "version": "0.2",
   "language": "en",
+  "caseSensitive": true,
   "dictionaryDefinitions": [
     {
       "name": "custom-words",
@@ -25,13 +26,14 @@
     "/(?<=<[a-z][^<>]*\\s)(?!(?:alt|title|aria-label)=)[\\w:-]+=(?:\"[^\"]*\"|'[^']*')/gi",
     "/[\\w./-]+\\.(?:png|jpe?g|gif|svg|webp|avif|ico|pdf|mp4|webm|woff2?|md|njk|html?|css|js|json|ya?ml|txt|py|sh)\\b/gi",
     "/\\]\\([^\\)]+\\)/g",
+    "/@[\\w.-]+\\/[\\w.-]+/g",
     "/https?:\\/\\/[^\\s]+/g",
     "/www\\.[^\\s]+/g",
     "/\\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\\.[a-z]{2,}\\b/gi",
     "/#\\w+/g",
     "/{%[^%]+%}/g",
     "/{{[^}]+}}/g",
-    "/^\\s*(?:-\\s+)?[a-z]+:\\s*\\/[^\\n]+$/gm",
+    "/^\\s*(?:-\\s+)?[a-zA-Z]+:\\s*\\/[^\\n]+$/gm",
     "/^\\s*-\\s+\\/[^\\s]*$/gm",
     "/^[a-z]+:\\s*[^\\n]*\\/[^\\n]*\\.(png|jpg|jpeg|gif|svg|webp|pdf|mp4|webm|ogg)$/gmi",
     "/^slug:\\s*[^\\n]+$/gmi",
