@@ -203,6 +203,8 @@ Every portfolio is a list in `src/_data/portfolios.yaml`: `main` is `/portfolio/
 - **Curate `/portfolio/`:** reorder or trim `main`'s pieces. `main` takes only `intro` and `pieces`; the page's title and description are in `src/portfolio.njk`.
 
 - **New list:** add a key with `status`, `title`, `description`, optional `intro`, and `pieces` (`/portfolio/<slug>/` and `/sides/<slug>/` URLs). Start it as `status: draft` to see it under `pnpm run dev` only.
+- **Group it:** in any list but `main`, use `groups` in place of `pieces`. Each group has a `heading` and its own `pieces`. Use groups when a list holds two kinds of work, as `saas` does.
+- **Side projects:** a `/sides/` card in a portfolio is labeled "Side project" automatically. No other card has a label.
 - **Publish it:** set `status: live`. It stays hidden (`noindex`, out of the sitemap) unless it says `indexed: true`. Opportunity lists should always stay hidden.
 - **Retire it:** set `status: retired` the day the opportunity closes. The page stops building, and its URL 302s to `/portfolio/`. Keep the entry, so its pieces stay on record.
 - **Curating:** `/portfolio/all/` is a hidden index of every piece and the lists it's in.

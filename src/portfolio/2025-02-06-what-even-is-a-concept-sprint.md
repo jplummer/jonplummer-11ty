@@ -1,5 +1,5 @@
 ---
-title: What EVEN IS a Concept Sprint? (talk/readout)
+title: What EVEN IS a Concept Sprint?
 layout: layouts/portfolio_detail.njk
 date: "2025-02-06"
 tags: portfolio

@@ -23,7 +23,7 @@ const matter = require('gray-matter');
 
 const PORTFOLIOS_YAML_PATH = path.join(__dirname, '..', '..', 'src', '_data', 'portfolios.yaml');
 const STATUSES = ['draft', 'live', 'retired'];
-const FIELDS = ['status', 'indexed', 'title', 'description', 'intro', 'pieces'];
+const FIELDS = ['status', 'indexed', 'title', 'description', 'intro', 'pieces', 'groups'];
 const MAIN_ID = 'main';
 const MAIN_FIELDS = ['intro', 'pieces'];
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -33,6 +33,17 @@ const PIECE_URL_PATTERN = /^\/(?:portfolio|sides)\/[a-z0-9-]+\/$/;
 
 function listUrl(id) {
   return id === MAIN_ID ? '/portfolio/' : `/portfolio/${id}/`;
+}
+
+/** Every piece URL in a list, in display order, whether or not it has groups. */
+function listPieces(list) {
+  if (Array.isArray(list.groups)) return list.groups.flatMap((group) => (group && group.pieces) || []);
+  return list.pieces || [];
+}
+
+/** A list's groups for display. A list without groups is one group with no heading. */
+function listGroups(list) {
+  return list.groups || [{ pieces: listPieces(list) }];
 }
 
 /** Raw YAML as an object of lists (empty file → {}). */
@@ -109,8 +120,26 @@ function validatePortfolios(lists, known) {
       add(id, 'description must be 20–300 characters');
     }
     if (list.intro !== undefined && typeof list.intro !== 'string') add(id, 'intro must be text (markdown)');
-    problems.push(...validatePieces(id, list.pieces, known));
+    if (list.groups !== undefined) {
+      if (list.pieces !== undefined) add(id, 'use pieces or groups, not both');
+      problems.push(...validateGroups(id, list.groups));
+    }
+    problems.push(...validatePieces(id, listPieces(list), known));
   }
+  return problems;
+}
+
+/** Each group needs a heading and its own pieces; validatePieces checks the URLs. */
+function validateGroups(id, groups) {
+  if (!Array.isArray(groups) || groups.length === 0) {
+    return [{ id, message: 'groups must be a non-empty list' }];
+  }
+  const problems = [];
+  groups.forEach((group, i) => {
+    const { heading, pieces } = group || {};
+    if (typeof heading !== 'string' || !heading.trim()) problems.push({ id, message: `group ${i + 1} needs a heading` });
+    if (!Array.isArray(pieces) || pieces.length === 0) problems.push({ id, message: `group ${i + 1} needs pieces` });
+  });
   return problems;
 }
 
@@ -147,14 +176,15 @@ function portfolioPages(lists, runMode = process.env.ELEVENTY_RUN_MODE) {
       title: list.title,
       description: list.description,
       intro: list.intro || '',
-      pieces: list.pieces,
+      pieces: listPieces(list),
+      groups: listGroups(list),
     }));
 }
 
 /** The main list, rendered at /portfolio/ by src/portfolio.njk. */
 function mainList(lists) {
   const main = lists[MAIN_ID] || { pieces: [] };
-  return { id: MAIN_ID, url: listUrl(MAIN_ID), intro: main.intro || '', pieces: main.pieces || [] };
+  return { id: MAIN_ID, url: listUrl(MAIN_ID), intro: main.intro || '', pieces: listPieces(main), groups: listGroups(main) };
 }
 
 /** Retired lists, whose URLs redirect to /portfolio/. */
@@ -170,6 +200,7 @@ module.exports = {
   RESERVED_IDS,
   MAIN_ID,
   listUrl,
+  listPieces,
   loadPortfolios,
   knownPieceUrls,
   validatePortfolios,

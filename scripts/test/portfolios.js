@@ -18,6 +18,7 @@ const {
   validatePortfolios,
   portfolioPages,
   mainList,
+  listPieces,
   retiredUrls,
 } = require('../../eleventy/utils/portfolios');
 
@@ -41,6 +42,19 @@ function assertRules() {
   assert.match(problems({ main: { ...main, title: 'Main titles live in portfolio.njk' } }), /main takes only/);
   assert.match(problems({ main: { pieces: ['/portfolio/nope/'] } }), /doesn't match/);
   assert.match(validatePortfolios({ good: ok }, known).map((p) => p.message).join(' | '), /`main` list is required/);
+
+  const group = { heading: 'Product work', pieces: ['/portfolio/a-piece/'] };
+  const { pieces, ...unlisted } = ok;
+  const grouped = { ...unlisted, groups: [group, { heading: 'Side work', pieces: ['/sides/a-side/'] }] };
+  assert.strictEqual(problems({ good: grouped }), '');
+  assert.deepStrictEqual(listPieces(grouped), pieces);
+  assert.match(problems({ good: { ...grouped, pieces } }), /pieces or groups, not both/);
+  assert.match(problems({ good: { ...unlisted, groups: [{ pieces }] } }), /needs a heading/);
+  assert.match(problems({ good: { ...unlisted, groups: [group, group] } }), /listed twice/);
+  assert.match(problems({ good: { ...unlisted, groups: [] } }), /non-empty list/);
+  assert.match(problems({ main: { groups: [group] } }), /main takes only/);
+  assert.deepStrictEqual(portfolioPages({ main, good: ok }, 'build')[0].groups, [{ pieces }], 'a list without groups is one group with no heading');
+  assert.deepStrictEqual(portfolioPages({ main, grouped }, 'build')[0].pieces, pieces);
 
   const lists = { main, d: { ...ok, status: 'draft' }, l: ok, r: { ...ok, status: 'retired' } };
   assert.deepStrictEqual(portfolioPages(lists, 'build').map((p) => p.id), ['l'], 'main builds from src/portfolio.njk, not the list template');
@@ -83,8 +97,8 @@ runTest({
 
     const inSomeList = new Set(
       Object.values(lists)
-        .filter((list) => list && list.status !== 'retired' && Array.isArray(list.pieces))
-        .flatMap((list) => list.pieces)
+        .filter((list) => list && list.status !== 'retired')
+        .flatMap(listPieces)
     );
     const unlisted = [...known.keys()].filter((url) => url.startsWith('/portfolio/') && !inSomeList.has(url));
     if (unlisted.length) {

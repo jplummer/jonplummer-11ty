@@ -31,7 +31,7 @@ ogImage: /assets/images/og/v2/portfolio.png
             <td>{% if url in builtUrls or id == "main" %}<a href="{{ url }}">{{ url }}</a>{% else %}{{ url }}{% endif %}</td>
             <td>{{ "live" if id == "main" else list.status }}</td>
             <td>{{ "indexed" if (list.indexed or id == "main") else "hidden" }}</td>
-            <td>{{ list.pieces | length }}</td>
+            <td>{{ portfolioLists.piecesById[id] | length }}</td>
         </tr>
     {%- endfor %}
     </tbody>
@@ -49,7 +49,7 @@ ogImage: /assets/images/og/v2/portfolio.png
             <td>{{ "Side project" if "sideproject" in item.data.tags else "Portfolio piece" }}</td>
             <td>
             {%- set inLists = [] %}
-            {%- for id, list in portfolios %}{% if item.url in list.pieces %}{% set _ = inLists.push(id) %}{% endif %}{% endfor %}
+            {%- for id, list in portfolios %}{% if item.url in portfolioLists.piecesById[id] %}{% set _ = inLists.push(id) %}{% endif %}{% endfor %}
             {{- inLists | join(", ") if inLists | length else "–" -}}
             </td>
         </tr>

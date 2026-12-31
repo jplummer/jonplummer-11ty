@@ -34,7 +34,7 @@ This project includes a suite of validation tests covering content structure, HT
 
 _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see [The test manifest](#the-test-manifest)._
 
-**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-paging`, `portfolio-cover-crop`
+**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-paging`, `portfolio-cards`, `portfolio-cover-crop`
 
 **Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `placeholder-alt`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
@@ -88,7 +88,7 @@ Validates `src/_data/shortlinks.yaml` (slug alphabet, uniqueness, absolute https
 
 ### portfolios.js
 
-Validates `src/_data/portfolios.yaml`, the curated portfolio lists. A `main` list (`/portfolio/`) is required and takes only `intro` and `pieces`. Every other list needs a valid id (lowercase, hyphens; not `all`, which is the hidden index, and not any piece's slug), a `status` of `draft`, `live`, or `retired`, a title of 10–200 characters, and a description of 20–300, the same lengths `seo` checks on built pages. Every `pieces` URL must name a real portfolio piece or side project, read from source, and appear once per list. Fixture checks at the top guard the rules themselves, including that drafts build only outside production and that lists are hidden unless `indexed: true`. Reads source only, so it checks draft lists a production build never renders. Warns about pieces that are in no list. Spec: [portfolios from one list file](designs/specs/2026-11-08-two-portfolios-design.md).
+Validates `src/_data/portfolios.yaml`, the curated portfolio lists. A `main` list (`/portfolio/`) is required and takes only `intro` and `pieces`. Every other list needs a valid id (lowercase, hyphens; not `all`, which is the hidden index, and not any piece's slug), a `status` of `draft`, `live`, or `retired`, a title of 10–200 characters, and a description of 20–300, the same lengths `seo` checks on built pages. Every `pieces` URL must name a real portfolio piece or side project, read from source, and appear once per list. A list other than `main` can use `groups` in place of `pieces`; each group needs a heading and pieces. Fixture checks at the top guard the rules themselves, including that drafts build only outside production and that lists are hidden unless `indexed: true`. Reads source only, so it checks draft lists a production build never renders. Warns about pieces that are in no list. Spec: [portfolios from one list file](designs/specs/2026-11-08-two-portfolios-design.md).
 
 ### css.js
 
@@ -159,6 +159,10 @@ Checks that every built page tagged `page` shows its title exactly once. `base.n
 ### portfolio-paging.js
 
 Checks the previous and next links on every built portfolio piece. A piece in `main` pages through that list in card order, and the last one can lead to a side project. A piece that isn't in `main` has only a link back to `/portfolio/`. Added 2026-12-31, when the links had been following dates for three weeks after `main` stopped being in date order. Needs `_site/`.
+
+### portfolio-cards.js
+
+Checks the cards on every built portfolio list. Group headings and cards must appear in the order `portfolios.yaml` gives, and "Side project" must label the side projects and nothing else. Added 2026-12-31 with the headings on `/portfolio/saas/`. Needs `_site/`.
 
 ### og-images.js
 

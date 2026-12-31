@@ -1,15 +1,20 @@
-{#- purpose: a portfolio list's intro and card grid. Expects `list` with `intro` and `pieces`
-    (URLs, in display order). Used by /portfolio/ (src/portfolio.njk) and every list in
+{#- purpose: a portfolio list's intro and card grid. Expects `list` with `intro` and `groups`
+    (each an optional `heading` and `pieces`, URLs in display order). Used by /portfolio/ (src/portfolio.njk) and every list in
     src/_data/portfolios.yaml (src/portfolio-list.njk). -#}
 {%- if list.intro %}
 <div class="portfolio-list-intro">
 {{ list.intro | markdown | safe }}
 </div>
 {%- endif %}
+{%- for group in list.groups %}
+{%- if group.heading %}
+<h2>{{ group.heading | smartquotes | safe }}</h2>
+{%- endif %}
 <ul class="portfolio-grid">
-{% for post in collections.all | itemsByUrl(list.pieces) %}
+{% for post in collections.all | itemsByUrl(group.pieces) %}
     <li>
         {% include "components/portfolio_list_item.njk" %}
     </li>
 {% endfor %}
 </ul>
+{%- endfor %}

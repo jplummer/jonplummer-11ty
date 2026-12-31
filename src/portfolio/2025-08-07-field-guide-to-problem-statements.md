@@ -1,5 +1,5 @@
 ---
-title: Field guide to problem statements (talk)
+title: Field guide to problem statements
 layout: layouts/portfolio_detail.njk
 date: "2025-08-07"
 tags: portfolio

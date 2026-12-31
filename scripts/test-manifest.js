@@ -148,6 +148,8 @@ const TESTS = [
     name: 'Page titles', description: 'Every page shows its title exactly once', emoji: '🏷️' },
   { id: 'portfolio-paging', script: 'portfolio-paging.js', groups: ['fast', 'post'],
     name: 'Portfolio paging', description: 'Previous and next follow the order on /portfolio/', emoji: '↔️' },
+  { id: 'portfolio-cards', script: 'portfolio-cards.js', groups: ['fast', 'post'],
+    name: 'Portfolio cards', description: 'Group headings, card order, and side project labels', emoji: '🃏' },
   { id: 'portfolio-cover-crop', script: 'portfolio-cover-crop.js', groups: ['fast', 'post'],
     name: 'Portfolio cover crop', description: 'Grid coverPosition/coverZoom allowlist, CSS vars, Monotasker HTML', emoji: '📐' },
   { id: 'test-json-pipe', script: 'test-json-pipe.js', groups: ['unit'],

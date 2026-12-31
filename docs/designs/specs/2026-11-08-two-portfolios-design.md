@@ -79,14 +79,14 @@ So a visitor who opens a piece from `/portfolio/saas/` or an opportunity list an
 
 Each list's intro should say where the rest of the work is, and the main intro can point software readers to `/portfolio/saas/`, so wandering between them feels intended.
 
-## Card labels (not built)
+## Headings and the side project label (built 2026-12-31)
 
-Each card gets one quiet line naming what kind of piece it is, then where it happened: "Case study · Belkin," "Talk · Cayuse." Side project cards end with their status instead: "Side project · In development."
+A label answers one question: what kind of thing is this, if it isn't regular project work? The November plan put kind, organization, and status on every card. Jon dropped it because it mixed three ideas in one line, and because a label on every card marks nothing.
 
-- **Kind:** one of `Case study`, `Talk`, `Prototype`, or `Side project`, set as `kind` in front matter. Side projects get it from their tag. With the label, titles can drop "(talk)" and "(conference talk)."
-- **Where:** `org` in front matter (Belkin, Medtronic MiniMed, Cayuse, Invoca, and so on). Side projects have none.
-- **Checked:** the allowed `kind` values live beside `SIDE_STATUSES` in `scripts/utils/validation-utils.js`, and `test frontmatter` checks them.
-- **Left out on purpose:** domain labels ("Hardware") would read the same on almost every card in a portfolio built around one domain. Role labels ("Led the team") make claims that belong in the piece's text.
+- **Label:** a side project's card says "Side project" under its title, from the `sideproject` tag. No other card has a label. "Prototype" would only repeat titles that already say it.
+- **Headings:** half of `saas` is talks, which is sorting and not an exception, so that list has two groups: "Product work" and "How I work with teams." WGU's acceptance criteria sit in the second, since they were for developers and QA. Any list but `main` can use `groups`.
+- **Titles:** "(talk)" and its variants came out of six titles. The openings of those pieces say it.
+- **Left out:** organization and status. Status stays on the project's own page, which reverses the 2026-11-25 decision to mark unfinished work on the card.
 
 Cards show no year (decided 2026-11-08). Employment dates already have one owner, the job-search project's `employment-dates-canonical` file. A year on each card would add 35 more dates that must agree with it and with every resume, and many would be reconstructions. Where a piece needs a date, its text says so, and only where Jon is sure.
 
@@ -98,7 +98,7 @@ Pieces moved from `/YYYY/MM/DD/<slug>/` to `/portfolio/<slug>/`; see [move portf
 
 - **`portfolios`** (fast, pre-build, source only). A `main` list is required and takes only `intro` and `pieces`. Every other list's fields, status, and id are checked. Every piece URL must name a real piece or side project, appear once per list, and not collide with a list id; `all` is reserved. Warns about pieces in no list. Fixture checks guard the rules themselves, including that drafts build only outside `build` mode and that lists are hidden unless indexed.
 - **Unchanged and covering the pages:** `internal-links`, `seo` (titles, descriptions, sitemap duplicates, `noindex` pages kept out of the sitemap), `og-images`, and `html`.
-- **When labels land:** `frontmatter` checks `kind` and `org`.
+- **`portfolio-paging`** and **`portfolio-cards`** (fast, post-build) check the previous and next links, the headings, the card order, and the side project label.
 
 ## Rollout
 
@@ -106,10 +106,10 @@ Pieces moved from `/YYYY/MM/DD/<slug>/` to `/portfolio/<slug>/`; see [move portf
 2. Done (2026-11-09): the list file, the shared include, `/portfolio/` from `main`, the hidden index at `/portfolio/all/`, and retired redirects. `saas` is a draft seeded from the software work. Production output is unchanged apart from `/portfolio/all/`.
 3. Jon curates `main` and `saas` at his own pace, and sets `saas` live when its intro is written. No shortlink: the resume prints the full URL (Jon, 2026-11-24).
 4. Done (2026-12-31): piece previous/next follows the `main` order.
-5. Add `kind` and `org` to every piece and turn on the label line.
+5. Done (2026-12-31): headings on `saas`, and the side project label, in place of a label line on every card.
 
 ## Open questions
 
 - ~~Whether `/portfolio/saas/` is `indexed`.~~ Decided 2026-11-24: hidden, and the URL stays `/portfolio/saas/`. Hidden keeps search results on the position, and its pieces stay findable one by one either way.
-- The `kind` vocabulary. Four words are proposed; the talks and readouts may want finer distinctions.
+- ~~The `kind` vocabulary.~~ Settled 2026-12-31: "Side project" is the only label.
 - ~~Whether `/about/` links both portfolios or only the main one.~~ Decided 2026-11-24: no internal page links `/portfolio/saas/` for now.

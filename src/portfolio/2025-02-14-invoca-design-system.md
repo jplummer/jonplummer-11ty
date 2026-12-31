@@ -1,5 +1,5 @@
 ---
-title: The Invoca Design System, its new product owner, and expectations of you (talk)
+title: The Invoca Design System, its new product owner, and expectations of you
 layout: layouts/portfolio_detail.njk
 date: "2025-02-14T12:00:00-08:00"
 tags: portfolio
@@ -7,7 +7,7 @@ coverImage: 2025/02/invoca-design-system-page-1.png
 description: "Orienting the cross-functional team to a new method of design system governance."
 ogImage: /assets/images/og/v2/2025-02-14-invoca-design-system.png
 ---
-Nowadays this presentation would be similar, but emphasize changes to the design system and pattern library that were meant to improve its intelligibility to both humans and AI agents for AI-assisted coding and design purposes.
+This is a talk I gave to orient Invoca's cross-functional team to a new way of governing the design system. Nowadays this presentation would be similar, but emphasize changes to the design system and pattern library that were meant to improve its intelligibility to both humans and AI agents for AI-assisted coding and design purposes.
 
 <figure>
   <img src="/assets/images/2025/02/invoca-design-system-page-1.png" alt="IDS, the new UX PO, and expectations of you. Yes, you.">

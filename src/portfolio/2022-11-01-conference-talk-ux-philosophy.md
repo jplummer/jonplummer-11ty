@@ -1,5 +1,5 @@
 ---
-title: "Cayuse UX philosophy and overview (conference talk)"
+title: "Cayuse UX philosophy and overview"
 layout: layouts/portfolio_detail.njk
 date: "2022-11-01T12:00:00-08:00"
 tags: portfolio

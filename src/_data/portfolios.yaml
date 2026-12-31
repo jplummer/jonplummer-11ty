@@ -14,6 +14,9 @@
 #   title, description:  the page's <title>/<h1> and meta description.
 #   intro:    optional markdown above the grid.
 #   pieces:   /portfolio/<slug>/ and /sides/<slug>/ URLs, in display order.
+#             A side project's card is labeled "Side project."
+#   groups:   instead of pieces, a list of groups that each have a heading and
+#             pieces. Not for main.
 #
 # The hidden index at /portfolio/all/ shows every piece and the lists it's in.
 # `pnpm run test portfolios` checks this file.
@@ -44,30 +47,33 @@ saas:
   title: Portfolio – design leadership for SaaS
   description: Design leadership in enterprise software at Invoca, Cayuse, and Concentric Sky – discovery, prototyping, information architecture, design systems, and the teams behind them.
   intro: |
-    Software work from Invoca, Cayuse, and Concentric Sky. Below the newest work is how I coach product teams – critique for designers, problem statements for product managers, discovery interviews, and planning in trios – then talks and earlier work. For devices and the apps that run them, see [the main portfolio](/portfolio/).
-  pieces:
-    # Featured (2026-11-25): the top four. The agentic-products case study takes
-    # the SMS slot once it exists; the Invoca team piece or the Cayuse case study
-    # takes the Data Dictionary's.
-    - /portfolio/call-review-console/
-    - /portfolio/sms-concept-video/
-    - /portfolio/invoca-ia-vision/
-    - /portfolio/data-dictionary-prototype/
-    # Supporting, grouped by kind: prototype, methods, talks, Concentric Sky.
-    # The methods show changing how the product org works: critique for designers,
-    # problem statements for PMs, discovery, and trios (2026-11-25).
+    Software work from Invoca, Cayuse, and Concentric Sky. For devices and the apps that run them, see [the main portfolio](/portfolio/).
+  groups:
+    # The first four were the featured four (2026-11-25). The agentic-products case
+    # study takes the SMS slot once it exists; the Invoca team piece or the Cayuse
+    # case study takes the Data Dictionary's.
+    - heading: Product work
+      pieces:
+        - /portfolio/call-review-console/
+        - /portfolio/sms-concept-video/
+        - /portfolio/invoca-ia-vision/
+        - /portfolio/data-dictionary-prototype/
+        - /portfolio/coordinated-experience-prototype/
+        - /portfolio/super-service-blueprint/
+    # Changing how the product org works: critique for designers, problem statements
+    # for PMs, discovery, and trios (2026-11-25).
     # Cut 2026-11-18, still on /portfolio/all/: cayuse-quick-yearly-accomplishments-presentation,
     # conference-talk-ux-philosophy.
-    - /portfolio/coordinated-experience-prototype/
-    - /portfolio/what-even-is-a-concept-sprint/
-    - /portfolio/whither-critique/
-    - /portfolio/field-guide-to-problem-statements/
-    - /portfolio/discovery-interview-training/
-    - /portfolio/product-trio/
-    - /portfolio/super-service-blueprint/
-    - /portfolio/invoca-design-system/
-    - /portfolio/conference-talk-prioritizing-accessibility/
-    - /portfolio/wgu-acceptance-criteria-for-patterns/
+    - heading: How I work with teams
+      pieces:
+        - /portfolio/what-even-is-a-concept-sprint/
+        - /portfolio/whither-critique/
+        - /portfolio/field-guide-to-problem-statements/
+        - /portfolio/discovery-interview-training/
+        - /portfolio/product-trio/
+        - /portfolio/invoca-design-system/
+        - /portfolio/conference-talk-prioritizing-accessibility/
+        - /portfolio/wgu-acceptance-criteria-for-patterns/
 
 o9-solutions:
   # For 52 Limited's Head of Product Design search for o9 Solutions (2026-12-09).

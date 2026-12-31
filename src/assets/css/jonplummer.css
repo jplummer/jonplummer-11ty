@@ -1426,13 +1426,14 @@ p:is(.portfolio-item-description, .side-item-description) {
   margin: 0;
 }
 
-/* Portfolio has no status line between title and description; add that gap back */
+/* Most portfolio cards have no label between title and description; add that gap back */
 article.portfolio-item p.portfolio-item-description {
   margin-top: var(--spacing-xs);
 }
 
-/* Quiet uppercase status label: side-project card and detail page */
-p:is(.side-item-status, .side-status) {
+/* Quiet uppercase label: side-project status on its card and detail page, and
+   "Side project" on a portfolio card */
+p:is(.side-item-status, .side-status, .portfolio-item-label) {
   font-size: var(--font-size-quiet);
   font-weight: normal;
   line-height: var(--line-height-quiet);
