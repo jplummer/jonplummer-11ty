@@ -1,7 +1,7 @@
 ---
 title: Now – what I'm up to
 description: What Jon Plummer is up to now – looking for work, family, and a pile of side projects in various states of done. Updated regularly.
-date: "2026-10-02"
+date: "2026-12-30"
 layout: base.njk
 tags: page
 permalink: /now/
@@ -11,24 +11,25 @@ ogImage: /assets/images/og/v2/now.png
 
 ## Looking for work
 
-I was let go from Invoca at the beginning of June. In a way it's a relief to trade that job for the new job of finding the next job. So I'm looking for work, and pursuing a handful of design and development projects to keep my hand in (though I'd likely do them anyway). More on the professional version of me at [/about](/about/).
+I was let go from Invoca at the beginning of June. In a way it has been a relief to trade that job for the new job of finding the next job. So I'm looking for work, and pursuing a handful of design and development projects to keep my hand in (though I'd likely do them anyway). More on the professional version of me at [/about](/about/).
 
-The last stretch of my time at Invoca ran along the same line as those projects: AI-powered design tools against our existing design system, prototyping in code, bringing AI workflow agent ideas to the platform, theming React pages, and a set of [information](/portfolio/invoca-ia-vision/) and [data architecture](/portfolio/data-dictionary-prototype/) challenges that deserved attention as the product moved from technology-led to customer-centered. The tooling half of that was surfing the chaos, a posture I don't generally favor. The architecture half is the work I'd most like more of.
+The last stretch of my time at Invoca ran along the same line as some of those projects: AI-powered design tools against our existing design system, prototyping in code, bringing AI workflow agent ideas to the platform, theming React pages, and a set of [information](/portfolio/invoca-ia-vision/) and [data architecture](/portfolio/data-dictionary-prototype/) challenges that deserved attention as the product moved from technology-led to customer-centered. The tooling half of that was an example of "surfing the chaos," a posture I don't generally favor. The architecture half is what I found most rewarding.
 
 ## At home
 
-We finally moved into our new house about two-and-a-third years ago and are loving it. It's holding up to the weather perfectly, though there are improvements we'll need to make. It's a California design transplanted into Oregon, so a couple of exterior doors will need more rain protection, and when the humidity is high (much of the fall and winter) the garage needs more ventilation. A house is a boat that can't sink, full of projects, never completed.
+We finally moved into our new house about two-and-a-half years ago and are loving it. It's holding up to the weather perfectly, though there are improvements we'll need to make. It's a California design transplanted into Oregon, so a couple of exterior doors will need more rain protection, and when the humidity is high (much of the fall and winter) the garage needs more ventilation. A house is a boat that can't sink, full of projects, never completed.
 
-The girl (really, the young woman) is busy with dance and college, and is settling into an intensive year-long ballet training program in the Midwest. She has found the laundry, the grocery store, the bus, can get to and fro, and is (successfully) lobbying for a car. Adulting! This means we are probably successful parents.
+The girl (really, the young woman) is busy with dance and college, and is settling into an intensive year-long ballet training program in the Midwest. She has found the laundry, the grocery store, the bus, can get to and fro, and has successfully lobbied for a car. Adulting! This means we are probably successful parents.
 
-The lady is busy copy-editing and writing book reviews for the newspaper. It's an incredible amount of work. I don't know how she does it.
+The lady is busy copy-editing and writing book reviews for a newspaper. It's an incredible amount of work. I don't know how she does it.
 
 ## What I'm making, in the meantime
 
-About two-and-a-half years ago I picked up a new hobby: 3d printing. And a year-and-a-half ago I added AI-assisted software development to the list. With an agent like Claude Code the barrier to getting started with a variety of technologies is much lower, so ideas are much closer to becoming reality than before. And I've got plenty of ideas.
+About three years ago I picked up a new hobby: 3d printing. And two years ago I added AI-assisted software development to the list. With an agent like Claude Code the barrier to getting started with a variety of technologies is much lower, so ideas are much closer to becoming reality than before. And I've got plenty of ideas.
 
-Four of them have my attention right now:
+Five of them have my attention right now:
 
+- [Plane Window](/sides/plane-window/), a picture of the sky from our windows that names each plane and, when it can, says where it's from or where it's going. It's a web page for now, but I plan to put it on an e-ink display in a picture frame
 - [Pointer-AR](/sides/pointer-ar/), an iOS app that points at ISS, Hubble, Webb, celestial bodies, and the seven wonders of the world (which are all DOWN from most places on the earth, of course), coming to the App Store before long
 - the *physical* pointer that app is in service of: a stationary robot that points at the ISS all the time, no matter where it is. Parts for the first prototype are sitting on the bench, and it might become a printable kit where I supply the BOM, STL files, and instructions so a hobbyist can put their own together
 - [Parker](/sides/parker/), an IR time-of-flight sensor that lights up when I've pulled the car into the garage just far enough. It has a 3D-printed case now, and probably will become a printable kit as well
