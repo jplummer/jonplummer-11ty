@@ -107,9 +107,9 @@ Deploy has no `--skip-build` flag, and shouldn't get one: its inputs include the
 
 The deploy script performs these steps in order:
 
-1. **Regenerates changelog** from git history
+1. **Regenerates changelog** from git history, after stopping if `pnpm run dev` is running in this project. Both use `_site/`, and the dev server writes drafts and dev-only image URLs into it
 2. **Builds the site** via `pnpm run build` (which prints a line for every draft and every post held for a later day, so you can see what this deploy leaves out) — empties `_site/` except the optimized images in `_site/img/`, runs all source checks, generates OG images, runs Eleventy, then runs all output checks. rsync deletes on the server whatever `_site/` no longer has, so a moved or deleted page can't linger and ship. `pnpm run clean` empties `_site/` completely, images included, for an occasional full refresh
-3. **Deploys via rsync** - uses `--dry-run` flag when `--dry-run` option is used. Normal runs print only the result line; `--verbose` (or `--dry-run`) adds `--itemize-changes` and `--stats`, and a non-zero exit prints the full output regardless
+3. **Deploys via rsync** - first looks again for a running dev server, dev-server output in `_site/`, or a missing `_site/assets/`, and stops if it finds any (`scripts/utils/dev-server-guard.js`). Uses `--dry-run` flag when `--dry-run` option is used. Normal runs print only the result line; `--verbose` (or `--dry-run`) adds `--itemize-changes` and `--stats`, and a non-zero exit prints the full output regardless
 4. **Purges Cloudflare cache** for content-changed URLs only (SHA-256 diff vs local manifest; skipped if credentials unset; previewed on dry-run)
 5. **Submits IndexNow** notification for search engine indexing (content-hash diff vs local manifest, bounded by `sitemap.xml` so noindex pages like `/changelog/` aren't sent, plus pages that joined or left the sitemap, such as a deleted post; missing API key or nothing changed both print a message rather than staying silent) - computes and prints the URL list on `--dry-run` but does not submit or write state
 6. **Commits changelog** if it was updated, then **always pushes to remote** - skipped with `--dry-run`

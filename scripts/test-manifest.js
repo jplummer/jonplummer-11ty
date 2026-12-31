@@ -78,7 +78,7 @@ const TESTS = [
   { id: 'cloudflare-purge', script: 'cloudflare-purge.js', groups: ['unit'],
     name: 'Cloudflare Purge', description: 'Content-hash manifest diff → Cloudflare purge URL mapping', emoji: '☁️' },
   { id: 'deploy-guards', script: 'deploy-guards.js', groups: ['unit'],
-    name: 'Deploy Guards', description: 'deploy.js regression guards (rsync excludes, changelog, purge wiring, one shared hash walk)', emoji: '🛟' },
+    name: 'Deploy Guards', description: 'deploy.js regression guards (rsync excludes, changelog, purge wiring, one shared hash walk, dev server)', emoji: '🛟' },
   { id: 'deploy', script: 'deploy.js', groups: [], nonJson: true,
     name: 'Deploy', description: 'Deployment connectivity', emoji: '🚀' },
   // Not a build-output check: indexnow.js is a pure unit test of selection

@@ -104,6 +104,7 @@ function readFile(filePath) {
 }
 
 module.exports = {
+  isDevServerOutput,
   checkSiteDirectory,
   getChangedFilesSinceHead,
   getHtmlFiles,

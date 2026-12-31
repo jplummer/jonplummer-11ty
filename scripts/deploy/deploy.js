@@ -27,6 +27,7 @@ const { loadDotenvSilently } = require('../utils/env-utils');
 const { runWithSpinner } = require('../utils/spinner-utils');
 const { buildRsyncArgs } = require('../utils/deploy-rsync');
 const { formatRunFinishedLine } = require('../utils/run-timing');
+const { findDevServers, whyNotUploadable } = require('../utils/dev-server-guard');
 const {
   loadShortlinksFile,
 } = require('../utils/shortlinks');
@@ -297,6 +298,15 @@ async function purgeCloudflareAfterDeploy(siteDomain, dryRun, localPath, current
     console.log('');
   }
 
+  // The dev server writes to the same _site/ this uploads, so stop before
+  // touching anything. Checked again just before rsync.
+  const devServers = findDevServers(process.cwd());
+  if (devServers.length) {
+    console.error(`\n❌ "pnpm run dev" is running (process ${devServers.join(', ')}). Stop it, then deploy again.\n`);
+    console.log(formatRunFinishedLine('Deploy failed', startedAt));
+    process.exit(1);
+  }
+
   // Configuration
   const config = {
     host: 'your-domain.com',
@@ -362,6 +372,14 @@ async function purgeCloudflareAfterDeploy(siteDomain, dryRun, localPath, current
     execSync('pnpm run build', { stdio: 'inherit', shell: true });
   } catch {
     console.error('\n❌ 🏗️  Build failed. Aborting deployment.\n');
+    console.log(formatRunFinishedLine('Deploy failed', startedAt));
+    process.exit(1);
+  }
+
+  // The dev server may have started, or come and gone, since the build's checks
+  const problem = whyNotUploadable(config.localPath, process.cwd());
+  if (problem) {
+    console.error(`\n❌ Not deploying: ${problem}. Make sure "pnpm run dev" is stopped, then deploy again.\n`);
     console.log(formatRunFinishedLine('Deploy failed', startedAt));
     process.exit(1);
   }

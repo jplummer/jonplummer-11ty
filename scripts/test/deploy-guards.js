@@ -14,7 +14,9 @@ const path = require('path');
 const { buildRsyncArgs } = require('../utils/deploy-rsync');
 const { runWithSpinner } = require('../utils/spinner-utils');
 const { cleanSiteExceptImages } = require('../utils/clean-site');
+const { findDevServers, whyNotUploadable } = require('../utils/dev-server-guard');
 const os = require('os');
+const { spawn } = require('child_process');
 const { PassThrough } = require('stream');
 
 const DEPLOY_SCRIPT_PATH = path.join(__dirname, '..', 'deploy', 'deploy.js');
@@ -74,6 +76,89 @@ test('build.js cleans _site before its first test or build step', () => {
     call !== -1 && firstRun !== -1 && call <= firstRun,
     'scripts/build/build.js must call cleanSiteExceptImages() before its first test or build step'
   );
+});
+
+/**
+ * `pnpm run dev` writes drafts and dev-only image URLs into the _site/ that
+ * deploy uploads. deploy.js refuses to start while it runs, and looks again
+ * just before rsync. These run a stand-in for the dev server: a node process
+ * with Eleventy's command line, in a scratch project folder.
+ */
+function makeProject(t) {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'jp11ty-dev-')));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const siteDir = path.join(root, '_site');
+  fs.mkdirSync(path.join(siteDir, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(siteDir, 'index.html'), '<img src="/img/a.webp" alt="">');
+  return { root, siteDir };
+}
+
+async function startFakeEleventy(t, root, args) {
+  const script = path.join(root, 'eleventy.js');
+  fs.writeFileSync(script, 'console.log("up"); setInterval(() => {}, 1000);');
+  const child = spawn(process.execPath, [script, ...args], { cwd: root, stdio: ['ignore', 'pipe', 'inherit'] });
+  t.after(() => child.kill());
+  await new Promise((resolve, reject) => {
+    child.stdout.once('data', resolve);
+    child.once('error', reject);
+  });
+  return child.pid;
+}
+
+test("findDevServers finds this project's dev server", async (t) => {
+  const { root } = makeProject(t);
+  const pid = await startFakeEleventy(t, root, ['--serve', '--watch', '--quiet']);
+  assert.deepStrictEqual(findDevServers(root), [pid]);
+});
+
+test("findDevServers ignores another project's dev server", async (t) => {
+  const mine = makeProject(t);
+  const other = makeProject(t);
+  await startFakeEleventy(t, other.root, ['--serve']);
+  assert.deepStrictEqual(findDevServers(mine.root), []);
+});
+
+test('findDevServers ignores a plain Eleventy build', async (t) => {
+  const { root } = makeProject(t);
+  await startFakeEleventy(t, root, ['--quiet']);
+  assert.deepStrictEqual(findDevServers(root), []);
+});
+
+test('whyNotUploadable passes a production build', (t) => {
+  const { root, siteDir } = makeProject(t);
+  assert.strictEqual(whyNotUploadable(siteDir, root), null);
+});
+
+test('whyNotUploadable refuses pages the dev server wrote', (t) => {
+  const { root, siteDir } = makeProject(t);
+  fs.writeFileSync(path.join(siteDir, 'index.html'), '<img src="/.11ty/image/?src=a.png" alt="">');
+  assert.match(whyNotUploadable(siteDir, root), /dev-server output/);
+});
+
+test('whyNotUploadable refuses a _site/ without assets/', (t) => {
+  const { root, siteDir } = makeProject(t);
+  fs.rmSync(path.join(siteDir, 'assets'), { recursive: true });
+  assert.match(whyNotUploadable(siteDir, root), /assets\/ is missing/);
+});
+
+test('whyNotUploadable refuses while the dev server is running', async (t) => {
+  const { root, siteDir } = makeProject(t);
+  const pid = await startFakeEleventy(t, root, ['--serve']);
+  assert.match(whyNotUploadable(siteDir, root), new RegExp(`dev.*running.*${pid}`));
+});
+
+test('deploy.js checks for the dev server first, and again between the build and rsync', () => {
+  const source = readDeploySource();
+  const steps = [
+    'findDevServers(process.cwd())',
+    "'scripts/content/generate-changelog.js'",
+    "execSync('pnpm run build'",
+    'whyNotUploadable(config.localPath, process.cwd())',
+    'await deploy(config',
+  ];
+  const positions = steps.map((step) => source.indexOf(step));
+  assert.ok(!positions.includes(-1), `deploy.js is missing a step: ${steps[positions.indexOf(-1)]}`);
+  assert.deepStrictEqual(positions, [...positions].sort((a, b) => a - b), 'deploy.js runs these steps out of order');
 });
 
 /**
