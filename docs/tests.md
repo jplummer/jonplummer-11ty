@@ -297,7 +297,7 @@ Tests `checkSiteDirectory()` in `scripts/utils/test-helpers.js`, which the check
 
 ### spell-scope.js
 
-Tests what `cspell.json` checks in markdown, by running cspell on made-up pages with a nonsense word in each spot. Text a reader sees or hears is checked: prose, front matter titles and descriptions, image alt text, and the `alt`, `title`, and `aria-label` HTML attributes. Other attributes, paths, and filenames aren't. The text of a markdown link is still skipped. Added 2026-12-31, when `id` and `src` values were being flagged while titles, descriptions, and alt text were skipped.
+Tests what `cspell.json` checks in markdown, by running cspell on made-up pages with a nonsense word in each spot. Text a reader sees or hears is checked: prose, link text, front matter titles and descriptions, image alt text, and the `alt`, `title`, and `aria-label` HTML attributes. Other attributes, paths, and filenames aren't. Added 2026-12-31, when `id` and `src` values were being flagged while titles, descriptions, alt text, and link text were skipped.
 
 ### noteplan-import.js
 

@@ -24,7 +24,6 @@
   "ignoreRegExpList": [
     "/(?<=<[a-z][^<>]*\\s)(?!(?:alt|title|aria-label)=)[\\w:-]+=(?:\"[^\"]*\"|'[^']*')/gi",
     "/[\\w./-]+\\.(?:png|jpe?g|gif|svg|webp|avif|ico|pdf|mp4|webm|woff2?|md|njk|html?|css|js|json|ya?ml|txt|py|sh)\\b/gi",
-    "/(?<!!)\\[([^\\]]+)\\]\\([^\\)]+\\)/g",
     "/\\]\\([^\\)]+\\)/g",
     "/https?:\\/\\/[^\\s]+/g",
     "/www\\.[^\\s]+/g",

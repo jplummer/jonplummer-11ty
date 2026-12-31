@@ -2,7 +2,7 @@
 
 /**
  * Unit tests for what cspell.json checks. Text a reader sees or hears is
- * checked: prose, front matter titles and descriptions, image alt text.
+ * checked: prose, link text, front matter titles and descriptions, image alt text.
  * Text only a machine reads isn't: ids, classes, paths, and filenames.
  */
 
@@ -30,13 +30,13 @@ title: "Aaqtitle"
 description: 'Aaqdescription'
 computedTitle: Aaqcomputed
 ---
-Aaqprose and ![Aaqalt](/a.png)
+Aaqprose, ![Aaqalt](/a.png), and [Aaqlinktext](/a/)
 
 <img src="/a.png" alt="Aaqhtmlalt">
 <a href="/a/" title="Aaqhtmltitle">link</a> <button aria-label="Aaqlabel">x</button>
 `);
   assert.deepStrictEqual(words, [
-    'Aaqalt', 'Aaqcomputed', 'Aaqdescription', 'Aaqhtmlalt', 'Aaqhtmltitle', 'Aaqlabel', 'Aaqprose', 'Aaqtitle',
+    'Aaqalt', 'Aaqcomputed', 'Aaqdescription', 'Aaqhtmlalt', 'Aaqhtmltitle', 'Aaqlabel', 'Aaqlinktext', 'Aaqprose', 'Aaqtitle',
   ]);
 });
 

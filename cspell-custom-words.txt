@@ -3,6 +3,7 @@
 # One word per line
 
 # Company/Product Names
+adsbdb
 DLNA
 Netcam
 Adafruit
@@ -46,6 +47,7 @@ Netgear
 NOAA
 Nominatim
 Obie
+Parsedown
 Phyn
 prvt
 Qualtrics
@@ -138,15 +140,19 @@ Arnstein
 Ausiello
 Bain
 Bakhshi
+Baliga
 Belião
 ben
 Bermúdez
+Bondy
 Bouabdallah
+Bren
 Brummer
 Bryanne
 Bunyi
 Burwell
 Cagan
+Caitlyn
 Catalini
 Chaman
 Chauveau
@@ -166,11 +172,13 @@ Divaret
 Dolphia
 Drobinin
 Drucker
+Elfman
 Elizaveta
 Enns
 erindouglass
 Fabrizia
 Fior
+Fister
 Flesch
 Fogg
 Fornaio
@@ -203,6 +211,7 @@ Jalkut
 jamiem
 Jenson
 Joost
+jplummer
 juliangautier
 Kaelig
 Karolina
@@ -223,9 +232,11 @@ Marchin
 Marcin
 Marcotte
 Marcut
+Markovich
 Matheus
 Merholz
 Meyvis
+Miki
 Millhouse
 Mitev
 Mollick
@@ -244,6 +255,8 @@ Oluwatosin
 Osmani
 Panagiotidi
 Pandya
+Pantiskas
+Petek
 Pidkuiko
 Pitre
 Polonski
@@ -274,12 +287,14 @@ Tamkin
 Tane
 Temkin
 Tempkin
+Torrey
 Tressie
 Ullman
 Usborne
 Vadim
 Valk
 Vanbrabant
+Vivek
 Voss
 Wanczyk
 Wichary
