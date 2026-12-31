@@ -149,6 +149,8 @@ Nick Burwell, Vice President of Architecture, Invoca
 
 Thorben Neu, Founder, Ritual Creative; worked with me at Belkin, Linksys, and Wemo
 
+Each name sits on the last line of its quote, after an en dash, the way `/wisdom/` credits quotes (Jon, 2026-12-31).
+
 There are more on [/about](/about/#recommendations).
 
 **Start with an email**

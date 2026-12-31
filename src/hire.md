@@ -115,16 +115,17 @@ I did that at Medtronic MiniMed, then at Belkin, Linksys, and Wemo. Since then I
 <section>
 
 > What sets Jon apart is his willingness to get hands dirty.
+> – Danny Peck, Principal Software Engineer, Invoca
 
-Danny Peck, Principal Software Engineer, Invoca
+<!-- -->
 
 > He's a steady leader who stays even-keeled when things get tense, and genuinely cares about the people he leads and the customer experience.
+> – Nick Burwell, Vice President of Architecture, Invoca
 
-Nick Burwell, Vice President of Architecture, Invoca
+<!-- -->
 
 > Jon is an effective advocate for the end user and solving their challenges famously well for the benefit of brand and business alike.
-
-Thorben Neu, Founder, Ritual Creative; worked with me at Belkin, Linksys, and Wemo
+> – Thorben Neu, Founder, Ritual Creative; worked with me at Belkin, Linksys, and Wemo
 
 There are more on [/about](/about/#recommendations).
 
