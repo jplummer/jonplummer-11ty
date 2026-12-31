@@ -7,6 +7,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Fix accessibility in the Usage-Chan and Book Map demos, and audit demos by default
 - Usage-Chan: say plainly how the simulator's screens relate to the device's code
 - Fail the build when a deployed file isn't world-readable
+- Plane Window: say what the page shows when it has no route
 
 ## 2026-12-29
 
