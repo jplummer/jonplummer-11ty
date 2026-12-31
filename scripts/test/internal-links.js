@@ -40,6 +40,12 @@ function checkAnchor(href, htmlContent) {
   return checkAnchorLink(htmlContent, anchorId);
 }
 
+// Check an anchor on another page. A folder link resolves to the folder itself.
+function anchorOnPage(targetPath, anchorId) {
+  const page = fs.statSync(targetPath).isDirectory() ? path.join(targetPath, 'index.html') : targetPath;
+  return fs.existsSync(page) && checkAnchorLink(readFile(page), anchorId);
+}
+
 // Main validation function
 async function validate(result) {
   const siteRoot = './_site';
@@ -91,11 +97,18 @@ async function validate(result) {
     switch (type) {
       case 'internal-absolute':
       case 'internal-relative':
-        const internalCheck = checkInternalLink(href, link.basePath, siteRoot);
+        const [linkPath, anchorId] = href.split('#');
+        const internalCheck = checkInternalLink(linkPath, link.basePath, siteRoot);
         if (!internalCheck.exists) {
           addIssue(fileObj, {
             type: 'internal-link-broken',
             message: `Internal link not found: ${href}`,
+            line: line
+          });
+        } else if (anchorId && !anchorOnPage(internalCheck.actualPath, anchorId)) {
+          addIssue(fileObj, {
+            type: 'anchor-link-broken',
+            message: `Anchor link not found: ${href}`,
             line: line
           });
         }

@@ -1038,6 +1038,62 @@ dl.portfolio-summary {
   }
 }
 
+/* /hire/: strip of square pictures under the title, one wide picture per
+   result, and three big numbers. The image transform wraps most pictures in
+   <picture>, so these select img at any depth. */
+.hire-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gutter);
+  width: 100%;
+  margin-block-end: var(--spacing-xs);
+
+  & img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+  }
+
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+:is(#new, #shipped, #inhouse) figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+/* A drawing on white: show all of it */
+#inhouse figure img {
+  object-fit: contain;
+  background: white;
+}
+
+.hire-numbers {
+  display: grid;
+  gap: var(--gutter);
+  margin-block: var(--paragraph-spacing);
+
+  & dt {
+    font: var(--font-weight-semibold) 3.5rem/1 var(--font-family-display);
+  }
+
+  & dd {
+    margin: 0;
+  }
+
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* Portfolio Detail Styles */
 article.portfolio-detail {
   & header {

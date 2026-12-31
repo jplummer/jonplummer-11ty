@@ -63,3 +63,17 @@ test('a missing _site/ says to build', (t) => {
   assert.match(result.stdout, /not found/);
   assert.match(result.stdout, /pnpm run build/);
 });
+
+// These two are about internal-links.js itself, and live here because runOn() does.
+const ABOUT = { 'about/index.html': '<h2 id="recommendations">Recommendations</h2>' };
+
+test('internal-links accepts a link to an anchor on another page', (t) => {
+  const result = runOn(t, { ...ABOUT, 'index.html': '<a href="/about/#recommendations">More</a>' });
+  assert.strictEqual(result.status, 0, result.stdout + result.stderr);
+});
+
+test('internal-links reports an anchor the other page does not have', (t) => {
+  const result = runOn(t, { ...ABOUT, 'index.html': '<a href="/about/#recomendations">More</a>' });
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stdout, /Anchor link not found: \/about\/#recomendations/);
+});

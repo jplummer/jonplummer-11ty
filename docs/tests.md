@@ -132,7 +132,7 @@ Validates HTML files for structural correctness, syntax errors, and deprecated e
 
 ### internal-links.js
 
-Validates that all internal links point to existing pages or anchors. Checks file links and anchor links (`#id`). Skips external/email/phone links.
+Validates that all internal links point to existing pages or anchors. Checks file links and anchor links, on the same page (`#id`) or another (`/about/#id`). Skips external/email/phone links.
 
 ### trailing-slash-links.js
 
@@ -293,7 +293,7 @@ It guards four faults fixed on 2026-11-10. `add` rewrote the whole file, which d
 
 ### site-directory.js
 
-Tests `checkSiteDirectory()` in `scripts/utils/test-helpers.js`, which the checks that read `_site/` run first. They stop with one line when `_site/` is missing, or when a page has an image pointing at `/.11ty/image/`, which only `pnpm run dev` writes. The dev server copies no assets either, so without this the checks list hundreds of broken links that a production build doesn't have. A page that only mentions the URL in its text or code doesn't count. Runs `internal-links.js` on scratch folders, never the real `_site/`.
+Tests `checkSiteDirectory()` in `scripts/utils/test-helpers.js`, which the checks that read `_site/` run first. They stop with one line when `_site/` is missing, or when a page has an image pointing at `/.11ty/image/`, which only `pnpm run dev` writes. The dev server copies no assets either, so without this the checks list hundreds of broken links that a production build doesn't have. A page that only mentions the URL in its text or code doesn't count. Runs `internal-links.js` on scratch folders, never the real `_site/`, and also covers that check's links to anchors on other pages.
 
 ### noteplan-import.js
 

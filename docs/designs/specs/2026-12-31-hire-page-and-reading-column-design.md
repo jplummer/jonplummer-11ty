@@ -1,6 +1,6 @@
 # /hire/ as a run of articles, and the reading column
 
-Status: approved by Jon 2026-12-31, not built yet. It covers items 1 and 7 of [ideas.md](../../ideas.md): making `/hire/` more visual, and the reading column decided 2026-11-08.
+Status: approved by Jon and built 2026-12-31. It covers two entries from [ideas.md](../../ideas.md): making `/hire/` more visual, and the reading column decided 2026-11-08.
 
 ## Why
 

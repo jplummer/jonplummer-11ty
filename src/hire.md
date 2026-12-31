@@ -2,83 +2,142 @@
 title: Hire me
 computedTitle: Hire Jon Plummer – product design and UX leader
 description: "Concept sprints, discovery, design research, prototyping, advising, and fractional design leadership from Jon Plummer, plus the full-time role he's looking for."
-date: "2026-11-19"
+date: "2026-12-31"
 layout: base.njk
+ownArticles: true
 tags: page
 permalink: /hire/
 ogImage: /assets/images/og/v2/hire.png
 ---
-I work with companies that make hardware and software together, software teams building AI into their products, and the product development firms that design for both. At Belkin, my in-home studies of [router setup](/portfolio/belkin-router-out-of-box/) drove changes that cut router support calls by roughly 70% across the G and N generations, and at Invoca the first concept sprint I ran produced the concept that shipped as the AI Messaging Agent. I'm also looking for a full-time role, and the last section covers that.
+<article>
+<header>
+<h1>Hire me</h1>
+<div class="hire-strip">
+<img src="/assets/images/2016/03/router-setup-start-here-card.jpg" alt="">
+<img src="/assets/images/2022/12/devices_withhand.png" alt="">
+<img src="/assets/images/2022/12/SET_127.png" alt="" style="object-position: 50% 59%">
+<img src="/assets/images/2026/12/hire-pump.png" alt="">
+</div>
+</header>
+<section>
 
-Each engagement has a price we agree on before work starts: a fixed fee for projects, a monthly fee for advising and fractional leadership. If the scope changes, we agree on the new price before I do the extra work. These are starting prices; the final number depends on how many people, customers, and weeks are involved.
+I lead design where a device and its software have to work as one. I work with companies that make hardware and software together, software teams building AI into their products, and the product development firms that design for both.
 
-<table>
-<thead>
-<tr><td></td><th scope="col">Engagement</th><th scope="col">What you get</th><th scope="col">How long</th><th scope="col">Starts at</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row" rowspan="2">Looking for direction on a new product</th><td>Concept sprint</td><td>A concept customers have tried, with a rough cost and timeline</td><td>A week of prep, then an in-person week</td><td>$12,000</td></tr>
-<tr><td>Discovery study</td><td>Which problems to solve first, and for whom</td><td>Four or five weeks</td><td>$7,500</td></tr>
-<tr><th scope="row" rowspan="2">Customers struggling with something shipped</th><td>Design research</td><td>What to change and why</td><td>Set by the study</td><td>$6,000</td></tr>
-<tr><td>Design and prototyping</td><td>One flow, prototyped for customers to try and engineers to build from</td><td>About a week per flow</td><td>$7,000</td></tr>
-<tr><th scope="row" rowspan="3">Bringing design in-house</th><td>Advising</td><td>Reviews, critiques, and roadmap input</td><td>About four hours a week, a quarter at a time</td><td>$3,000 a month</td></tr>
-<tr><td>Fractional head of design</td><td>A part-time leader for your design team</td><td>One or two days a week, a quarter at a time</td><td>$8,000 a month</td></tr>
-<tr><td>Discovery interview training</td><td>Your own people running discovery</td><td>Four sessions</td><td>$5,000</td></tr>
-</tbody>
-</table>
+I'm looking for a [full-time role](#leader) as Director of Product Design, or better, and I take on projects and part-time leadership while I look.
 
-## Looking for direction on a new product
+</section>
+</article>
 
-What helps is a concept sprint or a discovery study, followed by benefit and concept generation.
+<article id="new">
+<header><h1>Looking for direction on a new product?</h1></header>
+<section>
 
-### Concept sprint
+## A one-week concept sprint became a shipped AI agent
 
-A blended team of product, design, engineering, and anyone else who knows the problem goes from a broad opportunity to one concept that customers have tried and executives have heard pitched, with a rough cost and timeline. In a prep week I work with your staff to plan it and line up customer sessions, then I facilitate the in-person week and help the team write up where they landed. [The Concept Sprint](/2026/05/04/concept-sprint/) shows how the week runs.
+![A whiteboard covered in sketches and sticky notes](/assets/images/2026/12/hire-sprint-wall.jpg)
+*Planning the demo we showed to customers*
 
-### Discovery study
+Invoca had discussed an AI-powered SMS agent for months without settling what it should do. Five of the six customers in the sprint asked if it was shipping already. It shipped as the AI Messaging Agent. [See the sprint](/portfolio/what-even-is-a-concept-sprint/)
 
-I go where your customers do the work and interview eight to 10 of them there, across two or three types, plus the people who sell, support, and build the product, to find which problems are worth solving, who has them, and which benefit to go after first. You get a short report, customer profiles, and a readout with your team.
+<dl class="portfolio-summary">
+<div><dt>Concept sprint</dt><dd>Your product, design, and engineering people go from a broad opportunity to one concept that customers have tried and executives have heard pitched. A week of prep, then an in-person week.</dd></div>
+<div><dt>Discovery study</dt><dd>I interview eight to 10 of your customers where they do the work, plus the people who sell, support, and build the product. You learn which problems to solve first, and for whom. Four or five weeks.</dd></div>
+</dl>
 
-## Customers struggling with something you've shipped
+</section>
+<footer><p class="posted-on">Invoca</p></footer>
+</article>
 
-What helps is design research, then experience goals, prototyping, and testing.
+<article id="shipped">
+<header><h1>Customers struggling with something you’ve shipped?</h1></header>
+<section>
 
-### Design research
+## Router support calls fell about 70% after we redesigned setup
 
-I run usability tests, concept tests that compare possible solutions, and studies of how people use what you've shipped, watching them where they use it whenever I can, then tell your team what to change and why. Research runs through every engagement here; this one is for when it's the whole job.
+![Three opened router boxes side by side](/assets/images/2016/03/router-setup-competitive-packouts.jpg)
+*Comparing how routers came out of the box*
 
-### Design and prototyping
+In-home studies showed people losing instructions, mixing up cables, and getting stuck. We designed the box, the printed guide, and the software as one process, and attached each instruction to the part it describes. [See the router work](/portfolio/belkin-router-out-of-box/)
 
-I take one flow end to end – setup, alerts, onboarding, wherever people get stuck – and prototype it so customers can try it and engineers can build from it. I've done this where software meets hardware on [Wemo](/portfolio/wemo-smart-home-accessories-and-app/), [Linksys](/portfolio/linksys-app-revitalization/), and [Velop](/portfolio/velop-whole-home-wifi-system/), and lately with AI tools ([coordinated experience](/portfolio/coordinated-experience-prototype/), [enhanced data dictionary](/portfolio/data-dictionary-prototype/)). At Medtronic MiniMed, long before anyone called them digital twins, we built HTML and JavaScript prototypes of [insulin pump](/portfolio/minimed-next-gen-pump-interface/) and glucose monitor interfaces and tested menu configurations, scroll behavior, and navigation modes with them, on products held to FDA design controls.
+<dl class="portfolio-summary">
+<div><dt>Design research</dt><dd>I run usability tests, concept tests, and studies of how people use what you’ve shipped, then tell your team what to change and why. Length set by the study.</dd></div>
+<div><dt>Design and prototyping</dt><dd>I take one flow end to end – setup, alerts, onboarding, wherever people get stuck – and prototype it so customers can try it and engineers can build from it. About a week per flow.</dd></div>
+</dl>
 
-## Bringing design in-house
+</section>
+<footer><p class="posted-on">Belkin</p></footer>
+</article>
 
-What helps is advising or fractional leadership, diagnosis, and skills training, such as discovery interviews.
+<article id="inhouse">
+<header><h1>Bringing customer research in-house?</h1></header>
+<section>
 
-### Advising
+## Three sessions got a product team talking to customers
 
-If your team has designers and no design leader, I can review work, run critiques, and help with roadmap decisions for about four hours a week, a quarter at a time. The [product trio framework](/portfolio/product-trio/) I wrote to get product, design, and engineering planning together is the kind of change advising can start.
+![A line drawing of a face in profile, labeled say, think, feel, and do](/assets/images/2026/12/hire-say-think-feel-do.png)
+*From the training: what people say, think, feel, and do*
 
-### Fractional head of design
+At Cayuse I trained product managers, tech leads, and designers to run discovery interviews, with homework to interview at least one customer. Customer contact went up across the team. [See the training](/2026/10/28/teaching-a-product-team-to-do-discovery/)
 
-For one or two days a week I lead your design team: I set direction, review work before it ships, manage and coach the designers, and help you hire, including the full-time leader who takes over from me. Since Belkin I've led teams of up to six at Concentric Sky, Cayuse, and Invoca, and made design critique a standing practice on each. It's also a low-risk way to find out whether I'm the full-time leader you're looking for.
+<dl class="portfolio-summary">
+<div><dt>Discovery interview training</dt><dd>I teach your product managers and designers to run discovery themselves, from the research question to findings that can change the plan. Four sessions.</dd></div>
+</dl>
 
-### Discovery interview training
+</section>
+<footer><p class="posted-on">Cayuse</p></footer>
+</article>
 
-I teach your product managers and designers to run discovery themselves, starting with the research question and ending with where the findings go so they can change the plan. At Cayuse, three sessions with homework to interview at least one customer raised customer contact across the team. [Teaching a product team to do discovery](/2026/10/28/teaching-a-product-team-to-do-discovery/) tells the story.
+<article id="leader">
+<header><h1>Need a design leader?</h1></header>
+<section>
 
-## How an engagement works
+## I've led design for insulin pumps, routers, and smart-home devices
 
-We talk until I understand the work well enough to scope it; sometimes that's one call, sometimes a few and a look at the product. Then I send a proposal with the scope, what's out of scope, the price, and the dates. Payments come in installments tied to milestones in the proposal, and the work is yours once it's paid for. Travel away from Eugene is billed on top: airfare and lodging at cost plus the federal per diem, or IRS mileage plus driving time if I drive. If I take a full-time job partway through, I'll finish the work I agreed to do.
+<dl class="hire-numbers">
+<div><dt>22+</dt><dd>years leading design teams</dd></div>
+<div><dt>18</dt><dd>patent families, US and European filings</dd></div>
+<div><dt>25+</dt><dd>person org I led at Belkin: UX, industrial design, and mechanical engineering</dd></div>
+</dl>
 
-## Or hire me full-time
+I did that at Medtronic MiniMed, then at Belkin, Linksys, and Wemo. Since then I've led teams at Concentric Sky, Cayuse, and Invoca, and made design critique a standing practice on each. [My resume](https://misc.jonplummer.com/Jon-Plummer-resume.pdf) and [/about](/about/) have the details.
 
-If you need a design leader every day, I'm looking for a Director of Product Design role, or better, at a connected devices company that's close to its customers (or trying to get closer). Device companies need the hardware, the app, and the service to work as one product, often where a light or a sound has to do a screen's job. I've led the design teams that did that for insulin pumps and glucose monitors at Medtronic MiniMed and for routers and smart-home devices at Belkin, Linksys, and Wemo, where I led a 25+ person org across industrial design, UX, and mechanical engineering. Next I'd welcome doing it for devices in homes, factories, fields, and hospitals: consumer electronics, industrial equipment, robots, and medical devices.
+<dl class="portfolio-summary">
+<div><dt>Advising</dt><dd>If your team has designers and no design leader, I review work, run critiques, and help with roadmap decisions. About four hours a week, a quarter at a time.</dd></div>
+<div><dt>Fractional head of design</dt><dd>I lead your design team: I set direction, review work before it ships, coach the designers, and help you hire the full-time leader who takes over from me. One or two days a week, a quarter at a time.</dd></div>
+<div><dt>Full-time</dt><dd>I’m looking for a Director of Product Design role, or better, at a connected devices company that’s close to its customers (or trying to get closer). Remote, nearby, or hybrid from Eugene, Oregon.</dd></div>
+</dl>
 
-With AI tools, anyone on a product team can build fast and still miss the problem. I keep teams focused on what customers need by getting everyone close to customers where they use the product, trying ideas as working prototypes, and letting what customers do decide what gets built. I wrote more about this in [Designers who ship](/2026/06/03/designers-who-ship/).
+</section>
+</article>
 
-I'm in Eugene, Oregon, and can work remotely, nearby, or hybrid with occasional office days in Corvallis, Salem, or Portland, and I'm glad to travel. [My resume](https://misc.jonplummer.com/Jon-Plummer-resume.pdf) and [/about](/about/) have the details.
+<article>
+<header><h1>What it’s like to work with me</h1></header>
+<section>
 
-## Start with an email
+> What sets Jon apart is his willingness to get hands dirty.
 
-Write to [jon@jonplummer.com](mailto:jon@jonplummer.com?subject=Working%20together) with a line or two about the problem or the role, or find me on [LinkedIn](https://www.linkedin.com/in/jplummer/).
+Danny Peck, Principal Software Engineer, Invoca
+
+> He's a steady leader who stays even-keeled when things get tense, and genuinely cares about the people he leads and the customer experience.
+
+Nick Burwell, Vice President of Architecture, Invoca
+
+> Jon is an effective advocate for the end user and solving their challenges famously well for the benefit of brand and business alike.
+
+Thorben Neu, Founder, Ritual Creative; worked with me at Belkin, Linksys, and Wemo
+
+There are more on [/about](/about/#recommendations).
+
+</section>
+</article>
+
+<article>
+<header><h1>Start with an email</h1></header>
+<section>
+
+Write to [jon@jonplummer.com](mailto:jon@jonplummer.com?subject=Working%20together) with a line or two about the problem or the role.
+
+For a project or part-time work, we talk until I understand the work well enough to scope it. Then I send a proposal with the scope, what's out of scope, the price, and the dates. Projects are paid in installments tied to milestones, and the final deliverables are yours once they're paid for. Advising and fractional work are billed monthly.
+
+</section>
+</article>
