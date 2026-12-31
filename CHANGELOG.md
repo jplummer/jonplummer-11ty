@@ -1,5 +1,18 @@
 This file shows all notable changes, formatted per [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), newest first.
 
+## 2026-12-31
+
+- Show the title on every portfolio list
+- Put the prose pages in the reading column
+- Stop deploy while the dev server is running
+- Rebuild /hire/ as a run of articles, with pictures and without prices
+- Spell-check titles, descriptions, and alt text, not ids and filenames
+- Spell-check the text of markdown links
+- Make the spell check case-sensitive, and fix the capitals it found
+- Write alt text for 278 slides, and redact private details
+- Drop a pointer to the finished reading column
+- Put each name on the last line of its quote
+
 ## 2026-12-30
 
 - Usage-Chan: add a working simulator, two-step setup, and new pictures
@@ -1189,4 +1202,4 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 
 
-Last deployed on 2026-12-30
+Last deployed on 2026-12-31
