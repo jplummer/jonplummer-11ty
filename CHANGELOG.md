@@ -8,6 +8,9 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Usage-Chan: say plainly how the simulator's screens relate to the device's code
 - Fail the build when a deployed file isn't world-readable
 - Plane Window: say what the page shows when it has no route
+- Plane Window: new map icons in the demo and the cover image
+- Say what role I'm looking for, and add the audio recorder
+- Update for the end of December, and add Plane Window
 
 ## 2026-12-29
 
