@@ -2,13 +2,12 @@
 title: About Jon Plummer
 description: Jon Plummer leads product design where hardware and software have to work as one, from insulin pumps to smart-home devices. His teams prototype in code.
 date: "2026-11-20"
-layout: base.njk
+layout: layouts/page.njk
+showUpdated: true
 tags: page
 permalink: /about/
 ogImage: /assets/images/og/v2/about.png
 ---
-(updated {{ date | postDate }})
-
 Most companies say they care about customers. Their products rarely show it. I build ones that do – thoughtful enough that people notice, trust, and recommend them.
 
 I lead product design where hardware and software have to work as one experience – the device, the app, the service, and the parts with no screen at all. I've done it for insulin pumps and glucose monitors at Medtronic MiniMed, and for routers, smart-home devices, and their apps at Belkin, Linksys, and Wemo, and I'd like to keep doing it – in industrial IoT, robotics, medical devices, or anywhere else people depend on a device and its software working together.
@@ -43,7 +42,7 @@ Jazz piano, 3d printing and amateur industrial design, home improvement, cooking
 
 I mentor at [Designed.org](https://designed.org/mentors/jplummer) and [tupu.io](https://www.tupu.io/bios/jon/). See more via [my LinkedIn profile](https://www.linkedin.com/in/jplummer/) and message me there if you have something to say, or reach me at [jon@jonplummer.com](mailto:jon@jonplummer.com?subject=I%20visited%20jonplummer.com%2Fabout%20and%20have%20this%20to%20say%3A).
 
-## Recommendations
+<h2 id="recommendations">Recommendations</h2>
 
 ### Thorben Neu, Founder, Ritual Creative
 

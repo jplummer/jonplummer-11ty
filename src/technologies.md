@@ -2,7 +2,7 @@
 title: Technologies
 description: Technologies and dependencies used to develop jonplummer.com, including Eleventy, Node.js, and testing tools.
 date: "2025-11-15"
-layout: base.njk
+layout: layouts/page.njk
 tags: page
 permalink: /technologies/
 ogImage: /assets/images/og/v2/technologies.png

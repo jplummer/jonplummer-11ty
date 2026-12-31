@@ -2,12 +2,13 @@
 title: Now – what I'm up to
 description: What Jon Plummer is up to now – looking for work, family, and a pile of side projects in various states of done. Updated regularly.
 date: "2026-12-30"
-layout: base.njk
+layout: layouts/page.njk
+showUpdated: true
 tags: page
 permalink: /now/
 ogImage: /assets/images/og/v2/now.png
 ---
-(Updated {{ date | postDate }}. This is a [now](https://nownownow.com/about) page, and if you have your own site [you might consider making one](https://nownownow.com/about), too.)
+This is a [now](https://nownownow.com/about) page, and if you have your own site [you might consider making one](https://nownownow.com/about), too.
 
 ## Looking for work
 

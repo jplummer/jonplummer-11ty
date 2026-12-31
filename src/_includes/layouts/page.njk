@@ -1,0 +1,18 @@
+---
+layout: base.njk
+purpose: prose page in the post reading column
+ownArticles: true
+---
+<article>
+    <header>
+        <h1>{{ title | smartquotes | safe }}</h1>
+    </header>
+    <section>
+        {{ content | safe }}
+    </section>
+    {% if showUpdated %}
+    <footer>
+        <p class="posted-on">Updated <time datetime="{{ date | postDateAttr }}">{{ date | postDate }}</time></p>
+    </footer>
+    {% endif %}
+</article>

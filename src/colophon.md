@@ -2,13 +2,12 @@
 title: Colophon – how it's made
 description: How this site is built, and where I've written about that topic.
 date: "2026-08-10"
-layout: base.njk
+layout: layouts/page.njk
+showUpdated: true
 tags: page
 permalink: /colophon/
 ogImage: /assets/images/og/v2/colophon.png
 ---
-(updated {{ date | postDate }})
-
 This site is built with Eleventy, Nunjucks, and plain-text markdown files, kept in github. Every page is pre-built at deploy time – nothing renders on demand, and almost nothing needs JavaScript to work. This makes the site fast and cheap to serve and easy to cache. The exceptions, like the portfolio lightbox, are sparing and deliberate.
 
 Type is [Libre Franklin](https://github.com/googlefonts/Libre-Franklin) for reading and [Big Shoulders](https://design.chicago.gov/typography/) for the wordmark and the top-level titles, both self-hosted as variable fonts, nothing loaded from anyone else's server. Everything from h2 down stays on Libre Franklin. Color is authored in OKLCH and checked against APCA contrast targets automatically, light mode and dark, for every text-and-background pair the palette actually uses – accessibility isn't a pass at the end, it's a constraint the palette is built inside of from the start. Layout runs on an eight-pixel grid, with a reading measure chosen for comfort, not density. Responsive breakpoints are chosen for favorable measures rather than device-specific dimensions.

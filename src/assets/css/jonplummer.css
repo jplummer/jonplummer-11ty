@@ -475,6 +475,11 @@ article.wisdom-entry {
     margin-top: 0;
   }
 
+  /* With no date line between them, hold the title off the text */
+  main[data-own-articles] > article:not(:has(> footer)) > section {
+    margin-block-start: var(--spacing-md);
+  }
+
   article.wisdom-entry {
     grid-template-areas:
       "b"
@@ -999,6 +1004,13 @@ main[data-tags*="page"]::after {
   height: 0.625rem;
   background-color: var(--text-color-light);
   margin: var(--spacing-sm) 0 0 0;
+}
+
+/* Pages made of articles: each section draws a token, so drop main's own and
+   every one but the last */
+main[data-own-articles]::after,
+main[data-own-articles] > article:not(:last-of-type) section::after {
+  content: none;
 }
 
 /* Position token in correct column for portfolio detail pages */

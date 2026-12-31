@@ -61,10 +61,11 @@
     {% include "components/nav.njk" %}
 </header>
 
-<main id="main" aria-label="Main content"{% if tags %} data-tags="{{ tags | join(' ') }}"{% endif %}>
-    {# Hide H1 on blog index pagination (page 2+). Wisdom tag pages and portfolio lists are paginated too, one page each, and keep theirs. #}
+<main id="main" aria-label="Main content"{% if tags %} data-tags="{{ tags | join(' ') }}"{% endif %}{% if ownArticles %} data-own-articles{% endif %}>
+    {# Hide H1 on blog index pagination (page 2+). Wisdom tag pages and portfolio lists are paginated too, one page each, and keep theirs.
+       ownArticles: the layout or the page prints its own title, inside an article. #}
     {% set hidePaginatedH1 = pagination and pagination.pageNumber > 0 and page.url.indexOf('/wisdom/') !== 0 and page.url.indexOf('/portfolio/') !== 0 %}
-    {% if tags and "page" in tags and title and page.url != "/" and not hidePaginatedH1 %}
+    {% if tags and "page" in tags and title and page.url != "/" and not hidePaginatedH1 and not ownArticles %}
     <h1>{{ title | smartquotes | safe }}</h1>
     {% endif %}
     {{ content | safe }}

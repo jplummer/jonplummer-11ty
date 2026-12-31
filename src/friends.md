@@ -2,12 +2,13 @@
 title: Friends – some folks I know and like who are on the web
 description: People Jon Plummer likes and admires – a growing blogroll-style list, all of whom I've worked with in some way.
 date: "2026-08-24"
-layout: base.njk
+layout: layouts/page.njk
+showUpdated: true
 tags: page
 permalink: /friends/
 ogImage: /assets/images/og/v2/friends.png
 ---
-Updated {{ date | postDate }}. Inspired by [slashfriends.org](https://slashfriends.org) and [Nick Gray](https://nickgray.net), this is a growing list of people I like and admire, all of whom I've worked with in some way. Long ago I had lists of "heroes" and "villains" on my site – heroes were people I admired from afar, and villains were friends. People are the real world-wide-web, after all. As it turns out, the heroes list is impossible to maintain and the villains list is never complete.
+Inspired by [slashfriends.org](https://slashfriends.org) and [Nick Gray](https://nickgray.net), this is a growing list of people I like and admire, all of whom I've worked with in some way. Long ago I had lists of "heroes" and "villains" on my site – heroes were people I admired from afar, and villains were friends. People are the real world-wide-web, after all. As it turns out, the heroes list is impossible to maintain and the villains list is never complete.
 
 Don't want to be on this list? Tell me and I'll take you off. Think you belong here and I missed you, or got your link wrong? Let me know where to find your best self online.
 
