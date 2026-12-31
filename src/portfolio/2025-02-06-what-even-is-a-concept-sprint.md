@@ -77,9 +77,20 @@ Later I presented the results to an audience of engineers, product managers, des
 </figure>
 
 <figure>
-  <img src="/assets/images/2025/02/what-even-is-a-concept-sprint-page-12.png" alt="A whiteboard list of possible benefits with a value noted beside most, such as offering inbound SMS to generate more leads and keeping lead context for rapid interaction">
-  <figcaption>Page 12: Hypothesized benefits we might offer…</figcaption>
-he</figure>
+  <img src="/assets/images/2025/02/what-even-is-a-concept-sprint-page-12.png" alt="A whiteboard with the eight benefits in a handwritten list">
+  <figcaption>Page 12: Hypothesized benefits we might offer…
+    <ul>
+      <li>Offer inbound SMS to generate more leads, from ads, video, after-hours calls, and missed calls</li>
+      <li>Use two-way SMS to qualify leads better before a call</li>
+      <li>Revive dead or cold leads, from lead forms and calls that didn’t convert</li>
+      <li>Let the brand capture the lead for the agent, so it survives a change of agent</li>
+      <li>Keep lead context, so the next interaction is quick</li>
+      <li>Offer self-service by SMS, to avoid calls for “easy” conversions</li>
+      <li>Analyze transcripts to identify segments to retarget</li>
+      <li>Find the features of conversations that convert</li>
+    </ul>
+  </figcaption>
+</figure>
 
 <figure>
   <img src="/assets/images/2025/02/what-even-is-a-concept-sprint-page-13.png" alt="Reach and customer value: sticky notes on two axes. Highest on both: accept leads via SMS, link the text conversation to the resulting call, and analyze transcripts with lots of talking">
