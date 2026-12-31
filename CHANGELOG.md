@@ -12,6 +12,9 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Write alt text for 278 slides, and redact private details
 - Concept sprint: list the eight benefits under slide 12
 - Bring `ideas.md` up to date, and update commit IDs in the docs
+- `Ideas.md`: move finished portfolio and /about/ work out of Next
+- Page through portfolio pieces in the order /portfolio/ shows them
+- Group the SaaS portfolio under headings, and label side projects
 - Drop a pointer to the finished reading column
 - Put each name on the last line of its quote
 
