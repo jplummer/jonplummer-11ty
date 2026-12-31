@@ -34,7 +34,7 @@ This project includes a suite of validation tests covering content structure, HT
 
 _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see [The test manifest](#the-test-manifest)._
 
-**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `portfolio-cover-crop`
+**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-cover-crop`
 
 **Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
@@ -151,6 +151,10 @@ Checks that relative markdown links in `docs/` point at files that exist. Skips 
 Checks that the built `404.html` **and** `500.html` reference the stylesheet, font preloads, and all three favicons with root-absolute hrefs. Apache serves an ErrorDocument at whatever URL failed rather than at the page's own output path, so a file-relative href resolves against that failing URL and 404s in turn. Also reads `_site/.htaccess` and fails if it declares an `ErrorDocument` target that `ERROR_PAGES` does not cover, so adding one to the template cannot silently skip the check.
 
 `500.html` was unchecked until 2026-09-04 and had shipped relative hrefs the whole time. The site-wide asset rule is root-absolute (a former `rootRelativePathPrefix` filter made them relative for `file://` browsing that never fully worked), so these pages are no longer a special case — they are the reason the rule exists.
+
+### page-titles.js
+
+Checks that every built page tagged `page` shows its title exactly once. `base.njk` prints a title for those pages, and `layouts/page.njk`, or a page that writes its own articles and sets `ownArticles: true`, prints one inside an article. A missing flag shows the title twice, and a wrong condition in `base.njk` shows none. Added 2026-12-31, when it found that every portfolio list after the first had no title. Skips the home page and its older pages, which list posts and have no title. Needs `_site/`.
 
 ### og-images.js
 
