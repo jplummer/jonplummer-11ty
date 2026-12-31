@@ -1,6 +1,6 @@
 ---
 title: Plane Window
-description: A picture of the sky from your own window that names each plane in it and says where it's going. A web page for now, intended for an e-ink picture frame.
+description: A picture of the sky from your own window that says what each plane is and, when it can, where it's from or where it's going. A web page for now, intended for an e-ink picture frame.
 date: "2026-12-28"
 layout: layouts/side_detail.njk
 tags: sideproject
