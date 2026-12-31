@@ -166,6 +166,8 @@ const TESTS = [
     name: 'Short link command', description: 'pnpm run shortlink, and the Apache rule each link gets', emoji: '🪝' },
   { id: 'site-directory', script: 'site-directory.js', groups: ['unit'],
     name: 'Site directory check', description: 'Tests that read _site/ stop when it is missing or dev-server output', emoji: '🚧' },
+  { id: 'spell-scope', script: 'spell-scope.js', groups: ['unit'],
+    name: 'Spell check scope', description: 'Reader-facing text is spell-checked; ids, paths, and filenames are not', emoji: '🔎' },
   { id: 'unit-reporter', script: 'unit-reporter.js', groups: ['unit'],
     name: 'Unit test reporter', description: 'Result lines, counts, and failures for node:test unit tests', emoji: '📋' },
   { id: 'unit-wiring', script: 'unit-wiring.js', groups: ['unit'],

@@ -81,6 +81,15 @@ The November 2026 CSS audit is worked through; findings and decisions are in the
 
 - **Hand test results to the runner through a temp file** instead of stdout markers, which retires the truncation failure class. Since 2026-11-09 this concerns the site checks only: unit tests run on `node:test` and no longer use the markers. Worth doing (Jon, 2026-11-08) as long as the result stays easy to follow. What's done, what stays, and what's off the table: [test result handoff](designs/specs/2026-08-13-test-results-handoff-design.md).
 - **Feed excerpts can end inside a link.** `feed.njk` cuts `templateContent` at 297 characters of HTML, so an excerpt can stop mid-tag and leave an unclosed `<a>` (seen 2026-11-08 in the Belkin EDIT post's entry). Strip tags before truncating, or truncate at a paragraph.
+- **Good links that `test internal-links` would reject** (2026-12-31). Tried on a scratch site. The site uses none of them today, so fix each one when it's needed; the PDF page link is the likeliest.
+  - A page inside a PDF: `/a.pdf#page=3`. Look for anchors only on HTML pages.
+  - An address with a query: `/about/?x=1`, `?x=1`. Drop the query before looking for the file.
+  - The top of a page: `#top`, `/about/#top`. Browsers accept it with no matching id.
+  - Highlighted text: `/about/#:~:text=hello`.
+  - Encoded characters: `/my%20file.pdf`, `#caf%C3%A9`. Decode before comparing.
+  - A text message link: `sms:+15415550100`.
+  - Outside links in unusual forms: `//example.com/`, `HTTPS://example.com`.
+  - The site's own redirects, like `/uses/`, are rejected too. Keep that one: link to the final address.
 - **Look at Bing Webmaster Tools' IndexNow report once.** It's the only place that shows whether submissions are acted on.
 - **Check the live site after a deploy** (2026-11-09). Deploy checks the short links and otherwise trusts the host. `pnpm run smoke` was written for the cleanup in [the low-impact cleanup plan](designs/plans/2026-11-09-low-impact-cleanup.md), stayed once that work shipped, and is run by hand ([commands.md](commands.md#live-smoke-check)). Ideas for doing more with it, cheapest first:
   - Run a short subset on every deploy: the never-requested 404 URL (it can't come from Cloudflare's cache, and it carries the security headers), one redirect, and the three feeds. Keep the full list of about 120 requests for deploys that touch `.htaccess`, redirects, or the build.

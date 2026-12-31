@@ -36,7 +36,7 @@ _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see 
 
 **Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-cover-crop`
 
-**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
+**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
 **Slow Tests:** `a11y` (launches browser)
 
@@ -294,6 +294,10 @@ It guards four faults fixed on 2026-11-10. `add` rewrote the whole file, which d
 ### site-directory.js
 
 Tests `checkSiteDirectory()` in `scripts/utils/test-helpers.js`, which the checks that read `_site/` run first. They stop with one line when `_site/` is missing, or when a page has an image pointing at `/.11ty/image/`, which only `pnpm run dev` writes. The dev server copies no assets either, so without this the checks list hundreds of broken links that a production build doesn't have. A page that only mentions the URL in its text or code doesn't count. Runs `internal-links.js` on scratch folders, never the real `_site/`, and also covers that check's links to anchors on other pages.
+
+### spell-scope.js
+
+Tests what `cspell.json` checks in markdown, by running cspell on made-up pages with a nonsense word in each spot. Text a reader sees or hears is checked: prose, front matter titles and descriptions, image alt text, and the `alt`, `title`, and `aria-label` HTML attributes. Other attributes, paths, and filenames aren't. The text of a markdown link is still skipped. Added 2026-12-31, when `id` and `src` values were being flagged while titles, descriptions, and alt text were skipped.
 
 ### noteplan-import.js
 
