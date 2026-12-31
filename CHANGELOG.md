@@ -10,6 +10,8 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Spell-check the text of markdown links
 - Make the spell check case-sensitive, and fix the capitals it found
 - Write alt text for 278 slides, and redact private details
+- Concept sprint: list the eight benefits under slide 12
+- Bring `ideas.md` up to date, and update commit IDs in the docs
 - Drop a pointer to the finished reading column
 - Put each name on the last line of its quote
 
