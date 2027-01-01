@@ -15,6 +15,9 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - `Ideas.md`: move finished portfolio and /about/ work out of Next
 - Page through portfolio pieces in the order /portfolio/ shows them
 - Group the SaaS portfolio under headings, and label side projects
+- Parker page: say what the light does, and list the case
+- Keep visitors to a portfolio list inside it
+- Let front matter hold functions
 - Drop a pointer to the finished reading column
 - Put each name on the last line of its quote
 
