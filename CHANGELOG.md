@@ -22,6 +22,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Put Parker on the portfolio, and lead with hardware and software
 - Parker page: the second one is assembled and needs its software
 - Put side projects in newest-update-first order
+- Say landmarks, not the Seven Wonders, for Pointer-AR
 - Drop a pointer to the finished reading column
 - Put each name on the last line of its quote
 
