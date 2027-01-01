@@ -32,7 +32,7 @@ window.jp404Index=[
 {%- for post in collections.post %}
 [{{ post.url | dump | safe }},{{ post.data.title | dump | safe }}],
 {%- endfor %}
-{%- for item in collections.portfolio %}
+{%- for item in collections.portfolio | sort(false, false, "url") %}
 [{{ item.url | dump | safe }},{{ item.data.title | dump | safe }}],
 {%- endfor %}
 {%- for item in collections.sideproject %}

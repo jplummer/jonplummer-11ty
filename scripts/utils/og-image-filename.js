@@ -1,4 +1,5 @@
 const path = require('path');
+const { ogCardKind } = require('./og-card');
 
 // Cards live in a versioned directory. Link-preview services (LinkedIn,
 // Slack, iMessage) cache the image by URL, so a new path is what gets a
@@ -48,6 +49,11 @@ function generateOgImageFilename(pageData, filePath) {
       }
       return `${year}-${month}-${day}-${basename}.png`;
     }
+  }
+
+  // Same shape as the permalink names below: sides-parker.png, portfolio-product-trio.png
+  if (ogCardKind(pageData) === 'portfolio') {
+    return `portfolio-${path.basename(filePath, path.extname(filePath))}.png`;
   }
 
   if (pageData.permalink) {

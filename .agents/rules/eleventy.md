@@ -6,7 +6,7 @@ description: Eleventy-specific project rules and conventions
 
 - Prefer Nunjucks (.njk) for templates.
 - Follow the established posts/YYYY/ directory structure for posts. Portfolio pieces live flat in src/portfolio/ and build at /portfolio/<slug>/.
-- Include required front matter: title, date, layout, tags (posts must include `post` in tags array).
+- Include required front matter: title, date, layout, tags (posts must include `post` in tags array). Portfolio pieces have no date.
 - Post `date`: quoted date-only `"YYYY-MM-DD"` matching the filename day (America/Los_Angeles). Never leave dates unquoted in YAML.
 
 ### 🔍 CRITICAL: Debugging Unexpected Behavior

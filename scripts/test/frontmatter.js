@@ -80,7 +80,11 @@ function validateRequiredFields(frontMatter, filePath) {
   const hasSlugInFrontMatter = frontMatter.slug;
 
   // Required fields - slug is only required if not provided by directory structure
-  const requiredFields = ['title', 'date'];
+  const portfolio = isPortfolioPath(filePath);
+  if (portfolio && frontMatter.date) {
+    issues.push('Date: portfolio pieces have no date. Their order comes from src/_data/portfolios.yaml');
+  }
+  const requiredFields = portfolio ? ['title'] : ['title', 'date'];
   for (const field of requiredFields) {
     if (!frontMatter[field]) {
       issues.push(`Missing required field: ${field}`);
@@ -117,8 +121,7 @@ function validateRequiredFields(frontMatter, filePath) {
           issues.push(`Date: ${dateCheck.error}`);
         } else if (hasTag(frontMatter, 'post') && fileNameCheck.valid && fileNameCheck.expectedDate) {
           // Blog posts show the date next to a /YYYY/MM/DD/ URL, and the URL
-          // takes its day from the front matter. Portfolio and sides may
-          // intentionally diverge (date not shown on those layouts).
+          // takes its day from the front matter.
           const urlDay = urlDayFromDateString(frontMatter.date);
           if (urlDay !== fileNameCheck.expectedDate) {
             issues.push(
@@ -344,7 +347,7 @@ function getChangedRootSrcMarkdownPaths() {
     .filter(file => fs.existsSync(file));
 }
 
-// Dated content: blog posts in year folders, portfolio pieces flat.
+// Blog posts in year folders, and portfolio pieces flat, with no dates.
 // Pieces moved out of posts/ on 2026-11-08 so their URLs no longer carry a date.
 const POSTS_DIR = './src/posts';
 const PORTFOLIO_DIR = './src/portfolio';
@@ -353,7 +356,7 @@ function isPortfolioPath(filePath) {
   return !path.relative(PORTFOLIO_DIR, filePath).startsWith('..');
 }
 
-// Display path for dated content: posts relative to posts/ (as before), pieces as portfolio/<file>.
+// Display path: posts relative to posts/ (as before), pieces as portfolio/<file>.
 function contentRelativePath(filePath) {
   return isPortfolioPath(filePath) ? path.relative('./src', filePath) : path.relative(POSTS_DIR, filePath);
 }
@@ -362,18 +365,21 @@ function contentRelativePath(filePath) {
 function validateFileName(filePath) {
   const fileName = path.basename(filePath);
 
-  // Posts: YYYY/YYYY-MM-DD-slug.md under posts/. Pieces: YYYY-MM-DD-slug.md directly under portfolio.
+  // Posts: YYYY/YYYY-MM-DD-slug.md under posts/. Pieces: slug.md directly under portfolio.
   const portfolio = isPortfolioPath(filePath);
-  const expectedPattern = portfolio ? /^\d{4}-\d{2}-\d{2}-[^\/]+\.md$/ : /^\d{4}\/\d{4}-\d{2}-\d{2}-[^\/]+\.md$/;
+  const expectedPattern = portfolio ? /^(?!\d{4}-\d{2}-\d{2}-)[^\/]+\.md$/ : /^\d{4}\/\d{4}-\d{2}-\d{2}-[^\/]+\.md$/;
   const relativePath = path.relative(portfolio ? PORTFOLIO_DIR : POSTS_DIR, filePath);
 
   if (!expectedPattern.test(relativePath)) {
-    const expected = portfolio ? 'portfolio/YYYY-MM-DD-slug.md' : 'YYYY/YYYY-MM-DD-slug.md';
+    const expected = portfolio ? 'portfolio/slug.md, with no date' : 'YYYY/YYYY-MM-DD-slug.md';
     return { valid: false, error: `File not in expected directory structure (${expected})` };
   }
 
   // Extract expected slug and calendar day from filename (remove .md extension)
   const fileNameWithoutExt = fileName.replace('.md', '');
+  if (portfolio) {
+    return { valid: true, expectedSlug: fileNameWithoutExt, expectedDate: null };
+  }
   const slugMatch = fileNameWithoutExt.match(/^(\d{4}-\d{2}-\d{2})-(.+)$/);
   const expectedDate = slugMatch ? slugMatch[1] : null;
   const expectedSlug = slugMatch ? slugMatch[2] : null;
@@ -494,7 +500,7 @@ function assertPostFrontmatterParserRegressionGuard() {
 /**
  * Unquoted YAML timestamps and blog filename/date drift must fail field checks,
  * with the drift measured on the Pacific day the URL carries.
- * Portfolio may keep filename day ≠ front-matter day (date not shown on that layout).
+ * A portfolio piece has no date, in its filename or its front matter.
  */
 function assertPostDateAuthoringRegressionGuard() {
   const samplePath = path.join('src', 'posts', '2025', '2025-11-20-example.md');
@@ -572,18 +578,17 @@ function assertPostDateAuthoringRegressionGuard() {
     throw new Error('frontmatter regression: a post with no description line must pass (the title is used)');
   }
 
-  const portfolioMismatch = validateRequiredFields(
-    {
-      title: 'Portfolio',
-      date: '2024-01-01',
-      tags: 'portfolio'
-    },
-    samplePath
-  );
-  if (portfolioMismatch.issues.some((msg) => msg.includes('must match filename day'))) {
-    throw new Error(
-      'frontmatter regression: portfolio date≠filename day must be allowed'
-    );
+  const piecePath = path.join('src', 'portfolio', 'example.md');
+  const undated = validateRequiredFields({ title: 'Piece', tags: 'portfolio' }, piecePath);
+  if (undated.issues.length) {
+    throw new Error(`frontmatter regression: an undated portfolio piece must pass, got: ${undated.issues.join('; ')}`);
+  }
+  const dated = validateRequiredFields({ title: 'Piece', date: '2024-01-01', tags: 'portfolio' }, piecePath);
+  if (!dated.issues.some((msg) => msg.includes('portfolio pieces have no date'))) {
+    throw new Error('frontmatter regression: a portfolio piece with a date must fail');
+  }
+  if (!validateFileName(piecePath).valid || validateFileName(path.join('src', 'portfolio', '2024-01-01-example.md')).valid) {
+    throw new Error('frontmatter regression: a portfolio filename is slug.md, with no date');
   }
 
   if (validateSummaryFields({ role: 'Director of UX', team: 'Six designers', result: 'Shipped' }).length !== 0) {

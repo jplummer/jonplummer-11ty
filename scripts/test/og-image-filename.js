@@ -46,6 +46,11 @@ test('URL and disk path share the versioned directory', () => {
   assert.strictEqual(disk, path.join('/site', 'src', 'assets', 'images', 'og', OG_IMAGE_VERSION));
 });
 
+test('portfolio pieces name their card after the slug', () => {
+  const name = generateOgImageFilename({ tags: 'portfolio' }, path.join('src', 'portfolio', 'product-trio.md'));
+  assert.strictEqual(name, 'portfolio-product-trio.png');
+});
+
 test('side projects name their card after the permalink', () => {
   const name = generateOgImageFilename(
     { tags: 'sideproject', permalink: '/sides/parker/' },

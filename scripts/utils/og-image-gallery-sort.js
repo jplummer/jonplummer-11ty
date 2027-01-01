@@ -53,6 +53,8 @@ function includeSourceForOgMap(filePath, frontMatter) {
 }
 
 function publicationSortMs(frontMatter, filePath) {
+  // Portfolio pieces have no date. They go last, and ogImages.js puts ties in name order.
+  if (ogCardKind(frontMatter) === 'portfolio') return 0;
   if (frontMatter.date) {
     const t = new Date(frontMatter.date).getTime();
     if (!Number.isNaN(t)) return t;
@@ -66,7 +68,8 @@ function publicationSortMs(frontMatter, filePath) {
 
 /**
  * Maps each expected PNG basename to a sort timestamp (newest-first ordering on `/ogimages/`).
- * Uses `date` from front matter when present; otherwise source file `mtime`.
+ * Uses `date` from front matter when present; otherwise source file `mtime`. Portfolio
+ * pieces have no date and go last, in name order.
  */
 function buildFilenameToPublicationSortMs() {
   const map = new Map();

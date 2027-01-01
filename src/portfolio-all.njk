@@ -43,7 +43,7 @@ ogImage: /assets/images/og/v2/portfolio.png
         <tr><th scope="col">Piece</th><th scope="col">Kind</th><th scope="col">In lists</th></tr>
     </thead>
     <tbody>
-    {%- for item in (collections.portfolio | reverse).concat(collections.sideproject | reverse) %}
+    {%- for item in (collections.portfolio | sort(false, false, "data.title")).concat(collections.sideproject | sort(false, false, "data.title")) %}
         <tr>
             <td><a href="{{ item.url }}">{{ item.data.title | smartquotes | striptags }}</a></td>
             <td>{{ "Side project" if "sideproject" in item.data.tags else "Portfolio piece" }}</td>

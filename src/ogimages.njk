@@ -50,7 +50,7 @@ ogImage: /assets/images/og/v2/ogimages.png
   {% if ogImages %}
   <div class="preview-section">
     <h2>All OG Images</h2>
-    <p>Every card in <code>src/assets/images/og/v2/</code>, newest content first by front-matter <code>date</code> when there is one.</p>
+    <p>Every card in <code>src/assets/images/og/v2/</code>, newest content first by front-matter <code>date</code> when there is one. Portfolio pieces have no date and come last, by name.</p>
     
     <div class="og-images-grid">
       {% for image in ogImages %}

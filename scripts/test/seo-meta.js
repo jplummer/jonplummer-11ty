@@ -256,6 +256,25 @@ function checkSitemapDuplicates(result) {
   }
 }
 
+// Portfolio pieces have no dates, so a lastmod for one would be made up: Eleventy
+// falls back to the file's creation date.
+function checkPortfolioLastmod(result) {
+  const sitemapPath = path.resolve(process.cwd(), '_site/sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) {
+    return;
+  }
+  const dated = readFile(sitemapPath).split('<url>')
+    .filter((entry) => /<loc>[^<]*\/portfolio\//.test(entry) && entry.includes('<lastmod>'))
+    .map((entry) => entry.match(/<loc>([^<]*)/)[1]);
+  if (dated.length) {
+    addGlobalIssue(result, {
+      type: 'sitemap-portfolio-lastmod',
+      message: `${dated.length} portfolio pages have a lastmod in sitemap.xml, but they have no dates (first: ${dated[0]})`,
+      files: ['sitemap.xml']
+    });
+  }
+}
+
 // A page marked noindex (front matter `noindex: true`) must stay out of the
 // sitemap. Both come from the one flag; this catches them drifting apart.
 function checkNoindexNotInSitemap(result) {
@@ -371,6 +390,7 @@ function validate(result, options) {
 
   checkPersonSchema(result);
   checkSitemapDuplicates(result);
+  checkPortfolioLastmod(result);
   checkNoindexNotInSitemap(result);
   checkSchemaLinks(result);
 

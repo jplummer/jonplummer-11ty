@@ -58,13 +58,13 @@ function loadPortfolios(filePath = PORTFOLIOS_YAML_PATH) {
 /**
  * URLs a list may name: every portfolio piece and side project, read from source
  * so the check runs without a build. Pieces build at /portfolio/<slug>/ from
- * src/portfolio/YYYY-MM-DD-<slug>.md; side projects set their own permalink.
+ * src/portfolio/<slug>.md; side projects set their own permalink.
  */
 function knownPieceUrls(srcDir = path.join(__dirname, '..', '..', 'src')) {
   const urls = new Map();
   const portfolioDir = path.join(srcDir, 'portfolio');
   for (const f of fs.readdirSync(portfolioDir)) {
-    const m = f.match(/^\d{4}-\d{2}-\d{2}-(.+)\.md$/);
+    const m = f.match(/^(.+)\.md$/);
     if (m) urls.set(`/portfolio/${m[1]}/`, path.join(portfolioDir, f));
   }
   const sidesDir = path.join(srcDir, 'sides');

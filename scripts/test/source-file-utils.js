@@ -82,13 +82,13 @@ test('a post permalink resolves to its dated post file', () => {
 // mapping, the permalink-subdirectory fallback answers src/portfolio.njk for
 // every piece, so seo and og-images would check the index page instead.
 test('a portfolio piece resolves to its own file, not the portfolio index', () => {
-  const piece = fs.readdirSync(path.join(srcDir, 'portfolio')).find((f) => /^\d{4}-\d{2}-\d{2}-.+\.md$/.test(f));
+  const piece = fs.readdirSync(path.join(srcDir, 'portfolio')).find((f) => f.endsWith('.md'));
   assert.ok(piece, 'No piece found under src/portfolio to test permalink resolution');
-  const slug = piece.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+  const slug = piece.replace(/\.md$/, '');
   assertEqual(
     findSourceFile(`portfolio/${slug}/index.html`),
     path.join(srcDir, 'portfolio', piece),
-    'portfolio piece: portfolio/slug/index.html -> src/portfolio/YYYY-MM-DD-slug.md'
+    'portfolio piece: portfolio/slug/index.html -> src/portfolio/slug.md'
   );
 });
 

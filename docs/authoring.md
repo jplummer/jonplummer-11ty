@@ -180,7 +180,7 @@ Cards live in a versioned directory (`/assets/images/og/v2/`) because link-previ
 - **Auto-generate**: Set `ogImage: auto` or omit the field
 - **Manual**: Set `ogImage` to a custom path (e.g., `/assets/images/custom-og.png`)
 
-Posts use `/assets/images/og/v2/YYYY-MM-DD-post-slug.png`. Pages use the permalink-derived slug as above.
+Posts use `/assets/images/og/v2/YYYY-MM-DD-post-slug.png`, and portfolio pieces use `portfolio-<slug>.png`. Pages use the permalink-derived slug as above.
 
 ### Preview
 
@@ -190,7 +190,7 @@ For technical details on generation, see [commands.md](commands.md#-open-graph-i
 
 ## Portfolio pieces
 
-Pieces live flat in `src/portfolio/YYYY-MM-DD-slug.md` and build at `/portfolio/<slug>/` (`src/portfolio/portfolio.11tydata.js`). The date in the filename and front matter isn't in the URL; it records when the piece went up. Keep the filename's date prefix anyway, because a piece's OG card is named after its source file.
+Pieces live flat in `src/portfolio/<slug>.md` and build at `/portfolio/<slug>/` (`src/portfolio/portfolio.11tydata.js`). They have no dates, in the filename or the front matter: their order comes from the [portfolio lists](#portfolio-lists). `pnpm run test frontmatter` fails a piece with a date. A piece's OG card is `portfolio-<slug>.png`.
 
 To rename a piece's slug, rename the file and its OG card PNG under `src/assets/images/og/v2/` together, update `ogImage`, and add two redirects in `src/_data/redirects.yaml`: the old URL with its trailing slash first, then without. Point any existing redirects at the new URL, so nothing chains.
 

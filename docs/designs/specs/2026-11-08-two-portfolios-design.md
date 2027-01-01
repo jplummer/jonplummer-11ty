@@ -101,7 +101,7 @@ Cards show no year (decided 2026-11-08). Employment dates already have one owner
 
 ## Piece URLs (done 2026-11-08)
 
-Pieces moved from `/YYYY/MM/DD/<slug>/` to `/portfolio/<slug>/`; see [move portfolio pieces](../plans/2026-11-08-move-portfolio-pieces.md). A piece's `date` now only records when it went up on the site.
+Pieces moved from `/YYYY/MM/DD/<slug>/` to `/portfolio/<slug>/`; see [move portfolio pieces](../plans/2026-11-08-move-portfolio-pieces.md). Pieces lost their dates on 2026-12-31: filenames are `<slug>.md`, and there's no `date` in the front matter.
 
 ## Tests
 

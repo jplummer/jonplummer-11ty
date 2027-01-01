@@ -12,11 +12,12 @@ eleventyExcludeFromCollections: true
     <priority>1.0</priority>
   </url>
 
-  {# Index pages take lastmod from what they list, not from their own date. #}
+  {# Index pages take lastmod from what they list, not from their own date. Portfolio
+     pages have no dates, so they leave it out (guarded by `pnpm run test seo`). #}
   {% set wisdomLastmod = wisdom.entries[0].added if wisdom.entries.length else (collections.post | getNewestCollectionItemDate) %}
   {% set pageOverrides = {
     "/wisdom/": { lastmod: wisdomLastmod, priority: "0.7" },
-    "/portfolio/": { lastmod: collections.portfolio | getNewestCollectionItemDate, priority: "0.8" },
+    "/portfolio/": { lastmod: false, priority: "0.8" },
     "/sides/": { lastmod: collections.sideproject | getNewestCollectionItemDate, priority: "0.7" }
   } %}
 
@@ -29,7 +30,10 @@ eleventyExcludeFromCollections: true
   {% set override = pageOverrides[page.url] %}
   <url>
     <loc>{{ site.url }}{{ page.url }}</loc>
-    <lastmod>{{ (override.lastmod if override else page.date) | dateToRfc3339 }}</lastmod>
+    {%- set lastmod = override.lastmod if override else page.date %}
+    {%- if lastmod %}
+    <lastmod>{{ lastmod | dateToRfc3339 }}</lastmod>
+    {%- endif %}
     <changefreq>monthly</changefreq>
     <priority>{{ override.priority if override else "0.8" }}</priority>
   </url>
@@ -57,10 +61,9 @@ eleventyExcludeFromCollections: true
   {% endfor %}
 
   {# All portfolio items #}
-  {% for item in collections.portfolio %}
+  {% for item in collections.portfolio | sort(false, false, "url") %}
   <url>
     <loc>{{ site.url }}{{ item.url }}</loc>
-    <lastmod>{{ item.date | dateToRfc3339 }}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -71,7 +74,6 @@ eleventyExcludeFromCollections: true
   {%- for list in portfolioLists.lists %}{% if list.indexed %}
   <url>
     <loc>{{ site.url }}{{ list.url }}</loc>
-    <lastmod>{{ collections.all | itemsByUrl(list.pieces) | getNewestCollectionItemDate | dateToRfc3339 }}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
