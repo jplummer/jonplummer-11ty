@@ -18,6 +18,8 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - Parker page: say what the light does, and list the case
 - Keep visitors to a portfolio list inside it
 - Let front matter hold functions
+- Take the dates out of portfolio pieces
+- Put Parker on the portfolio, and lead with hardware and software
 - Drop a pointer to the finished reading column
 - Put each name on the last line of its quote
 
