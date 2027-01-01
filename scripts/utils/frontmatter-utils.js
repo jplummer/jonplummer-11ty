@@ -16,20 +16,21 @@ const matter = require('gray-matter');
  * as written, blank lines after the closing `---` included, so writing it
  * back through reconstructFile() changes only the front matter.
  *
- * The front matter is a copy: gray-matter caches results by input text and
- * returns the same object each time, so a caller that edits it (the OG
+ * The empty options object turns off gray-matter's cache, which returns the
+ * same object for the same text: a caller that edits the front matter (the OG
  * generator sets ogImage) would otherwise change what later parses return.
+ * Copying the result instead fails on `---js` front matter that holds functions.
  *
  * @param {string} content - Full file content
  * @returns {Object} { frontMatter: object|null, content: string, error?: string }
  */
 function parseFrontMatter(content) {
   try {
-    const result = matter(content);
+    const result = matter(content, {});
     const data = result.data;
     const hasKeys = data && typeof data === 'object' && Object.keys(data).length > 0;
     return {
-      frontMatter: hasKeys ? structuredClone(data) : null,
+      frontMatter: hasKeys ? data : null,
       content: result.content,
     };
   } catch (error) {

@@ -467,6 +467,15 @@ function assertPostFrontmatterParserRegressionGuard() {
     throw new Error('frontmatter regression: an edit to one parse result leaked into the next parse of the same text');
   }
 
+  // Templates with ---js front matter can hold functions (eleventyComputed in
+  // src/portfolio-copies.njk). The OG generator parses those files too, and a
+  // parse error there stops the build.
+  const withFunction = ['---js', '{ title: "Fn", eleventyComputed: { role: (data) => data.role } }', '---', 'Body', ''].join('\n');
+  const fnResult = parseFrontMatter(withFunction);
+  if (fnResult.error || typeof fnResult.frontMatter?.eleventyComputed?.role !== 'function') {
+    throw new Error(`frontmatter regression: ---js front matter holding a function must parse (${fnResult.error || 'function lost'})`);
+  }
+
   // Writing a file back (the OG generator adding ogImage) changes only the
   // front matter: the body, blank lines after the closing --- included, stays
   // byte for byte. The old regex parser swallowed those blank lines.
