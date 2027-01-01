@@ -45,7 +45,7 @@ I took a new version out to the garage, plugged it in, and got a short green bli
 
 ## Status
 
-Parker works in my garage, with my car. I'm waiting on one board to build a second.
+Parker works in my garage, with my car. I've put a second one together, and it still needs its software.
 
 See [garage-parking-indicator-design.md](https://github.com/jplummer/parker/blob/main/garage-parking-indicator-design.md) for the full design doc: state machine, distance parameters, power strategy trade-offs, and a running bring-up/troubleshooting log. That explains how and why this thing works the way it does.
 
@@ -62,7 +62,7 @@ Everything in phase 1 runs off what's already on the dev board and can be assemb
 
 ## What's next
 
-* Build a second Parker from the [parts list](https://github.com/jplummer/parker/blob/main/hardware/BOM.md) and [case instructions](https://github.com/jplummer/parker/blob/main/hardware/enclosure/README.md), and fix what's confusing
+* Finish the second Parker, then fix what's confusing in the [parts list](https://github.com/jplummer/parker/blob/main/hardware/BOM.md) and [case instructions](https://github.com/jplummer/parker/blob/main/hardware/enclosure/README.md)
 * See the car from farther away, so green comes on sooner
 * Try a row of LEDs that converge as the car gets closer
 * Work out whether it can run on a battery
