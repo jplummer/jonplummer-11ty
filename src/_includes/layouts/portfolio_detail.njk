@@ -21,10 +21,12 @@ purpose: individual portfolio page
 </article>
 
 {# Pieces on /portfolio/ page in its order. Any other piece is in no order a
-   visitor has seen, so it links back to /portfolio/ instead. #}
-{% if page.url in portfolioLists.main.pieces %}
-{% set collection = collections.all | itemsByUrl(portfolioLists.main.pieces) %}
-{% set currentPage = page %}
+   visitor has seen, so it links back to /portfolio/ instead. A list's own copies
+   (src/portfolio-copies.njk) page in that list's order. #}
+{% set list = copy.list if copy else portfolioLists.main %}
+{% set currentPage = copy.item.page if copy else page %}
+{% if currentPage.url in list.pieces %}
+{% set collection = collections.all | itemsByUrl(list.pieces) %}
 {% set itemLabel = "project" %}
 {% set navLabel = "Portfolio navigation" %}
 {% include "components/collection_navigation.njk" %}

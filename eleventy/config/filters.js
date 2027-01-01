@@ -8,6 +8,7 @@
 
 const { normalizeDate, formatPostDate, formatPostDateAttr } = require("../utils/date-utils");
 const { newestLinks } = require("../utils/merge-posts-links");
+const { pieceUrlInList, linkToCopies } = require("../utils/portfolios");
 const { rewriteRuleFor } = require("../../scripts/utils/shortlinks");
 const { pickTaglineForUrl, getGitHeadSha } = require("../utils/tagline-for-url");
 const siteData = require("../../src/_data/site.js")();
@@ -68,6 +69,11 @@ function configureFilters(eleventyConfig, md) {
       return item;
     });
   });
+
+  // Portfolio lists other than main have their own copies of pieces: the copy's URL
+  // for one piece, and the same swap for every link in a piece's HTML
+  eleventyConfig.addFilter("pieceUrlInList", pieceUrlInList);
+  eleventyConfig.addFilter("linkToCopies", linkToCopies);
 
   // One short link's Apache rule for .htaccess.njk; use with | safe
   eleventyConfig.addFilter("shortlinkRewriteRule", rewriteRuleFor);

@@ -1,0 +1,28 @@
+---js
+{
+  // Copies of portfolio pieces at /portfolio/<list>/<slug>/, one for each piece on
+  // each list but `main` (src/_data/portfolios.yaml). Nothing here needs editing when
+  // pieces or lists change: the copies come from the portfolioCopies collection
+  // (eleventy/config/collections.js), and all their text comes from the original.
+  layout: "layouts/portfolio_detail.njk",
+  purpose: "a list's own copies of its portfolio pieces",
+  tags: "portfolio",
+  // Kept out of collections, so copies never reach the sitemap, the 404 suggester,
+  // or /portfolio/all/.
+  eleventyExcludeFromCollections: true,
+  // Always, even on an indexed list: the original is the one search should show.
+  noindex: true,
+  pagination: { data: "collections.portfolioCopies", size: 1, alias: "copy" },
+  permalink: "{{ copy.url }}",
+  eleventyComputed: {
+    title: (data) => data.copy?.item.data.title,
+    description: (data) => data.copy?.item.data.description,
+    ogImage: (data) => data.copy?.item.data.ogImage,
+    role: (data) => data.copy?.item.data.role,
+    team: (data) => data.copy?.item.data.team,
+    result: (data) => data.copy?.item.data.result,
+    recognition: (data) => data.copy?.item.data.recognition,
+  },
+}
+---
+{{ copy.item.templateContent | linkToCopies(copy.list) | safe -}}

@@ -19,6 +19,9 @@ const {
   portfolioPages,
   mainList,
   listPieces,
+  listCopies,
+  pieceUrlInList,
+  linkToCopies,
   retiredUrls,
 } = require('../../eleventy/utils/portfolios');
 
@@ -26,7 +29,7 @@ const {
 // rather than letting a bad list reach the build.
 function assertRules() {
   const known = new Map([['/portfolio/a-piece/', 'x'], ['/sides/a-side/', 'y']]);
-  const ok = { status: 'live', title: 'A list for testing', description: 'Twenty characters or more here.', pieces: ['/portfolio/a-piece/', '/sides/a-side/'] };
+  const ok = { status: 'live', purpose: 'for testing', title: 'A list for testing', description: 'Twenty characters or more here.', pieces: ['/portfolio/a-piece/', '/sides/a-side/'] };
   const main = { pieces: ['/portfolio/a-piece/'] };
   // Every fixture carries a main list unless it's testing main itself.
   const problems = (lists) => validatePortfolios({ main, ...lists }, known).map((p) => p.message).join(' | ');
@@ -55,6 +58,18 @@ function assertRules() {
   assert.match(problems({ main: { groups: [group] } }), /main takes only/);
   assert.deepStrictEqual(portfolioPages({ main, good: ok }, 'build')[0].groups, [{ pieces }], 'a list without groups is one group with no heading');
   assert.deepStrictEqual(portfolioPages({ main, grouped }, 'build')[0].pieces, pieces);
+
+  assert.match(problems({ good: { ...ok, purpose: undefined } }), /purpose must be/);
+  const copied = portfolioPages({ main, good: ok }, 'build')[0];
+  assert.deepStrictEqual(listCopies(copied), [{ url: '/portfolio/good/a-piece/', piece: '/portfolio/a-piece/' }], 'side projects get no copy');
+  assert.strictEqual(pieceUrlInList('/portfolio/a-piece/', copied), '/portfolio/good/a-piece/');
+  assert.strictEqual(pieceUrlInList('/sides/a-side/', copied), '/sides/a-side/');
+  assert.strictEqual(pieceUrlInList('/portfolio/a-piece/', mainList({ main })), '/portfolio/a-piece/');
+  assert.strictEqual(pieceUrlInList('/portfolio/a-piece/'), '/portfolio/a-piece/');
+  assert.strictEqual(
+    linkToCopies('<a href="/portfolio/a-piece/#x">a</a> <a href="/portfolio/other/">b</a> <a href="/portfolio/">c</a>', copied),
+    '<a href="/portfolio/good/a-piece/#x">a</a> <a href="/portfolio/other/">b</a> <a href="/portfolio/">c</a>'
+  );
 
   const lists = { main, d: { ...ok, status: 'draft' }, l: ok, r: { ...ok, status: 'retired' } };
   assert.deepStrictEqual(portfolioPages(lists, 'build').map((p) => p.id), ['l'], 'main builds from src/portfolio.njk, not the list template');

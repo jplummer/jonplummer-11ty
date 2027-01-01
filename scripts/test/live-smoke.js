@@ -27,7 +27,14 @@ test('one redirect check per redirects.yaml entry', () => {
 });
 
 test('retired lists are checked with and without the slash', () => {
-  assert.deepStrictEqual(byGroup('retired-lists').map((c) => c.path), ['/portfolio/acme/', '/portfolio/acme']);
+  assert.deepStrictEqual(byGroup('retired-lists').map((c) => c.path), ['/portfolio/acme/', '/portfolio/acme', '/portfolio/acme/smoke-n0nce/']);
+  assert.strictEqual(byGroup('retired-lists')[2].expect.location, '/portfolio/smoke-n0nce/');
+});
+
+test('a copy that isn\'t there leads to the original piece', () => {
+  const [check] = byGroup('portfolio-copies');
+  assert.strictEqual(check.path, '/portfolio/smoke-n0nce/a-piece/');
+  assert.deepStrictEqual(check.expect, { status: 302, location: '/portfolio/a-piece/' });
 });
 
 test('the 404 path carries the nonce, so no cache has seen it', () => {

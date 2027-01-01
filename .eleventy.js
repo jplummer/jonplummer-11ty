@@ -10,6 +10,7 @@ const configureShortcodes = require("./eleventy/config/shortcodes");
 const configureTransforms = require("./eleventy/config/transforms");
 const configurePassthrough = require("./eleventy/config/passthrough");
 const configureEvents = require("./eleventy/config/events");
+const configureCollections = require("./eleventy/config/collections");
 const configurePreprocessors = require("./eleventy/config/preprocessors");
 
 module.exports = async function (eleventyConfig) {
@@ -41,6 +42,9 @@ module.exports = async function (eleventyConfig) {
   // Configure event handlers
   configureEvents(eleventyConfig);
   
+  // Configure collections (portfolio copies)
+  configureCollections(eleventyConfig);
+
   // Configure preprocessors (drafts)
   configurePreprocessors(eleventyConfig);
 

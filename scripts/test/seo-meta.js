@@ -185,8 +185,9 @@ function checkDuplicateTitles(files) {
   
   for (const file of files) {
     const content = readFile(file);
-    // Skip redirect pages from duplicate title checking
-    if (isRedirectPage(content)) {
+    // Skip redirect pages, and noindex pages: no search result shows their titles,
+    // and a portfolio list's copies share their originals' titles on purpose
+    if (isRedirectPage(content) || /<meta name="robots" content="[^"]*\bnoindex\b/.test(content)) {
       continue;
     }
     
@@ -506,6 +507,14 @@ function validate(result, options) {
       });
     }
     
+    // Only the blog's older pages (/page/N/) take the generated "Page N of" description
+    if (/^Page \d+ of /.test(metaTags.description || '') && !relativePath.startsWith('page/')) {
+      addIssue(fileObj, {
+        type: 'description-blog-page',
+        message: `Has an older blog page's description: "${metaTags.description.slice(0, 40)}…"`
+      });
+    }
+
     // Check for missing canonical URL (always checked)
     if (!metaTags.canonical) {
       addWarning(fileObj, {

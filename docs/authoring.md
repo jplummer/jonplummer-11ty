@@ -202,11 +202,12 @@ Every portfolio is a list in `src/_data/portfolios.yaml`: `main` is `/portfolio/
 
 - **Curate `/portfolio/`:** reorder or trim `main`'s pieces. `main` takes only `intro` and `pieces`; the page's title and description are in `src/portfolio.njk`.
 
-- **New list:** add a key with `status`, `title`, `description`, optional `intro`, and `pieces` (`/portfolio/<slug>/` and `/sides/<slug>/` URLs). Start it as `status: draft` to see it under `pnpm run dev` only.
+- **New list:** add a key with `status`, `purpose` (finishes the banner's "pieces I picked …", like "for o9 Solutions"), `title`, `description`, optional `intro`, and `pieces` (`/portfolio/<slug>/` and `/sides/<slug>/` URLs). Start it as `status: draft` to see it under `pnpm run dev` only.
 - **Group it:** in any list but `main`, use `groups` in place of `pieces`. Each group has a `heading` and its own `pieces`. Use groups when a list holds two kinds of work, as `saas` does.
 - **Side projects:** a `/sides/` card in a portfolio is labeled "Side project" automatically. No other card has a label.
+- **Copies of pieces:** every list but `main` gets its own copy of each portfolio piece, at `/portfolio/<key>/<slug>/`, so a visitor stays in that list. A banner at the top of the list and its copies says what it's for and links back, so the intro doesn't need to link to the main portfolio. The build makes and removes them; edit only the original piece. The key shows in every copy's address, so choose a neutral one if that matters.
 - **Publish it:** set `status: live`. It stays hidden (`noindex`, out of the sitemap) unless it says `indexed: true`. Opportunity lists should always stay hidden.
-- **Retire it:** set `status: retired` the day the opportunity closes. The page stops building, and its URL 302s to `/portfolio/`. Keep the entry, so its pieces stay on record.
+- **Retire it:** set `status: retired` the day the opportunity closes. The page stops building, and its URL 302s to `/portfolio/`. Its copies go too, and their addresses lead to the original pieces. Keep the entry and its key: they keep old links working, and its pieces, order, and wording on record. To reuse a retired list, copy it under a new key, or set it back to `live`.
 - **Curating:** `/portfolio/all/` is a hidden index of every piece and the lists it's in.
 
 `pnpm run test portfolios` checks the file, and warns about any piece that's in no list. Spec: [portfolios from one list file](designs/specs/2026-11-08-two-portfolios-design.md).

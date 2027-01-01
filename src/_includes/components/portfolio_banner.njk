@@ -1,0 +1,10 @@
+{#- purpose: says what a portfolio list was picked for, at the top of the list's page and
+    of its copies of pieces. Expects `bannerList`, a list from src/_data/portfolios.yaml,
+    and `onPiece`, true on a copy. The wording is checked by `test portfolio-copies`. -#}
+<p class="portfolio-banner">
+    {%- if onPiece -%}
+    This is one of {{ bannerList.pieces | length }} pieces I picked {{ bannerList.purpose | smartquotes | safe }}. <a href="{{ bannerList.url }}">See them all</a>
+    {%- else -%}
+    I picked these {{ bannerList.pieces | length }} pieces {{ bannerList.purpose | smartquotes | safe }}. <a href="/portfolio/">See my main portfolio</a>
+    {%- endif -%}
+</p>

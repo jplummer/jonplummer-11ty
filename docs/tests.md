@@ -34,7 +34,7 @@ This project includes a suite of validation tests covering content structure, HT
 
 _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see [The test manifest](#the-test-manifest)._
 
-**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-paging`, `portfolio-cards`, `portfolio-cover-crop`
+**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-paging`, `portfolio-cards`, `portfolio-copies`, `portfolio-cover-crop`
 
 **Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `placeholder-alt`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
@@ -158,11 +158,15 @@ Checks that every built page tagged `page` shows its title exactly once. `base.n
 
 ### portfolio-paging.js
 
-Checks the previous and next links on every built portfolio piece. A piece in `main` pages through that list in card order, and the last one can lead to a side project. A piece that isn't in `main` has only a link back to `/portfolio/`. Added 2026-12-31, when the links had been following dates for three weeks after `main` stopped being in date order. Needs `_site/`.
+Checks the previous and next links on every built portfolio piece. A piece in `main` pages through that list in card order, and the last one can lead to a side project. A piece that isn't in `main` has only a link back to `/portfolio/`. Every other list's copies page through that list. Added 2026-12-31, when the links had been following dates for three weeks after `main` stopped being in date order. Needs `_site/`.
 
 ### portfolio-cards.js
 
-Checks the cards on every built portfolio list. Group headings and cards must appear in the order `portfolios.yaml` gives, and "Side project" must label the side projects and nothing else. Added 2026-12-31 with the headings on `/portfolio/saas/`. Needs `_site/`.
+Checks the cards on every built portfolio list. Group headings and cards must appear in the order `portfolios.yaml` gives, and "Side project" must label the side projects and nothing else. Outside `main`, a card must open the list's own copy of the piece. Added 2026-12-31 with the headings on `/portfolio/saas/`. Needs `_site/`.
+
+### portfolio-copies.js
+
+Checks the copies of pieces that every list but `main` gets at `/portfolio/<list>/<slug>/`. Each list has a copy of every portfolio piece on it and no others. A copy has its original's title, description, share image, and article, except that links to pieces on the same list go to that list's copies. Copies are `noindex`, and no public page links to a hidden list or its copies. The list and its copies must carry the banner, with the right count and link, and no other page may. Added 2026-12-31. Needs `_site/`.
 
 ### og-images.js
 

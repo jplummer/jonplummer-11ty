@@ -68,16 +68,25 @@ A list id can't be a piece's slug, since both live under `/portfolio/`. The `por
 
 ### Previous and next on piece pages
 
-**Superseded in part, 2026-11-24 (Jon):** every piece opened from `/portfolio/saas/` returns to `/portfolio/saas/`, pieces on both lists included, by whatever cheap means, duplication at build included. Proposed: `saas` copies at `/portfolio/saas/<slug>/`, `noindex` with a canonical link to the original, with `saas`-scoped previous/next. The tracked task is in NotePlan, "Portfolio rework," Step 2. What follows is the 11/8 reasoning for the `main` side, which still holds.
+A static page can't know which list the visitor came from, so each page pages within one list. An original at `/portfolio/<slug>/` follows the `main` order, or, if it isn't in `main`, only links back to `/portfolio/` (built 2026-12-31). Every other list has its own copies of its pieces, below.
 
-A static page can't know which list the visitor came from, so each piece should navigate within one list: if it's in `main`, previous/next follow the main order; otherwise there's no previous/next, only a link back to `/portfolio/`. Built 2026-12-31 (`layouts/portfolio_detail.njk`), and checked by `test portfolio-paging`. The `saas` copies above aren't built, so a piece that's only on `/portfolio/saas/` links back to `/portfolio/` for now.
+### A list's own copies of its pieces (built 2026-12-31)
 
-So a visitor who opens a piece from `/portfolio/saas/` or an opportunity list and clicks "Next" moves through the main portfolio. That's acceptable, since the main portfolio is the public face. The alternatives were worse:
-- **A query string plus JavaScript** to rewrite the links is custom JS for a small gain (CLAUDE.md asks to check before adding any).
-- **Copies of pieces under each list's URL** mean duplicate content.
-- **Dropping previous/next** loses the browsing that exists today.
+Jon decided 2026-11-24 that a piece opened from `/portfolio/saas/` should lead back to `/portfolio/saas/`. So every list but `main` gets a copy of each portfolio piece on it, at `/portfolio/<list>/<slug>/`.
 
-Each list's intro should say where the rest of the work is, and the main intro can point software readers to `/portfolio/saas/`, so wandering between them feels intended.
+- **Nothing to manage.** The build makes the copies from `portfolios.yaml` and the original pieces (`src/portfolio-copies.njk`, from the `portfolioCopies` collection). They're never in `src/`. A list that goes live, retires, or changes order takes its copies with it.
+- **Paging** follows the list's card order, straight across group headings.
+- **A banner** above the title says what the list is for: "This is one of 12 pieces I picked for o9 Solutions. See them all." It's the way back to the list, and it explains the page to someone who opened a forwarded link. The list's own page has one too, linking to the main portfolio. The phrase is the list's `purpose` in `portfolios.yaml`, and the build fills in the count. Jon chose it over a centered "Back to" link under the paging, a strip above the site header (he didn't notice it), a small line above the title, and a changed site menu.
+- **Links in a piece's text** to another piece on the same list go to that list's copy. Other links are left alone. The site menu still goes to `/portfolio/`.
+- **Side projects** on a list have no copy. Their cards open the `/sides/` page, which pages through the side projects.
+- **Search:** copies are always `noindex`, even on an indexed list, and out of the sitemap and the 404 suggester. The November plan also gave them a canonical link to the original. That was dropped because Google advises against using both on one page. Their canonical is their own address, as on every page. No public page links to a hidden list's copy.
+- **Old addresses keep working.** A retired list's redirect matches everything under it, so its copies' addresses lead to the originals. For a piece taken off a live list, or a list renamed or deleted, one rule in `src/.htaccess.njk` sends a copy that isn't there to the original. A list page's own address has no such rule, so retire a list and don't delete it.
+- **The list's id is in every copy's address,** so a forwarded link shows it. Pick a neutral id where that matters.
+
+Options passed over:
+- **One home per piece,** with SaaS-only pieces paging through `saas`. Two of its 14 pieces are also in `main`, `o9-solutions` draws on both lists, and public pages would link to the hidden list.
+- **JavaScript or a marker in the URL** to swap the links. Public pages would have to carry or fetch the hidden lists' orders.
+- **Dropping previous and next** loses the browsing.
 
 ## Headings and the side project label (built 2026-12-31)
 
@@ -99,6 +108,7 @@ Pieces moved from `/YYYY/MM/DD/<slug>/` to `/portfolio/<slug>/`; see [move portf
 - **`portfolios`** (fast, pre-build, source only). A `main` list is required and takes only `intro` and `pieces`. Every other list's fields, status, and id are checked. Every piece URL must name a real piece or side project, appear once per list, and not collide with a list id; `all` is reserved. Warns about pieces in no list. Fixture checks guard the rules themselves, including that drafts build only outside `build` mode and that lists are hidden unless indexed.
 - **Unchanged and covering the pages:** `internal-links`, `seo` (titles, descriptions, sitemap duplicates, `noindex` pages kept out of the sitemap), `og-images`, and `html`.
 - **`portfolio-paging`** and **`portfolio-cards`** (fast, post-build) check the previous and next links, the headings, the card order, and the side project label.
+- **`portfolio-copies`** (fast, post-build) checks that each list has exactly its copies, that they match the originals, that they're `noindex`, that the banners are right, and that no public page links to a hidden list or its copies. `pnpm run smoke` checks the redirects for missing copies and retired lists on the live site.
 
 ## Rollout
 
@@ -107,6 +117,7 @@ Pieces moved from `/YYYY/MM/DD/<slug>/` to `/portfolio/<slug>/`; see [move portf
 3. Jon curates `main` and `saas` at his own pace, and sets `saas` live when its intro is written. No shortlink: the resume prints the full URL (Jon, 2026-11-24).
 4. Done (2026-12-31): piece previous/next follows the `main` order.
 5. Done (2026-12-31): headings on `saas`, and the side project label, in place of a label line on every card.
+6. Done (2026-12-31): each list's own copies of its pieces.
 
 ## Open questions
 

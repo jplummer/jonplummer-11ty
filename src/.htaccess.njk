@@ -111,4 +111,9 @@ RewriteBase /
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^wisdom/tags/[a-z0-9-]+/?$ /wisdom/ [R=301,L]
+# A list's copy of a portfolio piece that isn't there (piece taken off the list, list
+# renamed or deleted) → the original piece. 302, so a copy can come back.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^portfolio/[a-z0-9-]+/([a-z0-9-]+)/?$ /portfolio/$1/ [R=302,L]
 </IfModule>

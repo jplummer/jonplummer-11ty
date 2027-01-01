@@ -93,6 +93,8 @@ function buildSmokeChecks({ redirects = [], shortlinks = [], retiredListUrls = [
   for (const url of retiredListUrls) {
     add('retired-lists', url, { status: 302, location: '/portfolio/' });
     add('retired-lists', withoutTrailingSlash(url), { status: 302, location: '/portfolio/' });
+    // Its copies of pieces lead to the originals; any slug shows that.
+    add('retired-lists', `${url}smoke-${nonce}/`, { status: 302, location: `/portfolio/smoke-${nonce}/` });
   }
 
   // The canary, upper and lower case. Deploy already checks every short link.
@@ -103,6 +105,12 @@ function buildSmokeChecks({ redirects = [], shortlinks = [], retiredListUrls = [
   }
 
   add('wisdom-rewrite', `/wisdom/tags/smoke-${nonce}/`, { status: 301, location: '/wisdom/' });
+
+  // A copy on a list that isn't there leads to the original piece.
+  const piece = sitemapUrls.map(pathOf).find((path) => /^\/portfolio\/[a-z0-9-]+\/$/.test(path));
+  if (piece) {
+    add('portfolio-copies', piece.replace('/portfolio/', `/portfolio/smoke-${nonce}/`), { status: 302, location: piece });
+  }
 
   for (const path of BLOCKED_PATHS) {
     add('blocked', path, { notStatus: 200 });

@@ -3,6 +3,8 @@
  * (src/_data/portfolioLists.js) and `pnpm run test portfolios`.
  *
  * Each top-level key is a list, built by src/portfolio-list.njk at /portfolio/<key>/.
+ * Every list but `main` also gets its own copy of each portfolio piece on it, at
+ * /portfolio/<key>/<slug>/ (src/portfolio-copies.njk).
  * The `main` list is /portfolio/ itself: src/portfolio.njk renders it with the same
  * include, and keeps the page's title and description in its own front matter
  * because the OG generator reads them there. So `main` takes only `intro` and `pieces`.
@@ -10,7 +12,8 @@
  * `indexed: true`. `status` decides whether a list builds:
  *   draft   – builds only under `pnpm run dev`, never in a production build
  *   live    – builds everywhere
- *   retired – doesn't build; its URL 302s to /portfolio/ (src/.htaccess.njk)
+ *   retired – doesn't build; its URL 302s to /portfolio/, and its copies' URLs to the
+ *             original pieces (src/.htaccess.njk)
  * Retiring is a one-word edit, so a list's pieces stay on record.
  *
  * Spec: docs/designs/specs/2026-11-08-two-portfolios-design.md
@@ -23,7 +26,7 @@ const matter = require('gray-matter');
 
 const PORTFOLIOS_YAML_PATH = path.join(__dirname, '..', '..', 'src', '_data', 'portfolios.yaml');
 const STATUSES = ['draft', 'live', 'retired'];
-const FIELDS = ['status', 'indexed', 'title', 'description', 'intro', 'pieces', 'groups'];
+const FIELDS = ['status', 'indexed', 'purpose', 'title', 'description', 'intro', 'pieces', 'groups'];
 const MAIN_ID = 'main';
 const MAIN_FIELDS = ['intro', 'pieces'];
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -113,6 +116,9 @@ function validatePortfolios(lists, known) {
     }
     if (!STATUSES.includes(list.status)) add(id, `status must be one of ${STATUSES.join(', ')}`);
     if (list.indexed !== undefined && typeof list.indexed !== 'boolean') add(id, 'indexed must be true or false');
+    if (typeof list.purpose !== 'string' || list.purpose.trim().length < 5 || list.purpose.length > 60) {
+      add(id, 'purpose must be 5–60 characters, to follow "pieces I picked"');
+    }
     if (typeof list.title !== 'string' || list.title.trim().length < 10 || list.title.length > 200) {
       add(id, 'title must be 10–200 characters');
     }
@@ -173,12 +179,35 @@ function portfolioPages(lists, runMode = process.env.ELEVENTY_RUN_MODE) {
       url: listUrl(id),
       status: list.status,
       indexed: list.indexed === true,
+      purpose: list.purpose,
       title: list.title,
       description: list.description,
       intro: list.intro || '',
       pieces: listPieces(list),
       groups: listGroups(list),
     }));
+}
+
+/**
+ * A piece's address within a list. Lists other than main have their own copy of
+ * each portfolio piece, at /portfolio/<list>/<slug>/. Side projects have none.
+ */
+function pieceUrlInList(url, list) {
+  if (!list || list.id === MAIN_ID || !url.startsWith('/portfolio/')) return url;
+  return list.url + url.slice('/portfolio/'.length);
+}
+
+/** The copies a list needs, as { url, piece }, where `piece` is the original's URL. */
+function listCopies(list) {
+  return list.pieces
+    .map((piece) => ({ url: pieceUrlInList(piece, list), piece }))
+    .filter(({ url, piece }) => url !== piece);
+}
+
+/** HTML with links to pieces on the list pointed at the list's copies. */
+function linkToCopies(html, list) {
+  const urls = new Map(listCopies(list).map(({ url, piece }) => [piece, url]));
+  return html.replace(/(<a\b[^>]*\bhref=")([^"#]+)/g, (match, start, href) => start + (urls.get(href) || href));
 }
 
 /** The main list, rendered at /portfolio/ by src/portfolio.njk. */
@@ -206,5 +235,8 @@ module.exports = {
   validatePortfolios,
   portfolioPages,
   mainList,
+  pieceUrlInList,
+  listCopies,
+  linkToCopies,
   retiredUrls,
 };
