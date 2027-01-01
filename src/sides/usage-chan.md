@@ -1,7 +1,7 @@
 ---
 title: Usage-Chan
 description: A Stack-Chan desk robot repurposed to show live Claude usage against the five-hour and seven-day rate-limit windows, pulled straight from the API's own response headers.
-date: "2026-12-30"
+date: "2026-12-31"
 layout: layouts/side_detail.njk
 tags: sideproject
 permalink: /sides/usage-chan/
@@ -53,11 +53,15 @@ A diamond marks where an even, steady burn would put you right now, and a word b
 
 I especially wanted to know when I had run off the end and started consuming real dollars. When billing starts because you're past your quota, the bar becomes a vessel: an inner stroke around the track, a fill for whatever the extra allowance has left, and a `$` inside the end of the bar. Or a red X if you have hit the quota and don't have money to spend on more usage. Either mark shows on the bar whose limit you hit.
 
-I've seen both on the device, but only with made-up numbers: a test build steps the screen through states I can't produce on demand. The paying case might still be wrong, because I haven't caused an overage to verify it. I don't fully understand the overage numbers yet, either. In September `overage-reset` read 2026-10-01 00:00 UTC, and in late December it reads 2027-01-01, so the allowance resets on the first of the month, which is not a visible place on either of the bars; the pace diamond on an extra-usage bar is in the wrong place for now. I added logging to Usage-Chan and, paradoxically, hope to hit the limit someday!
+That bar also loses its pace diamond and the word beside it. Once I'm paying, there's no place I ought to be, only how much is left. The other bar keeps its own.
+
+I've seen the paying and blocked screens on the device, but only with made-up numbers: a test build steps the screen through states I can't produce on demand. The paying case might still be wrong, because I haven't caused an overage to verify it. I don't fully understand the overage numbers yet, either. In September `overage-reset` read 2026-10-01 00:00 UTC, and in late December it reads 2027-01-01, so the allowance resets on the first of the month, which is not a visible place on either of the bars. I added logging to Usage-Chan and, paradoxically, hope to hit the limit someday!
 
 ## A simulator that is the spec
 
 [`docs/sim/`](https://github.com/jplummer/usage-chan/tree/main/docs/sim) is the device's screen in a browser. It carries the device's own text bitmaps and a transcription of [LovyanGFX](https://github.com/lovyan03/LovyanGFX)'s shape routines. For the everyday screens, `screens.js` is a port of `ui.cpp`; when the two disagree, one of them has a bug. (The setup screens went the other way: drawn in the simulator first, in a file of their own, then ported to the device.) This means I can simulate the device fairly faithfully without going through a flash/reboot/re-login cycle. That's worth about 30 seconds each iteration, gives me pictures to chew on, and lets me play with sliders and whatnot to simulate different conditions. `explore.html` keeps the iterations and their reasoning – seven sections of it now, which is the closest thing this project has to a design history.
+
+A script now draws every screen in a headless browser and looks for anything clipped, overlapping, crowded, or too low in contrast. Run on the old screens, it flags the `$` that cut through the outline of the thin seven-day bar, and the error message that was crammed into its card.
 
 Here's a smaller version you can work yourself. The drawing code is the simulator's own, unchanged. The taps, the timing, and the numbers are made up for this page, and it doesn't talk to Claude.
 
@@ -101,9 +105,9 @@ Three things I learned from this:
 
 Three icons down the right-hand side: menu, signal, refresh. They started as solid discs standing in for icons, and they read as three distracting lights on a screen whose reason for living is a bar graph. Drawing the real glyphs took most of that excess brightness away, but I'm undecided whether or not I want them here. Changes are coming.
 
-The refresh indicator draws a lot of my attention. It's a ring that closes clockwise as the poll interval runs down – empty means a fetch just happened, full means one is about to. While the request is in flight it becomes a spinner. After a failed attempt it goes solid with an X cut out of it for five seconds, and then the countdown comes back in the warning color and stays there until something succeeds. That's a lot for a little thing to say, but somehow I'd like it to be even quieter.
+The refresh indicator draws a lot of my attention. It's a ring that closes clockwise as the poll interval runs down – empty means a fetch just happened, full means one is about to. While the request is in flight it becomes a spinner. After a failed attempt it goes solid yellow with an X cut out of it for five seconds, and then the countdown comes back in the same yellow and stays that way until something succeeds. That's a lot for a little thing to say, but somehow I'd like it to be even quieter.
 
-![Five circles at six times size: an empty ring, a half-filled one, a ring of eight dots with one missing, a solid circle with an X cut out of it, and a half-filled ring in yellow.](/assets/images/2026/09/usage-chan-refresh-states.png)
+![Five circles at six times size: an empty ring, a half-filled one, a ring of eight dots with one missing, a solid yellow circle with an X cut out of it, and a partly filled ring in the same yellow.](/assets/images/2026/09/usage-chan-refresh-states.png)
 *Counting down, counting down, fetching, failed, and still failing.*
 
 It replaced an `updated 47s ago` line that wrapped awkwardly and talked about what happened in the past rather than what will happen in the near future; what you want to know is when the next reading is coming. This indicator is important but I don't like it – it's too big and bright for the tertiary job it is doing. Expect changes!
@@ -112,7 +116,7 @@ Building an indicator turns out to be a good way to find out the math is wrong: 
 
 ## Smoke
 
-![Two dimmed screens, each with a rounded panel in the middle. One reads "no network", the other "API not answering", and both give the age of what's behind them.](/assets/images/2026/09/usage-chan-smoke.png)
+![Two dimmed screens, each with a rounded panel in the middle. One reads "no network", the other "API error", and both give the age of what's behind them.](/assets/images/2026/09/usage-chan-smoke.png)
 *The numbers are still there, just not current.*
 
 Two conditions are worth interrupting for: we lost WiFi, or three API calls in a row have failed with the radio up. Either might clear up without me, but I can't say when. We throw a scrim over the screen and put a lozenge on it with an icon, a caption, and the age of what's underneath. (I'm not sure this is the right approach – the data might still be useful. Should I be covering it up?)
@@ -162,7 +166,7 @@ I'm in charge of what the screen is for, what the bar means, which of two treatm
 
 Phase one is done – numbers make it to the screen – and has been running live since early September, with occasional improvements to the display, setup process, and WiFi code since then. The repo is public, MIT-licensed, warts and all.
 
-What's still open is written down in [`plan.md`](https://github.com/jplummer/usage-chan/blob/main/plan.md). Which spinner? What does a more sedate refresh timer look like? Where does the pace diamond belong once the overage bar is figured out? And, of course, there's a more capable on-screen menu and a web-based settings panel to build. Watch this space.
+What's still open is written down in [`plan.md`](https://github.com/jplummer/usage-chan/blob/main/plan.md). Which spinner? What does a more sedate refresh timer look like? And, of course, there's a more capable on-screen menu and a web-based settings panel to build. Watch this space.
 
 ## Getting started
 
@@ -176,7 +180,7 @@ The token and PIN come second, in an ordinary browser on your home network, with
 claude setup-token
 ```
 
-Save it someplace secure (I put mine in my password keeper), then paste it into the page and pick a four-digit PIN. The device encrypts the token with that PIN, writes it to flash, and restarts. The PIN itself is never stored anywhere, and it's asked for at every boot. The device doesn't check the token with Claude before saving it, so a bad one shows up later as `API not answering`.
+Save it someplace secure (I put mine in my password keeper), then paste it into the page and pick a four-digit PIN. The device encrypts the token with that PIN, writes it to flash, and restarts. The PIN itself is never stored anywhere, and it's asked for at every boot. The device doesn't check the token with Claude before saving it, so a bad one shows up later as `API error`.
 
 I've set it up with an iPhone and a Mac. I haven't tried it with Android.
 

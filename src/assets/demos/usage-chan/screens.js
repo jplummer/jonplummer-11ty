@@ -41,6 +41,7 @@
   }
 
   function drawPaceTick(g, T, cx, cy) {
+    g.part('pace diamond');
     for (let r = 7; r >= 6; r--) {
       const c = r === 7 ? T.bg : T.text;
       for (let dy = -r; dy <= r; dy++) {
@@ -48,6 +49,7 @@
         g.drawFastHLine(cx - dx, cy + dy, dx * 2 + 1, c);
       }
     }
+    g.part();
   }
 
   // The blocked mark's X, plotted a pixel at a time. Font2's own 'X' blobs
@@ -69,6 +71,9 @@
       }
   }
 
+  // The horizontal bars. The firmware no longer has drawPaceCaption,
+  // drawWindowBar, or drawSevenDayBar; they stay here because
+  // dashboard-variants.js draws the older candidates with them.
   function drawPaceCaption(g, T, bx, bw, y, util, elapsed) {
     const d = util - elapsed;
     let txt, col;
@@ -199,6 +204,9 @@
   const V_HEAD_X = V5_TEXT_X - 2;
   const V_REASON_Y = V_HEAD_Y + 27;   // third line of the stat block
   const V_TOKEN_ARM = 11, V_TOKEN_T = 3, V_TOKEN_RING = 3;
+  const V_TOKEN_ARM_THIN = 6;          // halo and all, inside the 24px bar
+  const V_TICK_R = 7;                  // the pace diamond's reach, halo included
+  const V_REASON_W = 320 - 4 - V5_TEXT_X;
   const V_CIRCLE_Y0 = 11, V_CIRCLE_Y1 = 156, V_CIRCLE_Y2 = 198;  // menu, signal, refresh
   const V_CIRCLE_D = 32;               // the frames say 32, not 33
   // The refresh spinner, straight off the frame: eight 2x10 spokes between
@@ -255,18 +263,24 @@
   // half of it would be off the panel. The ring is C_BG, which separates the
   // token from the fill around it. The '$' sits by its ink rather than its
   // box: FreeSansBold18pt7b puts that glyph's 29 rows flush with the box top,
-  // so the box goes 29 above the base plus a 4px margin.
-  function drawToken(g, T, cx, rejected) {
+  // so the box goes 29 above the base plus a 4px margin. The thin bar takes
+  // the 12pt '$', 20 rows tall, and a shorter X: the full-size ones are as wide
+  // as the bar and cut through its outline.
+  function drawToken(g, T, cx, rejected, wide) {
     const col = rejected ? T.crit : T.pay;
+    g.part('extra-usage token');
     if (rejected) {
-      drawMarkX(g, cx, V_TRACK_H - 16, V_TOKEN_ARM, T.bg, V_TOKEN_T + V_TOKEN_RING);
-      drawMarkX(g, cx, V_TRACK_H - 16, V_TOKEN_ARM, col, V_TOKEN_T);
+      const arm = wide ? V_TOKEN_ARM : V_TOKEN_ARM_THIN, cy = V_TRACK_H - (wide ? 16 : 12);
+      drawMarkX(g, cx, cy, arm, T.bg, V_TOKEN_T + V_TOKEN_RING);
+      drawMarkX(g, cx, cy, arm, col, V_TOKEN_T);
     } else {
-      g.setFont(T.title);                       // FreeSansBold18pt7b, ink 29 tall
+      const font = wide ? 'FreeSansBold18pt7b' : 'FreeSansBold12pt7b';
+      g.setFont(font);
       const w = g.textWidth('$');
-      outlinedGlyph(g, T, '$', T.title, cx - (w >> 1), V_TRACK_H - 33,
+      outlinedGlyph(g, T, '$', font, cx - (w >> 1), V_TRACK_H - (wide ? 33 : 24),
                     col, T.bg, V_TOKEN_RING);
     }
+    g.part();
   }
 
   // One column. `wide` picks the slot: the 48px bar on the right with the
@@ -318,14 +332,22 @@
       g.setFont(T.stat); g.setTextDatum(TL);
       g.setTextColor(hcol, T.bg);
       g.drawString(headline, textX - 2, V_HEAD_Y);   // optical, see V_HEAD_X
-      blockBot = showReason ? V_REASON_Y + 16 : V_HEAD_Y + 23;
+      blockBot = V_HEAD_Y + 23;
 
       // The reason explains the headline, so it rides directly under it as a
       // third line of the same block rather than floating mid-column in the
       // caption's travel band.
       if (showReason) {
         g.setFont(T.small); g.setTextColor(T.dim, T.bg);
-        g.drawString(String(overage.disabledReason).replace(/_/g, ' '), textX, V_REASON_Y);
+        const reason = String(overage.disabledReason).replace(/_/g, ' ');
+        // Too wide for the slot: break at the last space that fits.
+        let cut = reason.length;
+        while (cut > 0 && g.textWidth(reason.slice(0, cut)) > V_REASON_W) cut = reason.lastIndexOf(' ', cut - 1);
+        if (cut <= 0) cut = reason.length;
+        g.drawString(reason.slice(0, cut), textX, V_REASON_Y);
+        if (cut < reason.length) {
+          g.drawString(reason.slice(cut + 1), textX, V_REASON_Y + 16);
+        }
       }
     } else if (isOverage || valid) {
       const sub = isOverage ? overageWord(overage.status) : Math.round(rem) + '% left';
@@ -349,7 +371,6 @@
       const orem = rejected ? 0 : Math.max(0, Math.min(1, overage.remaining || 0));
       const oh = Math.round(trackH * orem);
       if (oh > 0) g.fillRoundRect(trackX, trackH - oh, trackW, oh, 6, T.pay);
-      used = 1 - orem;
     } else if (valid) {
       const usedH = Math.round(trackH * u / 100);
       const fillH = trackH - usedH;
@@ -361,7 +382,8 @@
     }
     if (used !== null && e >= 0) {
       const cy = Math.round(trackH * e);
-      drawPaceTick(g, T, trackX + trackW / 2, cy);
+      // Kept whole inside the panel at both ends.
+      drawPaceTick(g, T, trackX + trackW / 2, Math.max(V_TICK_R, Math.min(trackH - 1 - V_TICK_R, cy)));
       const [word, col2] = paceWord(T, used, e);
       // The title block is the caption's one obstacle above and the reset
       // line its one obstacle below.
@@ -375,7 +397,7 @@
       // doesn't survive a glance from across the desk, a dimmed backlight, or
       // an eye that doesn't separate those two hues. The glyph carries the
       // state; the colour only reinforces it.
-      drawToken(g, T, trackX + trackW / 2, rejected);
+      drawToken(g, T, trackX + trackW / 2, rejected, wide);
     }
   }
 
@@ -515,8 +537,9 @@
   // so the thing that spends it should be something you can watch.
   function drawRefreshIndicator(g, T, y, fetching, frac, phase, failed, style, failing) {
     // The mark for a failed attempt outranks everything: it holds the circle
-    // for a few seconds and then gives way to the countdown to the retry.
-    if (failed) { drawIcon(g, V_CTRL_X, y, (window.ICONS || {})['refresh-fail'], T.ctrl); return; }
+    // for a few seconds and then gives way to the countdown to the retry, in
+    // that countdown's color.
+    if (failed) { drawIcon(g, V_CTRL_X, y, (window.ICONS || {})['refresh-fail'], T.warn); return; }
     if (fetching) {
       const gap = (phase | 0) % V_SPOKES;
       if (style === 'bars') ctrlSpokes(g, y, gap, T.ctrl);
@@ -546,7 +569,7 @@
   //
   // It veils rather than hides. The numbers behind it are still true, just
   // ageing, and covering them would claim we know less than we do.
-  const SMOKE_ALPHA = 150, SMOKE_LZ_W = 224, SMOKE_LZ_H = 118, SMOKE_ICON_S = 2;
+  const SMOKE_ALPHA = 150, SMOKE_LZ_W = 224, SMOKE_LZ_H = 138, SMOKE_ICON_S = 2;
 
   function drawSmoke(g, T, kind, ageTxt) {
     if (!kind) return;
@@ -562,17 +585,19 @@
     const I = window.ICONS || {};
     const ic = kind === 'wifi' ? I['wifi-out'] : I['refresh-fail'];
     const iw = ic ? ic.w * SMOKE_ICON_S : 0, ih = ic ? ic.h * SMOKE_ICON_S : 0;
-    drawIconScaled(g, x + (SMOKE_LZ_W - iw) / 2, y + 10, ic, T.dim, SMOKE_ICON_S);
+    g.part('smoke icon');
+    drawIconScaled(g, x + (SMOKE_LZ_W - iw) / 2, y + 12, ic, T.dim, SMOKE_ICON_S);
+    g.part();
 
     g.setFont('FreeSansBold12pt7b');
     g.setTextDatum(TC);
     g.setTextColor(T.text, T.card);
-    g.drawString(kind === 'wifi' ? 'no network' : 'API not answering', 160, y + 12 + ih);
+    g.drawString(kind === 'wifi' ? 'no network' : 'API error', 160, y + 22 + ih);
 
     if (ageTxt) {
       g.setFont(T.small);
-      g.setTextColor(T.dim, T.card);
-      g.drawString('readings ' + ageTxt + ' old', 160, y + 36 + ih);
+      g.setTextColor(T.text, T.card);
+      g.drawString('readings ' + ageTxt + ' old', 160, y + 46 + ih);
     }
   }
 
@@ -587,14 +612,18 @@
     // Menu, signal, refresh. The first two are still discs standing in for
     // icons. The third is real: a ring that fills as the poll interval runs
     // down, or a spinner while the fetch is actually in flight.
+    g.part('menu icon');
     drawIcon(g, V_CTRL_X, V_CIRCLE_Y0, (window.ICONS || {}).menu, T.ctrl);
+    g.part('signal icon');
     drawIcon(g, V_CTRL_X, V_CIRCLE_Y1,
              wifiIcon(s.rssi === undefined ? -55 : s.rssi,
                       s.wifiGhost === undefined ? true : s.wifiGhost), T.ctrl);
+    g.part('refresh circle');
     drawRefreshIndicator(g, T, V_CIRCLE_Y2, !!s.fetching,
                          s.pollFrac === undefined ? 1 : s.pollFrac,
                          s.spinPhase || 0, !!s.refreshFailed,
                          s.spinner || 'dots', !!s.refreshFailing);
+    g.part();
 
     // Last, over everything including the control column: what it says is true
     // of the whole screen. The menu button keeps working through it.
@@ -632,8 +661,10 @@
     const ink = rowLit ? T.bg : T.text;
     for (let i = 0; i < LEVELS; i++) {
       const cx = DOT_X0 + i * DOT_PITCH;
+      g.part('brightness dot ' + (i + 1));
       if (i === level) g.fillCircle(cx, cy, 7, ink); else g.drawCircle(cx, cy, 6, ink);
     }
+    g.part();
   }
 
   function menu(g, T, s) {
@@ -641,7 +672,9 @@
     g.setFont(T.small); g.setTextDatum(TL); g.setTextColor(T.dim, T.bg);
     g.drawString('Usage-Chan 0.1.0', MENU_X, 18);
     // Close, in the menu button's box. Placeholder until Figma has a frame.
+    g.part('close X');
     drawMarkX(g, V_CTRL_X + 16, V_CIRCLE_Y0 + 16, 9, T.ctrl, 1);
+    g.part();
     for (let i = 0; i < MENU_ROWS.length; i++) {
       const y = MENU_TOP + i * MENU_ROW_H, on = i === s.highlight;
       g.fillRoundRect(MENU_X, y + 3, MENU_W, MENU_ROW_H - 6, 6, on ? T.accent : T.card);
@@ -715,9 +748,11 @@
     const x0 = 160 - (PIN_DOT_PITCH * 3) / 2;
     for (let i = 0; i < 4; i++) {
       const cx = x0 + i * PIN_DOT_PITCH;
+      g.part('PIN dot ' + (i + 1));
       if (i < entered) g.fillCircle(cx, PIN_DOT_Y, PIN_DOT_R, T.text);
       else             g.drawCircle(cx, PIN_DOT_Y, PIN_DOT_R, T.dim);
     }
+    g.part();
 
     for (let k = 0; k < 12; k++) {
       const val = PIN_KEYS[k];
@@ -725,7 +760,9 @@
       const [x, y] = pinKeyBox(k), hot = val === pressed;
       g.fillRoundRect(x, y, PIN_KEY_W, PIN_KEY_H, 8, hot ? T.accent : T.card);
       if (val === PIN_DEL) {
+        g.part('backspace');
         drawBackspace(g, x + PIN_KEY_W / 2, y + PIN_KEY_H / 2, hot ? T.bg : T.dim);
+        g.part();
       } else {
         g.setFont('FreeSansBold18pt7b');
         g.setTextDatum(LGFX.MC);

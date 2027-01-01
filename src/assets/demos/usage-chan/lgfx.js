@@ -50,6 +50,10 @@
       this.fg = 0xffffff; this.bg = 0x000000;
     }
 
+    // Names what is drawn next, until part() with no name. Does nothing here;
+    // tools/screens/checks.js replaces it to learn which pixels belong to what.
+    part(name) {}
+
     // ── raw pixels ──────────────────────────────────────
     drawPixel(x, y, c) {
       if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
