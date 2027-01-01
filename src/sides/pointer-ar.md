@@ -1,6 +1,6 @@
 ---
 title: Pointer-AR
-description: An iOS augmented-reality app that points your phone at the ISS, Hubble, Webb, planets, and the Seven Wonders of the World, wherever on Earth they actually are.
+description: An iOS augmented-reality app that points your phone at the ISS, Hubble, Webb, the planets, and landmarks like the Great Pyramid, wherever they actually are.
 date: "2026-08-20"
 layout: layouts/side_detail.njk
 tags: sideproject
@@ -13,7 +13,7 @@ ogImage: /assets/images/og/v2/sides-pointer-ar.png
 ---
 ![A virtual arrow, overlaid on real life, pointing at a thing](/assets/images/2026/08/pointer-ar.png)
 
-Pointer-AR uses your phone's camera, compass, and location to show you exactly where to look for the ISS, Hubble, the James Webb Space Telescope, the planets, and the Seven Wonders of the World. It's funny to be reminded that most terrestrial landmarks are down from where you are and that Mecca is in an unexpected direction.
+Pointer-AR uses your phone's camera, compass, and location to show you exactly where to look for the ISS, Hubble, the James Webb Space Telescope, the planets, and landmarks like the Great Pyramid, Machu Picchu, and the Eiffel Tower. It's funny to be reminded that most terrestrial landmarks are down from where you are and that Mecca is in an unexpected direction.
 
 ## Different targets mean different math
 

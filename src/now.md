@@ -1,7 +1,7 @@
 ---
 title: Now – what I'm up to
 description: What Jon Plummer is up to now – looking for work, family, and a pile of side projects in various states of done. Updated regularly.
-date: "2026-12-30"
+date: "2026-12-31"
 layout: layouts/page.njk
 showUpdated: true
 tags: page
@@ -33,7 +33,7 @@ About three years ago I picked up a new hobby: 3D printing. And two years ago I 
 Six (!) of them have my attention right now:
 
 - [Plane Window](/sides/plane-window/), a picture of the sky from our windows that names each plane and, when it can, says where it's from or where it's going. It's a web page for now, but I plan to put it on an e-ink display in a picture frame
-- [Pointer-AR](/sides/pointer-ar/), an iOS app that points at ISS, Hubble, Webb, celestial bodies, and the seven wonders of the world (which are all DOWN from most places on the earth, of course), coming to the App Store before long
+- [Pointer-AR](/sides/pointer-ar/), an iOS app that points at ISS, Hubble, Webb, celestial bodies, and landmarks like the Great Pyramid and Machu Picchu (which are all DOWN from most places on the earth, of course), coming to the App Store before long
 - the *physical* pointer that app is in service of: a stationary robot that points at the ISS all the time, no matter where it is. Parts for the first prototype are sitting on the bench, and it might become a printable kit where I supply the BOM, STL files, and instructions so a hobbyist can put their own together
 - [Parker](/sides/parker/), an IR time-of-flight sensor that tells me to stop when I've pulled the car into the garage just far enough. It has a 3D-printed case now, and probably will become a printable kit as well
 - [Usage-Chan](/sides/usage-chan/), a Claude usage monitor running on a Stack-Chan CoreS3 that had been sitting idle, inspired by [claude-usage-stick](https://github.com/oauramos/claude-usage-stick) and others
