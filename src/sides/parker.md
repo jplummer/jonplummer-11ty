@@ -1,7 +1,7 @@
 ---
 title: Parker
 description: A DIY garage parking sensor built around an infrared time-of-flight sensor. The light goes from green to yellow to red to tell you when to stop.
-date: "2026-12-29"
+date: "2026-12-31"
 layout: layouts/side_detail.njk
 tags: sideproject
 permalink: /sides/parker/
