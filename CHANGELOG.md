@@ -6,6 +6,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 - New site header, versioned CSS and JS URLs, one end token on wisdom pages
 - Keep the red nav block the same height while it slides
 - Slide the red nav block as a plain box
+- Have browsers check for a new page on every visit
 
 ## 2026-12-31
 
