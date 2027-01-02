@@ -524,6 +524,13 @@ body > header nav {
   &[data-column="4"] { grid-column: 4; }
 }
 
+/* While the block slides, only its width changes. By default its picture keeps
+   its proportions, so a slide to a wider word would also make it taller. */
+::view-transition-old(nav-here),
+::view-transition-new(nav-here) {
+  height: 100%;
+}
+
 /* Scrolling squeezes the header to a strip. The scroll drives the animation
    itself, so there's no script and nothing trails behind. A browser without
    scroll-driven animations keeps a header that scrolls away with the page. */

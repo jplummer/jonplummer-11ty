@@ -1,5 +1,10 @@
 This file shows all notable changes, formatted per [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), newest first.
 
+## 2027-01-01
+
+- Usage-Chan: match the page and simulator to the device's new extra-usage and error screens
+- New site header, versioned CSS and JS URLs, one end token on wisdom pages
+
 ## 2026-12-31
 
 - Show the title on every portfolio list
@@ -1215,4 +1220,4 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 
 
-Last deployed on 2026-12-31
+Last deployed on 2027-01-01
