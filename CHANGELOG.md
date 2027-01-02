@@ -4,6 +4,7 @@ This file shows all notable changes, formatted per [Keep a Changelog](https://ke
 
 - Usage-Chan: match the page and simulator to the device's new extra-usage and error screens
 - New site header, versioned CSS and JS URLs, one end token on wisdom pages
+- Keep the red nav block the same height while it slides
 
 ## 2026-12-31
 
