@@ -524,11 +524,19 @@ body > header nav {
   &[data-column="4"] { grid-column: 4; }
 }
 
-/* While the block slides, only its width changes. By default its picture keeps
-   its proportions, so a slide to a wider word would also make it taller. */
-::view-transition-old(nav-here),
-::view-transition-new(nav-here) {
-  height: 100%;
+/* The slide moves a plain red box. By default a browser moves pictures of the
+   old and new blocks, which fade through each other, and grow taller when one
+   word is wider than the next. A page with no block keeps the default, so the
+   block fades out. */
+html:has(.nav-here) {
+  &::view-transition-group(nav-here) {
+    background-color: var(--link-color);
+  }
+
+  &::view-transition-old(nav-here),
+  &::view-transition-new(nav-here) {
+    display: none;
+  }
 }
 
 /* Scrolling squeezes the header to a strip. The scroll drives the animation

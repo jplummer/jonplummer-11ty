@@ -125,7 +125,7 @@ Jon agreed to both on 2027-01-01.
 
 - The older `nav ul` rule sets its own gap. Left alone, it overrides the nav's gap, so the fields miss the red block and the row overflows below 385px. The header's list sets `gap: normal`.
 - `scroll-padding` keeps focused content clear of the strip, but it also makes Chrome scroll the page up when a header link takes focus. The fields cancel it with a negative `scroll-margin`.
-- During the slide, the browser scales the block's picture by width and keeps its proportions. On a phone, where each block is as wide as its word, the block grew from 136px to 184px on the way to `/portfolio`. Its view-transition pictures are held to the block's height.
+- During the slide, the browser scales the block's picture by width and keeps its proportions. On a phone, where each block is as wide as its word, the block grew from 136px to 184px on the way to `/portfolio`. The slide now moves a plain red box and hides the pictures. The page being opened supplies the rule, so an old cached page still shows the old slide.
 
 ## Reference CSS
 
