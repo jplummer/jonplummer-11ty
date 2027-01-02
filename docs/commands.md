@@ -157,6 +157,11 @@ Create an API token with **Zone → Cache Purge → Purge** permission for the s
 
 `pnpm run deploy --dry-run` lists URLs that would be purged without calling the API and does not write the manifest.
 
+**How long copies last.** Two settings, in two places:
+
+- **Browsers** follow `.htaccess`: a month for CSS, JS, and images, and no time at all for pages, which they check on each visit. This works only while Cloudflare's Caching → Configuration → Browser Cache TTL is "Respect Existing Headers". Any set time there overrides a shorter one from Apache.
+- **Cloudflare** keeps its own copy of each page for hours, set in the dashboard and not by `.htaccess`. Deploy purges the pages that changed. A change to cache headers in `.htaccess` changes no page, so deploy once with `CLOUDFLARE_PURGE_FORCE_CONTENT=1`.
+
 After purge, deploy **smoke-checks** every shortlink (and one lowercase variant): expects HTTP 302 with `Location` matching `src/_data/shortlinks.yaml`. Failure fails the deploy. Dry-run prints the checklist without fetching.
 
 #### Live smoke check
@@ -175,7 +180,7 @@ What it asks for, by group:
 - `blocked` - `/.htaccess`, `/.env`, `/package.json`, and a directory listing must not return 200.
 - `root-files` - the Google verification file, the IndexNow key, `favicon.ico`, `robots.txt`, the sitemap, and the three feeds.
 - `assets` - the stylesheet, a script, a font, and the default OG card.
-- `pages` - ten fixed pages plus the newest sitemap URL from each template that builds many (a post, a portfolio piece, a side project, a wisdom tag, a pagination page).
+- `pages` - ten fixed pages plus the newest sitemap URL from each template that builds many (a post, a portfolio piece, a side project, a wisdom tag, a pagination page). Each must also say `max-age=0`, so browsers ask for it every time. If it says `max-age=14400`, Cloudflare's Browser Cache TTL has gone back to four hours.
 
 ```bash
 pnpm run smoke

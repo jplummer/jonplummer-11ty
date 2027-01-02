@@ -51,6 +51,13 @@ test('page sample takes one URL per template pattern from the sitemap', () => {
   assert.ok(paths.includes('/2026/10/28/a-post/') && paths.includes('/portfolio/a-piece/') && paths.includes('/page/2/'));
 });
 
+test('a page that browsers may keep fails', () => {
+  const [check] = byGroup('pages');
+  const answer = (cacheControl) => evaluateResponse(check, { status: 200, headers: { 'cache-control': cacheControl }, body: '<main id="main"></main></html>' }, base);
+  assert.deepStrictEqual(answer('max-age=0'), []);
+  assert.strictEqual(answer('max-age=14400').length, 1);
+});
+
 test('a relative Location target matches an absolute Location header', () => {
   assert.strictEqual(sameLocation('https://example.com/new/', '/new/', base), true);
   assert.strictEqual(sameLocation('https://example.com/new', '/new/', base), true);

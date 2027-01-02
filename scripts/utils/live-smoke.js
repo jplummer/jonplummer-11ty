@@ -50,6 +50,10 @@ const PAGE_PATTERNS = [
 
 const PAGE_BODY = ['<main id="main"', '</html>'];
 
+// Browsers must ask for a page each time. Cloudflare's Browser Cache TTL can
+// raise this behind Apache's back; until 2027-01 it was four hours.
+const PAGE_HEADERS = { 'cache-control': 'max-age=0' };
+
 function pathOf(url) {
   try {
     return new URL(url).pathname;
@@ -129,7 +133,7 @@ function buildSmokeChecks({ redirects = [], shortlinks = [], retiredListUrls = [
     .map((pattern) => sitemapPaths.filter((p) => pattern.test(p)).pop())
     .filter(Boolean);
   for (const path of new Set([...FIXED_PAGES, ...sampled])) {
-    add('pages', path, { status: 200, includes: PAGE_BODY });
+    add('pages', path, { status: 200, includes: PAGE_BODY, headers: PAGE_HEADERS });
   }
 
   return checks;

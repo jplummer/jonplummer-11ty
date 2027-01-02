@@ -67,6 +67,10 @@ Options -Indexes
 # Set cache headers (if mod_expires is available)
 <IfModule mod_expires.c>
     ExpiresActive On
+    # Pages: ask each time. An unchanged page answers 304 with no body. A kept page
+    # would go on asking for last deploy's stylesheet, whatever its ?v= hash.
+    # Needs Cloudflare's Browser Cache TTL on "Respect Existing Headers".
+    ExpiresByType text/html "access plus 0 seconds"
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
     ExpiresByType image/png "access plus 1 month"
