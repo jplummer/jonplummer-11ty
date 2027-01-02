@@ -23,6 +23,7 @@ const {
   processIndexNow,
   readSitemapUrls,
 } = require('../utils/indexnow');
+const { buildContentManifest, diffContentManifests } = require('../utils/cloudflare-purge');
 
 function manifest(files) {
   return { version: 1, generatedAt: 'x', files };
@@ -119,6 +120,36 @@ test('changed pages are submitted', () => {
     selectIndexNowUrls({ previousManifest: previousSamePaths, currentManifest: current, siteDomain, sitemapUrls: sitemap }),
     [U('/')]
   );
+});
+
+// --- selectIndexNowUrls: a new ?v= on a stylesheet link isn't a page change ---
+
+test('a page whose only change is an asset version is not submitted, but is purged', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'indexnow-versions-'));
+  const build = (version, aboutText) => {
+    const link = `<link rel="stylesheet" href="/assets/css/jonplummer.css${version}">`;
+    fs.mkdirSync(path.join(dir, 'about'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), `${link}home`);
+    fs.writeFileSync(path.join(dir, 'about/index.html'), `${link}${aboutText}`);
+    return buildContentManifest(dir);
+  };
+  try {
+    const { unversioned: _none, ...beforeVersions } = build('', 'about');
+    const first = build('?v=11111111', 'about');
+    const second = build('?v=22222222', 'about, edited');
+    const select = (previousManifest, currentManifest) =>
+      selectIndexNowUrls({ previousManifest, currentManifest, siteDomain, sitemapUrls: sitemap });
+
+    assertUrlsEqual('first deploy with versions', select(beforeVersions, first), []);
+    assertUrlsEqual('new version and one edit', select(first, second), [U('/about/')]);
+    assert.deepStrictEqual(
+      diffContentManifests(first, second).changed.sort(),
+      ['about/index.html', 'index.html'],
+      'Cloudflare still has to purge both pages'
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 // --- selectIndexNowUrls: added + changed together ---

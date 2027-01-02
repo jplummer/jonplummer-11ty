@@ -6,7 +6,7 @@
   /* Copied from jonplummer.css :root; pnpm run test figure-tokens fails if these drift */
   --text-color: light-dark(oklch(29.6% 0.01 260.71deg), oklch(93% 0.01 260.71deg));
   --content-background-color: light-dark(oklch(98% 0 0deg), oklch(22% 0 0deg));
-  --link-color: light-dark(oklch(58.6% 0.1911 27.41deg), oklch(75.9% 0.1444 18deg));
+  --link-color: light-dark(oklch(55% 0.1911 27.41deg), oklch(75.9% 0.1444 18deg));
 }
 .diamond { fill: color-mix(in oklch, var(--text-color) 30%, var(--content-background-color)); stroke: color-mix(in oklch, var(--text-color) 30%, var(--content-background-color)); stroke-width: 10; stroke-linejoin: round; }
 .bar { fill: color-mix(in oklch, var(--text-color) 14%, var(--content-background-color)); }

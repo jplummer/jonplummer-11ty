@@ -11,6 +11,7 @@ const { newestLinks } = require("../utils/merge-posts-links");
 const { pieceUrlInList, linkToCopies } = require("../utils/portfolios");
 const { rewriteRuleFor } = require("../../scripts/utils/shortlinks");
 const { pickTaglineForUrl, getGitHeadSha } = require("../utils/tagline-for-url");
+const { navSection } = require('../utils/nav-section');
 const siteData = require("../../src/_data/site.js")();
 
 /**
@@ -86,6 +87,9 @@ function configureFilters(eleventyConfig, md) {
   eleventyConfig.addFilter("taglineForPage", (pageUrl) =>
     pickTaglineForUrl(siteData.taglines, pageUrl, taglineSalt)
   );
+
+  // The header link a page belongs under ('' when it's outside the nav)
+  eleventyConfig.addFilter("navSection", navSection);
 }
 
 module.exports = configureFilters;

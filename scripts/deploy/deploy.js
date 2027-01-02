@@ -25,7 +25,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadDotenvSilently } = require('../utils/env-utils');
 const { runWithSpinner } = require('../utils/spinner-utils');
-const { buildRsyncArgs } = require('../utils/deploy-rsync');
+const { buildRsyncArgs, buildAssetsFirstArgs } = require('../utils/deploy-rsync');
 const { formatRunFinishedLine } = require('../utils/run-timing');
 const { findDevServers, whyNotUploadable } = require('../utils/dev-server-guard');
 const {
@@ -138,7 +138,7 @@ function checkRsync() {
 }
 
 async function deploy(config, siteDomain, dryRun, verbose = false) {
-  let rsyncCommand;
+  let passes;
   try {
     // Check prerequisites
     if (!checkRsync()) {
@@ -150,18 +150,20 @@ async function deploy(config, siteDomain, dryRun, verbose = false) {
       process.exit(1);
     }
 
-    // Build rsync command (SSH key authentication is automatic)
-    rsyncCommand = buildRsyncArgs({
+    // Build rsync commands (SSH key authentication is automatic)
+    const options = {
       localPath: config.localPath,
       username: config.username,
       host: config.host,
       remotePath: config.remotePath,
       dryRun,
       verbose,
-    });
+    };
+    // CSS and JS go up before the pages that link to them by content hash
+    passes = [buildAssetsFirstArgs(options), buildRsyncArgs(options)];
 
     // Safety check: NEVER deploy if dryRun is true, even if rsync flag is missing
-    if (dryRun && !rsyncCommand.includes('--dry-run')) {
+    if (dryRun && !passes.every((args) => args.includes('--dry-run'))) {
       console.error('\n❌ SAFETY CHECK FAILED: dryRun is true but rsync --dry-run flag is missing!');
       console.error('   This should never happen. Aborting to prevent accidental deployment.');
       process.exit(1);
@@ -172,43 +174,50 @@ async function deploy(config, siteDomain, dryRun, verbose = false) {
     process.exit(1);
   }
 
-  // Run rsync with a spinner, holding its output until it finishes
-  const spinnerMessage = dryRun ? 'Deploying (dry-run)...' : 'Deploying via rsync...';
-  let run;
-  try {
-    run = await runWithSpinner(rsyncCommand, spinnerMessage, { stream: process.stdout });
-  } catch (error) {
-    console.error('\n❌ Deployment failed:');
-    console.error(`   ${error.message}`);
-    throw error;
-  }
-  const { code, stdout: stdoutData, stderr: stderrData } = run;
+  let stdoutAll = '';
+  let stderrAll = '';
+  for (const rsyncCommand of passes) {
+    // Run rsync with a spinner, holding its output until it finishes
+    const spinnerMessage = dryRun ? 'Deploying (dry-run)...' : 'Deploying via rsync...';
+    let run;
+    try {
+      run = await runWithSpinner(rsyncCommand, spinnerMessage, { stream: process.stdout });
+    } catch (error) {
+      console.error('\n❌ Deployment failed:');
+      console.error(`   ${error.message}`);
+      throw error;
+    }
+    const { code, stdout: stdoutData, stderr: stderrData } = run;
 
-  // Display buffered output. A quiet deploy withholds rsync's listing —
-  // it's thousands of mtime-only lines — but a failure shows everything,
-  // and rsync's warnings on stderr always print.
-  const showListing = dryRun || verbose || code !== 0;
+    // Display buffered output. A quiet deploy withholds rsync's listing —
+    // it's thousands of mtime-only lines — but a failure shows everything,
+    // and rsync's warnings on stderr always print.
+    const showListing = dryRun || verbose || code !== 0;
 
-  if (dryRun) {
-    console.log('📋 rsync dry-run output (no files will be transferred):');
-    console.log('─'.repeat(60));
-  }
+    if (dryRun) {
+      console.log('📋 rsync dry-run output (no files will be transferred):');
+      console.log('─'.repeat(60));
+    }
 
-  if (stdoutData && showListing) {
-    process.stdout.write(stdoutData);
-  }
-  if (stderrData) {
-    process.stderr.write(stderrData);
-  }
+    if (stdoutData && showListing) {
+      process.stdout.write(stdoutData);
+    }
+    if (stderrData) {
+      process.stderr.write(stderrData);
+    }
 
-  if (dryRun) {
-    console.log('─'.repeat(60));
-  }
+    if (dryRun) {
+      console.log('─'.repeat(60));
+    }
 
-  if (code !== 0) {
-    console.error('\n❌ Deployment failed:');
-    console.error(`   Exit code: ${code}`);
-    throw new Error(`rsync exited with code ${code}`);
+    if (code !== 0) {
+      console.error('\n❌ Deployment failed:');
+      console.error(`   Exit code: ${code}`);
+      throw new Error(`rsync exited with code ${code}`);
+    }
+
+    stdoutAll += stdoutData;
+    stderrAll += stderrData;
   }
 
   if (dryRun) {
@@ -218,7 +227,7 @@ async function deploy(config, siteDomain, dryRun, verbose = false) {
     console.log(`\n✅ 🚀 Deploy: completed`);
     console.log(`   🌐 Site live at: https://${siteDomain}`);
   }
-  return { stdout: stdoutData, stderr: stderrData };
+  return { stdout: stdoutAll, stderr: stderrAll };
 }
 
 function logCloudflarePurgeResult(purgeResult, { dryRun }) {

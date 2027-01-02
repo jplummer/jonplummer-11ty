@@ -13,6 +13,7 @@ const PURGE_BATCH_SIZE = 30;
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { stripAssetVersions } = require('./asset-versions');
 
 const DEFAULT_MANIFEST_REL = path.join('.cache', 'deploy-content-manifest.json');
 
@@ -37,6 +38,24 @@ function walkFiles(dir, root, out) {
   }
 }
 
+/**
+ * Hashes of pages as they'd be without `?v=` on their CSS and JS links, for
+ * the pages that have any. Cloudflare has to purge a page whose link changed;
+ * IndexNow has no news to report about it.
+ */
+function hashUnversionedPages(siteRoot, files) {
+  const unversioned = {};
+  for (const rel of Object.keys(files)) {
+    if (!rel.endsWith('.html')) continue;
+    const html = fs.readFileSync(path.join(siteRoot, rel), 'utf8');
+    const stripped = stripAssetVersions(html);
+    if (stripped !== html) {
+      unversioned[rel] = crypto.createHash('sha256').update(stripped).digest('hex');
+    }
+  }
+  return unversioned;
+}
+
 function buildContentManifest(siteRoot) {
   const files = {};
   walkFiles(siteRoot, siteRoot, files);
@@ -44,6 +63,7 @@ function buildContentManifest(siteRoot) {
     version: 1,
     generatedAt: new Date().toISOString(),
     files,
+    unversioned: hashUnversionedPages(siteRoot, files),
   };
 }
 

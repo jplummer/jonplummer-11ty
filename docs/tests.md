@@ -34,9 +34,9 @@ This project includes a suite of validation tests covering content structure, HT
 
 _Derived from [`scripts/test-manifest.js`](../scripts/test-manifest.js) — see [The test manifest](#the-test-manifest)._
 
-**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `portfolio-paging`, `portfolio-cards`, `portfolio-copies`, `portfolio-cover-crop`
+**Fast Tests:** `html`, `links`, `wisdom`, `shortlinks`, `portfolios`, `internal-links`, `frontmatter`, `markdown`, `spell`, `seo`, `og-images`, `color-contrast`, `css`, `rss`, `deploy-assets`, `error-document-assets`, `favicon-rasters`, `trailing-slash-links`, `critical-css`, `figure-tokens`, `design-docs-location`, `docs-links`, `page-titles`, `asset-versions`, `end-token`, `portfolio-paging`, `portfolio-cards`, `portfolio-copies`, `portfolio-cover-crop`
 
-**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `placeholder-alt`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
+**Unit Tests:** `portfolio-notes`, `cloudflare-purge`, `deploy-guards`, `indexnow`, `manifest-cursors`, `figure-lightbox`, `404-suggest`, `site-branding`, `nav-section`, `preview-site-lockup`, `og-image-filename`, `og-card`, `date-utils`, `og-shared-fingerprint`, `og-card-digest`, `changelog-format`, `source-file-utils`, `test-json-pipe`, `live-smoke`, `merge-posts-links`, `noteplan-import`, `new-post`, `post-urls`, `publish-state`, `shortlink-command`, `site-directory`, `placeholder-alt`, `spell-scope`, `unit-reporter`, `unit-wiring` — see [Unit Tests](#unit-tests) below
 
 **Slow Tests:** `a11y` (launches browser)
 
@@ -156,6 +156,14 @@ Checks that the built `404.html` **and** `500.html` reference the stylesheet, fo
 
 Checks that every built page tagged `page` shows its title exactly once. `base.njk` prints a title for those pages, and `layouts/page.njk`, or a page that writes its own articles and sets `ownArticles: true`, prints one inside an article. A missing flag shows the title twice, and a wrong condition in `base.njk` shows none. Added 2026-12-31, when it found that every portfolio list after the first had no title. Skips the home page and its older pages, which list posts and have no title. Needs `_site/`.
 
+### asset-versions.js
+
+Checks that every `<link>` and `<script>` in the built site that points at `/assets/css/` or `/assets/js/` has `?v=` and the current hash of that file. `scripts/utils/asset-versions.js` adds them after Eleventy writes the site. Added 2027-01-01, after a month-old cached stylesheet drew two end tokens on new pages. Needs a production build in `_site/`; the dev server doesn't add hashes.
+
+### end-token.js
+
+Checks that no built page tagged `page` draws the end-of-post token in its articles and again under everything. Runs the selectors from the "End-of-post token" rules in `jonplummer.css` against the built HTML. Added 2027-01-01, when `/wisdom/` and its tag pages showed two. `asset-versions` covers the other way to get two: new HTML with an old cached stylesheet. Needs `_site/`.
+
 ### portfolio-paging.js
 
 Checks the previous and next links on every built portfolio piece. A piece in `main` pages through that list in card order, and the last one can lead to a side project. A piece that isn't in `main` has only a link back to `/portfolio/`. Every other list's copies page through that list. Added 2026-12-31, when the links had been following dates for three weeks after `main` stopped being in date order. Needs `_site/`.
@@ -244,6 +252,10 @@ Reuses `scripts/utils/cloudflare-purge.js`'s content-hash manifest helpers (`bui
 Guards the two `.cache` content-hash state files against being merged or cross-contaminated. Runs the same composition `scripts/deploy/deploy.js` runs — one shared hash walk handed to `purgeChangedDeployContent` and `processIndexNow` — against a temp `_site` and temp state files, with `fetch` stubbed so nothing leaves the machine and the real `.cache/` is never touched.
 
 Four properties: both cursors record the *identical* `generatedAt` (two hash walks would differ by milliseconds, so matching strings prove one manifest object reached both consumers); IndexNow still advances its cursor when Cloudflare purging is unconfigured; a failed purge leaves the Cloudflare cursor un-advanced without holding back IndexNow; and a failed IndexNow submission leaves its own cursor un-advanced without rolling back Cloudflare's. Those last three are why the second file exists — a single shared file cannot satisfy them, which is exactly what the test demonstrates when you point both paths at one file.
+
+### nav-section.js
+
+Unit checks for `eleventy/utils/nav-section.js`: which header link each page belongs under. When `_site/` exists, it also checks that built pages have the same four links in the same order, the right `aria-current`, and the red block (`.nav-here`) in the matching column.
 
 ### preview-site-lockup.js
 

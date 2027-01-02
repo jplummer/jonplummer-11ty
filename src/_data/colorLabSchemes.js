@@ -10,10 +10,10 @@ const presets = {
     '--text-color-light': '#5c6169',
     '--background-color': '#f1f3f7',
     '--content-background-color': '#f8f8f8',
-    '--link-color': '#d63d36',
-    '--link-hover-color': '#d63d36',
+    '--link-color': '#c92f2b',
+    '--link-hover-color': '#c92f2b',
     '--link-visited-color': '#5c6169',
-    '--link-active-color': '#d63d36',
+    '--link-active-color': '#c92f2b',
     '--border-color': '#d8dce3'
   },
   DR01: {

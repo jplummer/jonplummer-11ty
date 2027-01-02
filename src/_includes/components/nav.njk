@@ -1,11 +1,23 @@
 {# purpose: site navigation #}
+{# The four links never change order or drop out, so nothing moves between pages.
+   .nav-here is the red block. It sits in the current link's column, and
+   view transitions slide it from page to page. #}
+{%- set navLinks = [
+    { url: "/", label: "/home" },
+    { url: "/about/", label: "/about" },
+    { url: "/portfolio/", label: "/portfolio" },
+    { url: "/hire/", label: "/hire" }
+] %}
+{%- set section = page.url | navSection %}
 <nav aria-label="Site navigation">
+    {%- for link in navLinks %}
+    {%- if link.url == section %}
+    <div class="nav-here" data-column="{{ loop.index }}"></div>
+    {%- endif %}
+    {%- endfor %}
     <ul>
-        {% if page.url != "/" %}
-        <li><a href="/">/home</a></li>
-        {% endif %}
-        <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>/about</a></li>
-        <li><a href="/portfolio/"{% if page.url == "/portfolio/" %} aria-current="page"{% endif %}>/portfolio</a></li>
-        <li><a href="/hire/"{% if page.url == "/hire/" %} aria-current="page"{% endif %}>/hire</a></li>
+        {%- for link in navLinks %}
+        <li><a class="field" href="{{ link.url }}"{% if link.url == page.url %} aria-current="page"{% elif link.url == section %} aria-current="true"{% endif %}><span>{{ link.label }}</span></a></li>
+        {%- endfor %}
     </ul>
 </nav>

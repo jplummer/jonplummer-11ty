@@ -97,6 +97,8 @@ const TESTS = [
     name: '404 suggestions', description: 'Matcher behind the 404 page suggestions', emoji: '🤷' },
   { id: 'site-branding', script: 'site-branding.js', groups: ['unit'],
     name: 'Site Branding', description: 'site.js author/tagline/title contract and no hardcoded tagline', emoji: '🏷️' },
+  { id: 'nav-section', script: 'nav-section.js', groups: ['unit'],
+    name: 'Nav section', description: 'which header link each page belongs under, and the red block that shows it', emoji: '🟥' },
   { id: 'preview-site-lockup', script: 'preview-site-lockup.js', groups: ['unit'],
     name: 'Preview Site Lockup', description: 'build-time facsimile .site-lockup HTML for color/type previews', emoji: '🖼️' },
   { id: 'og-image-filename', script: 'og-image-filename.js', groups: ['unit'],
@@ -146,6 +148,12 @@ const TESTS = [
   // base.njk and layouts/page.njk can both print a page's title.
   { id: 'page-titles', script: 'page-titles.js', groups: ['fast', 'post'],
     name: 'Page titles', description: 'Every page shows its title exactly once', emoji: '🏷️' },
+  // Browsers keep CSS and JS for a month; the hash in the URL is what refreshes them.
+  { id: 'asset-versions', script: 'asset-versions.js', groups: ['fast', 'post'],
+    name: 'Asset versions', description: 'CSS and JS links carry the current content hash', emoji: '🔖' },
+  // Article sections and main can both draw the end-of-post token.
+  { id: 'end-token', script: 'end-token.js', groups: ['fast', 'post'],
+    name: 'End token', description: 'No page draws a second end token under its articles', emoji: '◾' },
   { id: 'portfolio-paging', script: 'portfolio-paging.js', groups: ['fast', 'post'],
     name: 'Portfolio paging', description: 'Previous and next follow the order of the list a piece is on', emoji: '↔️' },
   { id: 'portfolio-cards', script: 'portfolio-cards.js', groups: ['fast', 'post'],

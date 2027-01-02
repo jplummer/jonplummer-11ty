@@ -10,6 +10,7 @@ const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
 const { SPINNER_FRAMES } = require('../../scripts/utils/spinner-utils');
+const { stampAssetVersions } = require('../../scripts/utils/asset-versions');
 
 /** Avoid reopening the browser on every watch rebuild */
 let devBrowserOpened = false;
@@ -136,7 +137,9 @@ function configureEvents(eleventyConfig) {
   });
 
   // Clean up spinner when build completes
-  eleventyConfig.on("eleventy.after", () => {
+  eleventyConfig.on("eleventy.after", ({ runMode, directories }) => {
+    // The dev server serves assets from src/ and doesn't cache them
+    if (runMode === "build") stampAssetVersions(directories.output);
     if (isQuiet) {
       cleanupSpinner();
     }

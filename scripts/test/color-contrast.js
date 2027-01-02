@@ -159,6 +159,18 @@ function buildColorPairs(colors) {
   if (colors.light['link-color'] && colors.light['content-background-color']) {
     pairs.push({
       mode: 'light',
+      category: 'Current nav link on the red block',
+      foreground: colors.light['content-background-color'],
+      background: colors.light['link-color'],
+      minLc: 60,
+      preferredLc: 75,
+      fontSize: '16px'
+    });
+  }
+
+  if (colors.light['link-color'] && colors.light['content-background-color']) {
+    pairs.push({
+      mode: 'light',
       category: 'Link on white',
       foreground: colors.light['link-color'],
       background: colors.light['content-background-color'],
@@ -253,6 +265,19 @@ function buildColorPairs(colors) {
     });
   }
   
+  if (colors.dark['link-color'] && colors.dark['content-background-color']) {
+    pairs.push({
+      mode: 'dark',
+      category: 'Current nav link on the red block',
+      foreground: colors.dark['content-background-color'],
+      background: colors.dark['link-color'],
+      // Same craft floor as the dark link, for the same color
+      minLc: 55,
+      preferredLc: 75,
+      fontSize: '16px'
+    });
+  }
+
   if (colors.dark['link-color'] && colors.dark['content-background-color']) {
     pairs.push({
       mode: 'dark',

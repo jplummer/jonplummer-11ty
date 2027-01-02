@@ -50,17 +50,20 @@
 
 <body>
 <header>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="site-lockup">
-        <a href="/" rel="home" class="site-mark-link" aria-label="{{ site.author }} home">
-            {% include "components/site-mark.njk" %}
-        </a>
-        <hgroup>
-            <h1><a href="/" rel="home">{{ site.author }}</a></h1>
-            <p>{{ page.url | taglineForPage }}</p>
-        </hgroup>
+    <a class="skip field" href="#main"><span>Skip to content</span></a>
+    <div class="header-columns">
+        {# One home link: its field covers the mark, the name, and the tagline #}
+        <div class="site-lockup">
+            <a href="/" rel="home" class="site-mark-link field" aria-label="{{ site.author }} – home">
+                {% include "components/site-mark.njk" %}
+            </a>
+            <hgroup>
+                <h1>{{ site.author }}</h1>
+                <p>{{ page.url | taglineForPage }}</p>
+            </hgroup>
+        </div>
+        {% include "components/nav.njk" %}
     </div>
-    {% include "components/nav.njk" %}
 </header>
 
 <main id="main" aria-label="Main content"{% if tags %} data-tags="{{ tags | join(' ') }}"{% endif %}{% if ownArticles %} data-own-articles{% endif %}>

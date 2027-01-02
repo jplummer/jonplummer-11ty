@@ -89,7 +89,7 @@ const SUGGESTER_SCRIPTS = ['/assets/js/404-index.js', '/assets/js/404-suggest.js
 
 function checkSuggesterScripts(fileObj, pageName, html) {
   for (const src of SUGGESTER_SCRIPTS) {
-    const re = new RegExp('<script[^>]*src="([^"]*' + src.split('/').pop() + ')"', 'i');
+    const re = new RegExp('<script[^>]*src="([^"]*' + src.split('/').pop() + ')(?:\\?[^"]*)?"', 'i');
     const match = html.match(re);
     if (!match) {
       addIssue(fileObj, {

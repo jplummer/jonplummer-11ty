@@ -17,7 +17,7 @@ Control focus uses the same accent: `--focus-ring-color` → `var(--link-color)`
 - Text: `#2a2d32` — `oklch(29.6% 0.01 260.71deg)`
 - Text light: `#5c6169` — `oklch(49.1% 0.0142 259.82deg)` (quiet ink: tagline, captions, license, disclosures, visited, EOF square)
 - Border: `#d8dce3` — `oklch(89.3% 0.0105 261.79deg)`
-- Link: `#d63d36` — `oklch(58.6% 0.1911 27.41deg)` (accent)
+- Link: `#c92f2b` — `oklch(55% 0.1911 27.41deg)` (accent). Was `#d63d36`, 58.6%, until 2027-01-01; that red was 4.33:1 on the page, under the 4.5:1 minimum for text
 
 ### Dark mode
 
@@ -32,7 +32,8 @@ Control focus uses the same accent: `--focus-ring-color` → `var(--link-color)`
 
 Lived colors only: **ink**, **quiet**, **accent**.
 
-- **Nav** (header, pagination, post-nav, utility sibling): accent → hover **ink**; no visited treatment
+- **Site header**: ink, underlined on hover; the current section is page color on an accent block
+- **Nav** (pagination, post-nav, utility sibling): accent → hover **ink**; no visited treatment
 - **Reading** (post/page body, link-posts, portfolio cards): ink → hover accent; visited **quiet**; underlined
 - **Controls** (Show/Hide, demo pop-out, lightbox buttons): ink → hover accent; no visited treatment
 - **Quiet chrome** (license/`/colophon`, lab `.site-disclosure`): quiet → hover ink; no visited treatment

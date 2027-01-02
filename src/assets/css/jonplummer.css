@@ -88,7 +88,7 @@
   --border-color: light-dark(oklch(89.3% 0.0105 261.79deg), oklch(38% 0.0105 261.79deg));
   --background-color: light-dark(oklch(96.4% 0.0058 264.53deg), oklch(10% 0.0058 264.53deg));
   --content-background-color: light-dark(oklch(98% 0 0deg), oklch(22% 0 0deg));
-  --link-color: light-dark(oklch(58.6% 0.1911 27.41deg), oklch(75.9% 0.1444 18deg)); /* accent; dark = cooler denser red (in-gamut; Lc soft vs preferred) */
+  --link-color: light-dark(oklch(55% 0.1911 27.41deg), oklch(75.9% 0.1444 18deg)); /* accent; dark = cooler denser red (in-gamut; Lc soft vs preferred) */
   /* Export/lab names — site UI uses ink / quiet / accent only (no distinct brown/green) */
   --link-hover-color: var(--link-color);
   --link-visited-color: var(--text-color-light);
@@ -247,28 +247,24 @@ textarea:not([rows]) {
 /* === LAYOUT & STRUCTURE === */
 /* Shell padding, article gaps, and nav spacing use --spacing-* / --gutter (baseline multiples). */
 
-/* Main layout containers — transparent bands; page field is html/body only.
-   Gutter is inline only; block padding uses the spacing ladder.
-   footer is excluded here — it goes full-bleed; see body > footer below.
-   width: 100% is required here: as flex items of body (flex column), auto
-   margins pre-empt cross-axis stretch per spec, so a width:auto item with
-   bounded intrinsic content (header's logo+title+nav) would shrink to fit
-   instead of filling to max-width — explicit width sidesteps that.
-   The body > prefix matters: pages also have article headers, and the /color/
-   and /type/ mock pages have headers of their own. */
-body > :is(header, main) {
-  width: 100%;
-  margin: 0 auto;
-  padding-inline: var(--gutter);
-  padding-block: var(--spacing-lg);
-  max-width: var(--max-width);
-  background-color: transparent;
-}
-
-/* main absorbs remaining space in the flex column so a short page's footer
-   still pins to the bottom of the viewport instead of riding up under it. */
+/* Main layout container — a transparent band; the page field is html/body only.
+   Gutter is inline only; block padding uses the spacing ladder. The header and
+   footer go full-bleed and center their own content; see SITE HEADER and
+   body > footer.
+   width: 100% is required: as a flex item of body (flex column), auto margins
+   pre-empt cross-axis stretch per spec, so a width:auto item with narrow
+   content would shrink to fit instead of filling to max-width.
+   flex absorbs the remaining space, so a short page's footer still pins to the
+   bottom of the viewport instead of riding up under it. */
 body > main {
   flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  /* Air under the site header, then the usual foot */
+  padding-block: clamp(var(--spacing-lg), 7.4vw, var(--spacing-4xl)) var(--spacing-lg);
+  background-color: transparent;
 }
 
 /* footer is full-bleed (no max-width/centering) so its background can span
@@ -284,12 +280,7 @@ body > footer {
   background-color: color-mix(in oklch, var(--content-background-color) 99%, black 1%);
 }
 
-/* Extra air under the site header (shared by index + single post) */
-body > header {
-  padding-bottom: var(--spacing-4xl);
-}
-
-/* Header layout with hgroup and navigation */
+/* Headers in general. The site header has its own section, SITE HEADER. */
 header {
   display: flex;
   align-items: baseline;
@@ -338,6 +329,278 @@ hgroup {
     + (var(--site-lockup-tagline-ascent) * var(--font-size-base))
   );
   aspect-ratio: 1;
+}
+
+/* === SITE HEADER === */
+/* Spec: docs/designs/specs/2027-01-01-site-header-fields-design.md
+   Two columns on the post grid: home owns the left one, the nav the right.
+   Every size is a continuous function of the viewport width. The one
+   breakpoint is 62rem, where the left column can no longer hold the longest
+   tagline and the name and tagline leave together. */
+
+/* Registered so it can fade when the breakpoint flips it */
+@property --lockup-text {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+body > header {
+  --header-height: 8.5rem;
+  --header-strip: 3rem;
+  --header-shrink: calc(var(--header-height) - var(--header-strip));
+  /* The mark at rest, easing down to its strip size on small phones */
+  --mark-rest: clamp(1.8125rem, 1.8125rem + (100cqw - 20rem) * 0.45, 3.75rem);
+  --mark-scale: tan(atan2(var(--mark-rest), 3.75rem));
+
+  /* Both columns work from the nav's width and the gap between its links.
+     cqw is the header's own width, so they come out the same wherever they're used. */
+  --inner: calc(min(100cqw, var(--max-width)) - 2 * var(--gutter));
+  --nav-width: min(max((var(--inner) - var(--gutter)) * 2 / 3, 15.75rem), var(--inner) - var(--mark-rest) - 1rem);
+  --nav-gap: clamp(0.25rem, 0.75rem + (var(--nav-width) - 15.75rem) * 0.12, 2rem);
+
+  container-type: inline-size;
+  position: relative;
+  z-index: 10;
+  display: block;
+  width: 100%;
+  height: var(--header-height);
+  background-color: var(--content-background-color);
+}
+
+/* The line under the strip */
+body > header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background-color: var(--text-color);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header-columns {
+  position: relative;
+  max-width: var(--max-width);
+  height: 100%;
+  margin-inline: auto;
+}
+
+/* Fields. Each link in the header owns one rectangle, the full height of the
+   header. It's the click area, it's what the red block fills, and it's what
+   the focus ring outlines, edge for edge. The link's own box is only as tall
+   as the strip: with a full-height box, Chrome scrolls the page up each time
+   one takes focus. */
+body > header .field {
+  --field-pad: 0.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--header-shrink)) calc(-1 * var(--field-pad)) 0;
+  }
+
+  &:focus-visible::before {
+    outline: 2px solid var(--text-color);
+    outline-offset: -2px;
+  }
+
+  /* Ink on the red is under 3:1, so the ring gets a line of page color inside it */
+  &[aria-current]:focus-visible::before {
+    box-shadow: inset 0 0 0 4px var(--content-background-color);
+  }
+
+  /* Text rests on the tagline's baseline, and settles to the strip's middle */
+  & span {
+    transform: translateY(-0.75rem);
+  }
+
+  &.skip {
+    --field-pad: 0px;
+  }
+}
+
+body > header .site-lockup {
+  display: block;
+  margin: 0;
+}
+
+body > header .site-mark-link {
+  --field-pad: clamp(0.375rem, 0.375rem + (100cqw - 23.75rem) * 0.045, 0.75rem);
+
+  position: absolute;
+  inset: auto auto 0 calc(var(--gutter) + var(--site-lockup-inline-nudge));
+  width: calc(var(--inner) - var(--nav-width) - var(--site-lockup-inline-nudge) - min(0.75rem, var(--nav-gap) / 2) - max(0rem, var(--nav-gap) - 1.5rem));
+  height: var(--header-strip);
+
+  &::before {
+    inset-inline-end: 0;
+  }
+
+  &:hover + hgroup h1 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+}
+
+body > header .site-mark {
+  position: absolute;
+  inset: -2.7375rem auto auto 0;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0;
+  transform: translateY(calc(3.75rem - var(--mark-rest))) scale(var(--mark-scale));
+  transform-origin: 0 0;
+}
+
+/* Faded, never hidden: screen readers keep the heading. The home field is
+   underneath and takes the clicks. */
+body > header hgroup {
+  position: absolute;
+  inset: 2.625rem auto auto calc(var(--gutter) + 4.9375rem);
+  white-space: nowrap;
+  opacity: var(--lockup-text);
+  transition: --lockup-text 0.3s ease;
+  pointer-events: none;
+
+  & h1 {
+    text-wrap: nowrap;
+  }
+}
+
+@media (width < 62rem) {
+  body > header hgroup {
+    --lockup-text: 0;
+  }
+}
+
+body > header nav {
+  position: absolute;
+  inset: 0 var(--gutter) 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(max-content, 1fr));
+  column-gap: var(--nav-gap);
+  width: var(--nav-width);
+
+  & ul {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: subgrid;
+    /* The nav's own gap. `nav ul` sets another, and the fields would miss the block. */
+    gap: normal;
+    /* Above the block while it slides, so it never covers a word */
+    view-transition-name: nav-links;
+  }
+
+  & li {
+    display: grid;
+    align-items: end;
+  }
+
+  & .field {
+    --field-pad: min(0.75rem, var(--nav-gap) / 2);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--header-strip);
+    font-size: clamp(0.9375rem, 4.6cqw, var(--font-size-base));
+    line-height: 1.5rem;
+  }
+}
+
+/* The red block: you are here */
+.nav-here {
+  grid-row: 1;
+  margin-inline: calc(-1 * min(0.75rem, var(--nav-gap) / 2));
+  background-color: var(--link-color);
+  view-transition-name: nav-here;
+
+  &[data-column="1"] { grid-column: 1; }
+  &[data-column="2"] { grid-column: 2; }
+  &[data-column="3"] { grid-column: 3; }
+  &[data-column="4"] { grid-column: 4; }
+}
+
+/* Scrolling squeezes the header to a strip. The scroll drives the animation
+   itself, so there's no script and nothing trails behind. A browser without
+   scroll-driven animations keeps a header that scrolls away with the page. */
+@supports (animation-timeline: scroll()) {
+  /* Keep whatever takes focus or is jumped to clear of the strip */
+  html {
+    scroll-padding-block-start: 3rem;
+  }
+
+  /* The header's own links are in the strip, always in view. Without this the
+     padding above makes Chrome scroll the page up to clear them. */
+  body > header .field {
+    scroll-margin-block-start: calc(-1 * var(--header-strip));
+  }
+
+  body > header {
+    position: sticky;
+    top: calc(-1 * var(--header-shrink));
+  }
+
+  body > header::after,
+  body > header .site-mark,
+  body > header hgroup,
+  body > header .field span,
+  body > header .field::before {
+    animation: header-line linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 5.5rem;
+  }
+
+  body > header .site-mark {
+    animation-name: header-mark;
+  }
+
+  body > header hgroup {
+    animation-name: header-name;
+  }
+
+  body > header .field span {
+    animation-name: header-word;
+  }
+
+  body > header .field::before {
+    animation-name: header-field;
+  }
+}
+
+@keyframes header-line {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes header-mark {
+  from { transform: translateY(calc(3.75rem - var(--mark-rest))) scale(var(--mark-scale)); }
+  to { transform: translateY(3.3688rem) scale(0.4833); }
+}
+
+@keyframes header-name {
+  0% {
+    opacity: var(--lockup-text);
+    transform: none;
+  }
+
+  40%, 100% {
+    opacity: 0;
+    transform: translate(-0.875rem, 1.3375rem);
+  }
+}
+
+@keyframes header-word {
+  from { transform: translateY(-0.75rem); }
+  to { transform: none; }
+}
+
+@keyframes header-field {
+  from { top: calc(-1 * var(--header-shrink)); }
+  to { top: 0; }
 }
 
 /* Article grid layout */
@@ -504,7 +767,7 @@ nav li {
 }
 
 /* Navigation links (colors: the nav bucket under LINKS) */
-:is(body > header nav, nav.pagination, nav.post-navigation) a {
+:is(nav.pagination, nav.post-navigation) a {
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
 }
@@ -919,7 +1182,7 @@ a:any-link:is(:hover, :focus-visible, :active) {
 
 /* Links already signal focus via accent + underline; kill the UA ring so it
    does not sit beside the control family as a second, bluer outline. Skip
-   link keeps the shared ring via header a.skip:focus below. */
+   link and the header's links draw their own ring, on their fields. */
 a:focus-visible {
   outline: none;
 }
@@ -962,9 +1225,28 @@ article.link-item section a {
   --link-hover: var(--link-color);
 }
 
-/* Nav: site nav, pagination, post navigation. Accent, still accent once
-   visited; ink and underlined on hover. */
-body > header nav,
+/* Site nav: ink, and the page color on the red block. Underlined on hover.
+   Focus is the field's ring, not the underline. */
+body > header a {
+  --link-rest: var(--text-color);
+  --link-visited: var(--text-color);
+  --link-hover: var(--text-color);
+  --link-rest-line: none;
+  --link-hover-line: underline;
+
+  &:focus-visible:not(:hover) {
+    --link-hover-line: none;
+  }
+
+  &[aria-current] {
+    --link-rest: var(--content-background-color);
+    --link-visited: var(--content-background-color);
+    --link-hover: var(--content-background-color);
+  }
+}
+
+/* Pagination and post navigation. Accent, still accent once visited; ink and
+   underlined on hover. */
 nav.pagination,
 nav.post-navigation {
   --link-rest: var(--link-color);
@@ -1008,9 +1290,10 @@ main[data-tags*="page"]::after {
   margin: var(--spacing-sm) 0 0 0;
 }
 
-/* Pages made of articles: each section draws a token, so drop main's own and
-   every one but the last */
+/* Pages made of articles: each section draws a token, so drop main's own. The
+   wisdom lists keep one per entry; the rest keep only the last. */
 main[data-own-articles]::after,
+main:has(> .wisdom-list)::after,
 main[data-own-articles] > article:not(:last-of-type) section::after {
   content: none;
 }
@@ -1515,19 +1798,23 @@ aside.side-links ul {
   white-space: nowrap;
 }
 
-/* Skip link focus state */
+/* Skip link focus state. Its field is the whole header: while it has focus it
+   covers everything, so it never cuts across the mark. */
 header a.skip:focus {
-  position: fixed;
-  inset-inline-start: 0;
-  top: 0;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
   width: auto;
-  height: auto;
+  height: var(--header-strip);
+  padding-inline-start: calc(max(0px, (100% - var(--max-width)) / 2) + var(--gutter));
+  overflow: visible;
   clip-path: none;
-  background-color: var(--content-background-color);
-  padding: var(--spacing-sm);
-  z-index: 100;
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: var(--focus-ring-offset);
+
+  &::before {
+    z-index: -1;
+    background-color: var(--content-background-color);
+  }
 }
 
 /* === OG IMAGE PREVIEW PAGE === */
@@ -1697,7 +1984,21 @@ header a.skip:focus {
 
   /* Simplify header – keep only the site title */
   body > header {
+    position: static;
+    height: auto;
     margin-bottom: var(--spacing-sm);
+  }
+
+  body > header::after,
+  body > header .site-mark-link {
+    display: none;
+  }
+
+  body > header hgroup {
+    position: static;
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 
   body > header hgroup p {

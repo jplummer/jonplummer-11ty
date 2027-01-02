@@ -11,7 +11,7 @@ const { test } = require('node:test');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { buildRsyncArgs } = require('../utils/deploy-rsync');
+const { buildRsyncArgs, buildAssetsFirstArgs } = require('../utils/deploy-rsync');
 const { runWithSpinner } = require('../utils/spinner-utils');
 const { cleanSiteExceptImages } = require('../utils/clean-site');
 const { findDevServers, whyNotUploadable } = require('../utils/dev-server-guard');
@@ -261,6 +261,20 @@ test('rsync args keep --delete and end with the destination', () => {
     quiet.includes('--delete') && quiet[quiet.length - 1] === `${RSYNC_TARGET.username}@${RSYNC_TARGET.host}:${RSYNC_TARGET.remotePath}`,
     'rsync args must keep --delete and end with the user@host:path destination'
   );
+});
+
+// Pages link to CSS and JS by content hash. A page that arrives before its
+// stylesheet lets a browser save the old file under the new URL for a month.
+test('CSS and JS upload first, without deleting anything', () => {
+  const first = buildAssetsFirstArgs({ ...RSYNC_TARGET, dryRun: true });
+  assert.deepStrictEqual(first.slice(-3), [
+    './_site/assets/css',
+    './_site/assets/js',
+    'deploy-user@example.com:/home/deploy-user/example.com/assets/',
+  ]);
+  assert.ok(first.includes('--dry-run'), 'the first pass must honor --dry-run');
+  assert.ok(!first.includes('--delete'), 'the first pass must not delete: old pages are still live');
+  assert.match(readDeploySource(), /passes = \[buildAssetsFirstArgs\(options\), buildRsyncArgs\(options\)\]/);
 });
 
 test('changelog commit and push logic is present in deploy.js', () => {

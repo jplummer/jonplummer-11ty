@@ -59,4 +59,17 @@ function buildRsyncArgs({ localPath, username, host, remotePath, dryRun = false,
   return args;
 }
 
-module.exports = { buildRsyncArgs, DETAIL_ARGS };
+/**
+ * The pass that runs before the main one: CSS and JS only, nothing deleted.
+ * Pages link to them by content hash, so a page that arrived first could make a
+ * browser or Cloudflare save the old file under the new URL for a month.
+ */
+function buildAssetsFirstArgs({ localPath, remotePath, ...rest }) {
+  const local = localPath.replace(/\/?$/, '/');
+  const args = buildRsyncArgs({ ...rest, localPath: `${local}assets/css`, remotePath: `${remotePath.replace(/\/?$/, '/')}assets/` })
+    .filter((arg) => arg !== '--delete');
+  args.splice(-1, 0, `${local}assets/js`);
+  return args;
+}
+
+module.exports = { buildRsyncArgs, buildAssetsFirstArgs, DETAIL_ARGS };

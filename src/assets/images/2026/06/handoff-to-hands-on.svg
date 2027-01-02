@@ -7,7 +7,7 @@
   --text-color: light-dark(oklch(29.6% 0.01 260.71deg), oklch(93% 0.01 260.71deg));
   --text-color-light: light-dark(oklch(49.1% 0.0142 259.82deg), oklch(78% 0.0142 259.82deg));
   --content-background-color: light-dark(oklch(98% 0 0deg), oklch(22% 0 0deg));
-  --link-color: light-dark(oklch(58.6% 0.1911 27.41deg), oklch(75.9% 0.1444 18deg));
+  --link-color: light-dark(oklch(55% 0.1911 27.41deg), oklch(75.9% 0.1444 18deg));
 }
 .band { fill: none; stroke: color-mix(in oklch, var(--text-color) 70%, var(--content-background-color)); }
 .band-ux { fill: none; stroke: var(--link-color); }

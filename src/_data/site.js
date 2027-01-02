@@ -22,7 +22,7 @@ module.exports = function() {
     'Three functions, one team',
     'Teach rather than tell',
     'Care shows up in the product',
-    'Value turns up where the data leads',
+    'Go where the data leads',
     'Learn to build, build to learn',
     'Zoom out, then zoom in',
   ];

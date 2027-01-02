@@ -76,6 +76,15 @@ function readSitemapUrls(siteRoot) {
 }
 
 /**
+ * The manifest with each page hashed as if its CSS and JS links had no `?v=`,
+ * so a stylesheet edit doesn't resubmit the whole site. State written before
+ * 2027-01-01 has no `unversioned`, and its pages had no versions either.
+ */
+function ignoringAssetVersions(manifest) {
+  return { ...manifest, files: { ...manifest.files, ...manifest.unversioned } };
+}
+
+/**
  * Pure selection: which URLs to submit since the previous manifest.
  * - changed or added pages that are in the current sitemap
  * - pages that joined or left the sitemap, when the previous submission
@@ -91,7 +100,10 @@ function selectIndexNowUrls({ previousManifest, currentManifest, siteDomain, sit
   const inSitemap = new Set(sitemapUrls);
   const urls = new Set();
 
-  const { added, changed } = diffContentManifests(previousManifest, currentManifest);
+  const { added, changed } = diffContentManifests(
+    ignoringAssetVersions(previousManifest),
+    ignoringAssetVersions(currentManifest)
+  );
   for (const p of [...added, ...changed]) {
     if (!isIndexableHtmlPath(p)) continue;
     const url = deployPathToUrl(p, siteDomain);

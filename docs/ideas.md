@@ -170,6 +170,7 @@ The November 2026 CSS audit is worked through; findings and decisions are in the
 
 ## ☑️ Done
 
+- New site header (2027-01-01) – the nav sits on the post grid, a red block marks the current section, and the header shrinks to a strip as you scroll. The accent red is darker everywhere, so red link text now passes AA. [Spec](designs/specs/2027-01-01-site-header-fields-design.md).
 - `/hire/` rebuilt as a run of articles with pictures and no prices, and the prose pages moved into the post reading column (2026-12-31) – [design](designs/specs/2026-12-31-hire-page-and-reading-column-design.md). What left `/hire/` is under Later, Look and feel.
 - Real alt text on 278 portfolio slides (2026-12-31) – `pnpm run test markdown` now fails on alt text that is a filename or an unfilled placeholder, and the PDF converters no longer write filenames as alt text.
 - Spellcheck covers what readers see (2026-12-31) – titles, descriptions, alt text, and link text are checked, ids and filenames are not, and capitals count.
