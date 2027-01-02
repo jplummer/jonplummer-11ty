@@ -15,8 +15,9 @@ const { buildRsyncArgs, buildAssetsFirstArgs } = require('../utils/deploy-rsync'
 const { runWithSpinner } = require('../utils/spinner-utils');
 const { cleanSiteExceptImages } = require('../utils/clean-site');
 const { findDevServers, whyNotUploadable } = require('../utils/dev-server-guard');
+const { hasUncommittedChanges } = require('../utils/uncommitted');
 const os = require('os');
-const { spawn } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 const { PassThrough } = require('stream');
 
 const DEPLOY_SCRIPT_PATH = path.join(__dirname, '..', 'deploy', 'deploy.js');
@@ -282,9 +283,43 @@ test('changelog commit and push logic is present in deploy.js', () => {
   const hasChangelogCommitLogic =
     deployContent.includes('changelogChanged') &&
     deployContent.includes('git add CHANGELOG.md') &&
-    deployContent.includes('changelog: update') &&
+    deployContent.includes('git commit -m "changelog: update" -- CHANGELOG.md') &&
     deployContent.includes('git push');
   assert.ok(hasChangelogCommitLogic, 'Deploy script missing changelog commit/push logic');
+});
+
+/**
+ * A dry run regenerates CHANGELOG.md and commits nothing. The next deploy
+ * regenerates the same text, so comparing before with after found no change,
+ * and the 2027-01-01 deploy left the file uncommitted.
+ */
+test('a changelog change left by a dry run still counts as changed', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jp11ty-changelog-'));
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false', ...args], { cwd: dir, stdio: 'pipe' });
+  const regenerate = () => fs.writeFileSync(path.join(dir, 'CHANGELOG.md'), 'new\n');
+  try {
+    git('init', '-q');
+    fs.writeFileSync(path.join(dir, 'CHANGELOG.md'), 'old\n');
+    assert.strictEqual(hasUncommittedChanges('CHANGELOG.md', dir), true, 'a file git has never seen');
+    git('add', '.');
+    git('commit', '-q', '-m', 'first');
+    fs.writeFileSync(path.join(dir, 'other.md'), 'unrelated\n');
+    assert.strictEqual(hasUncommittedChanges('CHANGELOG.md', dir), false, 'committed, with other work in progress');
+
+    regenerate(); // the dry run
+    regenerate(); // the deploy, which writes the same text
+    assert.strictEqual(hasUncommittedChanges('CHANGELOG.md', dir), true, 'changed by the dry run');
+
+    // Deploy's own commit, with other work staged
+    git('add', 'other.md');
+    git('add', 'CHANGELOG.md');
+    git('commit', '-q', '-m', 'changelog: update', '--', 'CHANGELOG.md');
+    assert.strictEqual(hasUncommittedChanges('CHANGELOG.md', dir), false, 'committed by the deploy');
+    assert.strictEqual(hasUncommittedChanges('other.md', dir), true, 'staged work stays out of the changelog commit');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  assert.match(readDeploySource(), /changelogChanged = hasUncommittedChanges\('CHANGELOG\.md'\)/);
 });
 
 test('Cloudflare selective purge is wired into deploy.js', () => {

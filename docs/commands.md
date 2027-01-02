@@ -112,7 +112,7 @@ The deploy script performs these steps in order:
 3. **Deploys via rsync** - in two passes: `assets/css/` and `assets/js/` first, then everything. Pages link to those files by content hash (`?v=`), so they have to be there before a page asks. First looks again for a running dev server, dev-server output in `_site/`, or a missing `_site/assets/`, and stops if it finds any (`scripts/utils/dev-server-guard.js`). Uses `--dry-run` flag when `--dry-run` option is used. Normal runs print only the result line; `--verbose` (or `--dry-run`) adds `--itemize-changes` and `--stats`, and a non-zero exit prints the full output regardless
 4. **Purges Cloudflare cache** for content-changed URLs only. An edit to `jonplummer.css` changes the hash in every page's stylesheet link, so it purges every page (SHA-256 diff vs local manifest; skipped if credentials unset; previewed on dry-run)
 5. **Submits IndexNow** notification for search engine indexing (content-hash diff vs local manifest, ignoring `?v=` on CSS and JS links, bounded by `sitemap.xml` so noindex pages like `/changelog/` aren't sent, plus pages that joined or left the sitemap, such as a deleted post; missing API key or nothing changed both print a message rather than staying silent) - computes and prints the URL list on `--dry-run` but does not submit or write state
-6. **Commits changelog** if it was updated, then **always pushes to remote** - skipped with `--dry-run`
+6. **Commits changelog** if it differs from the last commit, including a change left by an earlier dry run (and only that file, whatever else is staged), then **always pushes to remote** - skipped with `--dry-run`
 7. **Prints a closing timestamp** - `🕒 Deploy finished Thu, Aug 13, 9:33 PM (1m 47s)`, so a scrolled-back terminal still says when the site went out; failures print `Deploy failed` with the same clock and elapsed. `pnpm run build` prints its own line the same way, which appears mid-deploy as a sub-total. Formatting lives in `scripts/utils/run-timing.js`.
 
 **When a picture is replaced because the old one shouldn't be public,** run `pnpm run clean` before the deploy. A normal build keeps the old resized copies in `_site/img/`, and they stay on the server until a clean build replaces that folder.
@@ -192,7 +192,7 @@ The closing tally of `cf-cache-status` values shows how many answers came from C
 
 The changelog is automatically generated from the git commit history, organized by date (newest first). It includes all commits from the beginning of the project and follows the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format. Filenames in commit messages (`ideas.md`, `deploy.js`) are wrapped in backticks so they render as code instead of auto-links — `.md` is Moldova's TLD, and markdown-it would otherwise turn `ideas.md` into `https://ideas.md`.
 
-The changelog is automatically regenerated before each deployment. When it changes, the deploy script commits it; either way, deploy always pushes to remote afterward so the repo stays in sync and nothing you committed locally is left unpushed. You can also run this command manually whenever you want to update it.
+The changelog is automatically regenerated before each deployment, dry runs included. When it differs from the last commit, the deploy script commits it (a dry run leaves it for the next deploy); either way, deploy always pushes to remote afterward so the repo stays in sync and nothing you committed locally is left unpushed. You can also run this command manually whenever you want to update it.
 
 ### 📑 PDF Page Conversion
 

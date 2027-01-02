@@ -22,12 +22,12 @@
 
 const { execSync } = require('child_process');
 const fs = require('fs');
-const path = require('path');
 const { loadDotenvSilently } = require('../utils/env-utils');
 const { runWithSpinner } = require('../utils/spinner-utils');
 const { buildRsyncArgs, buildAssetsFirstArgs } = require('../utils/deploy-rsync');
 const { formatRunFinishedLine } = require('../utils/run-timing');
 const { findDevServers, whyNotUploadable } = require('../utils/dev-server-guard');
+const { hasUncommittedChanges } = require('../utils/uncommitted');
 const {
   loadShortlinksFile,
 } = require('../utils/shortlinks');
@@ -339,14 +339,6 @@ async function purgeCloudflareAfterDeploy(siteDomain, dryRun, localPath, current
   // Regenerate changelog before deployment
   let changelogChanged = false;
   try {
-    // Check if changelog exists and get its content before regeneration
-    const changelogPath = path.join(process.cwd(), 'CHANGELOG.md');
-    let oldContent = null;
-    
-    if (fs.existsSync(changelogPath)) {
-      oldContent = fs.readFileSync(changelogPath, 'utf8');
-    }
-    
     const changelogRun = await runWithSpinner(
       ['node', 'scripts/content/generate-changelog.js', '--deploy'],
       'Regenerating CHANGELOG.md...'
@@ -355,15 +347,9 @@ async function purgeCloudflareAfterDeploy(siteDomain, dryRun, localPath, current
       throw new Error(`Command failed with exit code ${changelogRun.code}`);
     }
     
-    // Check if content actually changed
-    if (oldContent !== null) {
-      const newContent = fs.readFileSync(changelogPath, 'utf8');
-      changelogChanged = oldContent !== newContent;
-    } else {
-      // File didn't exist before, so it was created (changed)
-      changelogChanged = true;
-    }
-    
+    // Ask git, so a change left by an earlier dry run still gets committed
+    changelogChanged = hasUncommittedChanges('CHANGELOG.md');
+
     if (changelogChanged) {
       console.log('✅ 📋 Changelog: updated\n');
     } else {
@@ -439,7 +425,8 @@ async function purgeCloudflareAfterDeploy(siteDomain, dryRun, localPath, current
       if (changelogChanged) {
         try {
           execSync('git add CHANGELOG.md', { cwd: process.cwd(), stdio: 'pipe' });
-          execSync('git commit -m "changelog: update"', { cwd: process.cwd(), stdio: 'pipe' });
+          // Only this file: anything else already staged is someone's work in progress
+          execSync('git commit -m "changelog: update" -- CHANGELOG.md', { cwd: process.cwd(), stdio: 'pipe' });
           console.log('✅ 📋 Changelog: committed\n');
         } catch (error) {
           console.log('⚠️  📋 Changelog: could not commit (deployment succeeded)');
